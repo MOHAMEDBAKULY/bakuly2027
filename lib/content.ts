@@ -73,6 +73,13 @@ export const currentWork: { name: string; note: string }[] = [
   { name: "Audread", note: "UX/UI & Research" },
 ];
 
+/** Experiments: swap each href for the real URL; status is optional. */
+export const experiments: { name: string; href: string; status?: string }[] = [
+  { name: "Photo Album Website (dummy)", href: "https://example.com/photo-album", status: "Live" },
+  { name: "Calendar (dummy)", href: "https://example.com/calendar", status: "WIP" },
+  { name: "Experiment 03 (dummy)", href: "https://example.com/experiment-03" },
+];
+
 export const talks = [
   { title: "Talk title 01 (dummy)", year: "2026" },
   { title: "Talk title 02 (dummy)", year: "2025" },
@@ -101,6 +108,16 @@ export const books: { title: string; author: string; status: "Reading" | "Finish
   { title: "Book 03 (dummy)", author: "Author name", status: "Finished" },
   { title: "Book 04 (dummy)", author: "Author name", status: "Finished" },
   { title: "Book 05 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 06 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 07 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 08 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 09 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 10 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 11 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 12 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 13 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 14 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 15 (dummy)", author: "Author name", status: "Finished" },
 ];
 
 export const liveProducts = [

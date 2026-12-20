@@ -1,5 +1,6 @@
-import { currentWork, heroProduct, heroVisuals, profile } from "@/lib/content";
-import { BooksCard, ClockCard, TalksList } from "./about-cards";
+import { currentWork, experiments, heroProduct, heroVisuals, profile } from "@/lib/content";
+import { ClockCard, TalksCard } from "./about-cards";
+import { BooksShelf } from "./books-shelf";
 import { BrandLogos } from "./brand-logos";
 import { ContactLinks } from "./contact-links";
 import { PhotoSlider } from "./photo-slider";
@@ -7,7 +8,7 @@ import { Label, cardBase } from "./ui";
 import { PreviewCard } from "./work-card";
 
 /**
- * Hero. lg+: 12 columns, identity on 4 (intro + talks card, marquee under it at the same width),
+ * Hero. lg+: 12 columns, identity on 4 (intro card, marquee under it at the same width),
  * work-first previews on 8. The right grid's two fr rows absorb the left column's height.
  * Below lg: intro, marquee, then a 2-col preview grid.
  */
@@ -33,7 +34,7 @@ export function Intro() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label>Current work &amp; experiments</Label>
+            <Label>Current work</Label>
             <ul className="flex flex-col divide-y divide-line rounded-xl border border-line bg-inner text-sm">
               {currentWork.map((c) => (
                 <li key={c.name} className="flex h-9 items-center justify-between gap-3 px-3">
@@ -44,8 +45,27 @@ export function Intro() {
             </ul>
           </div>
 
-          <span className="h-px bg-line" aria-hidden="true" />
-          <TalksList />
+          <div className="flex flex-col gap-2">
+            <Label>Experiments</Label>
+            <ul className="flex flex-col divide-y divide-line rounded-xl border border-line bg-inner text-sm">
+              {experiments.map((x, i) => (
+                <li key={x.name}>
+                  <a
+                    href={x.href}
+                    className={`flex h-10 items-center justify-between gap-3 px-3 text-fg hover:bg-hover lg:h-9 ${i === 0 ? "rounded-t-[11px]" : ""} ${i === experiments.length - 1 ? "rounded-b-[11px]" : ""}`}
+                  >
+                    <span className="truncate">{x.name}</span>
+                    <span className="flex shrink-0 items-center gap-1.5 text-xs text-label">
+                      {x.status}
+                      <span aria-hidden="true" className="text-micro">
+                        ↗
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="mt-auto flex flex-col gap-2">
             <span className="h-px bg-line" aria-hidden="true" />
@@ -56,7 +76,7 @@ export function Intro() {
         <BrandLogos />
       </div>
 
-      <div className="grid min-w-0 grid-cols-2 gap-3 lg:col-span-8 lg:grid-cols-4 lg:grid-rows-[minmax(0,1fr)_minmax(0,0.56fr)_auto] lg:gap-4">
+      <div className="grid min-w-0 grid-cols-2 gap-3 lg:col-span-8 lg:grid-cols-4 lg:grid-rows-[minmax(0,1fr)_minmax(0,0.75fr)_auto] lg:gap-4">
         <h2 className="sr-only">Selected work</h2>
         <PreviewCard
           work={heroProduct}
@@ -75,7 +95,10 @@ export function Intro() {
         <PreviewCard work={heroVisuals.audread} label="Visual · Audread" mediaClass="aspect-[4/3] sm:aspect-[16/10]" />
         <ClockCard className="col-span-2 lg:col-span-1" />
         <PhotoSlider className="col-span-2 md:col-span-1 lg:col-span-2" />
-        <BooksCard className="col-span-2 md:col-span-1 lg:col-span-2" />
+        <div className="col-span-2 flex flex-col gap-3 md:col-span-1 lg:col-span-2 lg:gap-4">
+          <BooksShelf />
+          <TalksCard />
+        </div>
       </div>
     </section>
   );

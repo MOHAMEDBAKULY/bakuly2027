@@ -60,13 +60,16 @@ export function MarqueeStrip({ children }: { children: React.ReactNode }) {
         if (el && slot?.parentElement && animation) {
           const count = slot.parentElement.children.length;
           const index = Array.prototype.indexOf.call(slot.parentElement.children, slot);
-          const duration = Number(animation.effect?.getTiming().duration);
-          const offset = ((Number(animation.currentTime) % duration) / duration) * count;
+          const timing = animation.effect?.getComputedTiming();
+          const duration = Number(timing?.duration);
+          // progress is null during the initial rest (animation-delay), i.e. still at the first frame.
+          const delay = Number(timing?.delay ?? 0);
+          const offset = (timing?.progress ?? 0) * count;
           const position = index - offset;
           let target = offset;
           if (position < 0) target = index;
           else if (position > VISIBLE_SLOTS - 1) target = index - (VISIBLE_SLOTS - 1);
-          if (target !== offset) animation.currentTime = (target / count) * duration;
+          if (target !== offset) animation.currentTime = delay + (target / count) * duration;
         }
         if (!el || !logo) return;
         if (animation) {

@@ -38,7 +38,7 @@ export function Intro() {
               {currentWork.map((c) => (
                 <li key={c.name} className="flex h-9 items-center justify-between gap-3 px-3">
                   <span className="text-fg">{c.name}</span>
-                  {c.note && <span className="truncate text-xs text-label">{c.note}</span>}
+                  <span className="truncate text-xs text-label">{c.note}</span>
                 </li>
               ))}
             </ul>
@@ -47,7 +47,7 @@ export function Intro() {
           <span className="h-px bg-line" aria-hidden="true" />
           <TalksList />
 
-          <div className="mt-auto flex flex-col gap-4">
+          <div className="mt-auto flex flex-col gap-2">
             <span className="h-px bg-line" aria-hidden="true" />
             <ContactLinks variant="card" />
           </div>

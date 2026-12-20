@@ -16,7 +16,7 @@ export const profile = {
   email: "hello@example.com",
   city: "Nairobi",
   status: "Status: dummy",
-  bio: "4+ years designing and shipping products across community, cloud, consulting and startup teams.",
+  bio: "4+ years designing and shipping products with AWS Kenya, PyCon Africa, RenderCon Kenya, Shariff Consultancy, and Audread.",
 } as const;
 
 export type Emblem = "pycon" | "aws" | "shariff" | "spacexai" | "codex" | "fotoally" | "audread";
@@ -67,10 +67,10 @@ export const kindLabel: Record<WorkKind, string> = {
   research: "Research",
 };
 
-export const currentWork: { name: string; note?: string }[] = [
+export const currentWork: { name: string; note: string }[] = [
   { name: "Builderspace", note: "Branding" },
   { name: "FotoAlly", note: "Founding Designer" },
-  { name: "Audread" },
+  { name: "Audread", note: "UX/UI & Research" },
 ];
 
 export const talks = [
@@ -84,6 +84,7 @@ export const contact = {
   email: `mailto:${profile.email}`,
   cv: "/cv",
   instagram: "https://www.instagram.com/example",
+  twitter: "https://twitter.com/example",
   linkedin: "https://www.linkedin.com/in/example",
 };
 

@@ -3,14 +3,14 @@
 import { useReducer } from "react";
 import { photoSlides } from "@/lib/content";
 import { MediaBox } from "./media-box";
-import { Label, cardBase } from "./ui";
+import { cardBase } from "./ui";
 
 const COUNT = photoSlides.length;
 
 /** "animated" for pointer input; keyboard input jumps instantly (reduced motion is handled in CSS). */
 type Motion = "animated" | "instant";
 type State = { slide: number; motion: Motion };
-type Event = { type: "prev" | "next"; motion: Motion } | { type: "go"; slide: number; motion: Motion };
+type Event = { type: "prev" | "next"; motion: Motion };
 
 function reducer(state: State, event: Event): State {
   switch (event.type) {
@@ -18,8 +18,6 @@ function reducer(state: State, event: Event): State {
       return { slide: (state.slide - 1 + COUNT) % COUNT, motion: event.motion };
     case "next":
       return { slide: (state.slide + 1) % COUNT, motion: event.motion };
-    case "go":
-      return event.slide === state.slide ? state : { slide: event.slide, motion: event.motion };
   }
 }
 
@@ -53,24 +51,11 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
           <button type="button" aria-label="Previous slide" className={control} onClick={(e) => send({ type: "prev", motion: motionOf(e) })}>
             <span aria-hidden="true">←</span>
           </button>
-          <ul className="flex">
-            {photoSlides.map((frames, i) => (
-              <li key={frames[0]}>
-                <button
-                  type="button"
-                  aria-label={`Slide ${i + 1}: ${frames.join(" and ")}`}
-                  aria-current={i === state.slide ? "true" : undefined}
-                  className="slider-dot group/dot inline-flex h-10 w-6 items-center justify-center lg:h-8 lg:w-5"
-                  onClick={(e) => send({ type: "go", slide: i, motion: motionOf(e) })}
-                >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${i === state.slide ? "bg-fg" : "bg-line-strong group-hover/dot:bg-label"}`}
-                    aria-hidden="true"
-                  />
-                </button>
-              </li>
-            ))}
-          </ul>
+          {/* Fixed 6ch slot so the arrows never move as the digits change. */}
+          <p aria-live="polite" className="w-[6ch] text-center font-mono text-2xs tabular-nums text-label">
+            {state.slide + 1} / {COUNT}
+            <span className="sr-only">: {current.join(" and ")}</span>
+          </p>
           <button type="button" aria-label="Next slide" className={control} onClick={(e) => send({ type: "next", motion: motionOf(e) })}>
             <span aria-hidden="true">→</span>
           </button>
@@ -101,14 +86,6 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="flex items-center justify-between px-1">
-        <Label>Placeholders</Label>
-        <p aria-live="polite" className="font-mono text-2xs tabular-nums text-micro">
-          {state.slide + 1} / {COUNT}
-          <span className="sr-only">: {current.join(" and ")}</span>
-        </p>
       </div>
     </section>
   );

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { photos } from "@/lib/content";
 import { PagerArrows, PagerStatus, usePager } from "./pager";
 import { cardBase } from "./ui";
 
 const COUNT = photos.length;
+const AUTO_MS = 4500;
 
 function near(page: number, i: number) {
   const d = Math.abs(i - page);
@@ -14,7 +15,12 @@ function near(page: number, i: number) {
 
 export function PhotoSlider({ className = "" }: { className?: string }) {
   const pager = usePager(COUNT);
+  const cardRef = useRef<HTMLElement>(null);
+  const stepRef = useRef(pager.step);
+  stepRef.current = pager.step;
   const [ready, setReady] = useState(() => new Set([0, 1, COUNT - 1]));
+  const [timer, setTimer] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     setReady((prev) => {
@@ -26,21 +32,106 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
     });
   }, [pager.page]);
 
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let hovering = false;
+    let focused = false;
+    let visible = true;
+
+    const sync = () => {
+      setPaused(hovering || focused || document.hidden || !visible || reduceMotion.matches);
+    };
+
+    const onEnter = () => {
+      hovering = true;
+      sync();
+    };
+    const onLeave = () => {
+      hovering = false;
+      sync();
+    };
+    const onFocus = () => {
+      focused = true;
+      sync();
+    };
+    const onBlur = (e: FocusEvent) => {
+      if (card.contains(e.relatedTarget as Node | null)) return;
+      focused = false;
+      sync();
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(card);
+
+    card.addEventListener("pointerenter", onEnter);
+    card.addEventListener("pointerleave", onLeave);
+    card.addEventListener("focusin", onFocus);
+    card.addEventListener("focusout", onBlur);
+    document.addEventListener("visibilitychange", sync);
+    reduceMotion.addEventListener("change", sync);
+    sync();
+
+    return () => {
+      io.disconnect();
+      card.removeEventListener("pointerenter", onEnter);
+      card.removeEventListener("pointerleave", onLeave);
+      card.removeEventListener("focusin", onFocus);
+      card.removeEventListener("focusout", onBlur);
+      document.removeEventListener("visibilitychange", sync);
+      reduceMotion.removeEventListener("change", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setTimeout(() => {
+      stepRef.current("next", "animated");
+      setTimer((n) => n + 1);
+    }, AUTO_MS);
+    return () => window.clearTimeout(id);
+  }, [paused, timer, pager.page]);
+
+  const bump = () => setTimer((n) => n + 1);
+  const controls = {
+    ...pager,
+    prev: (e: React.MouseEvent) => {
+      pager.prev(e);
+      bump();
+    },
+    next: (e: React.MouseEvent) => {
+      pager.next(e);
+      bump();
+    },
+  };
+
   return (
     <section
+      ref={cardRef}
       aria-roledescription="carousel"
       aria-labelledby="life-title"
       className={`${cardBase} flex flex-col gap-3 p-3 ${className}`}
-      onKeyDown={pager.onKeyDown}
+      onKeyDown={(e) => {
+        pager.onKeyDown(e);
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") bump();
+      }}
     >
       <div className="flex items-center justify-between gap-2 pl-1">
         <h2 id="life-title" className="text-base font-semibold text-fg">
           Life &amp; Photos
         </h2>
-        <PagerArrows pager={pager} noun="photo" />
+        <PagerArrows pager={controls} noun="photo" />
       </div>
       <PagerStatus>
-        Photo {pager.page + 1} of {COUNT}: {photos[pager.page].alt}
+        Photo {pager.page + 1} of {COUNT}: {photos[pager.page].tag}
       </PagerStatus>
 
       <div className="aspect-[4/3] min-h-[112px] flex-1 overflow-hidden rounded-xl lg:aspect-auto">
@@ -68,6 +159,9 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
                   />
                 ) : null}
               </div>
+              <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full border border-white/10 bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md">
+                {photo.tag}
+              </span>
             </div>
           ))}
         </div>

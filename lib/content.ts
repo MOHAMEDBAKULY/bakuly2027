@@ -95,27 +95,27 @@ export const contact = {
 };
 
 /** Life & Photos slider: one photo at a time. object-position keeps faces in the 4:3 / fill crop. */
-export const photos: { src: string; alt: string; width: number; height: number; position: string }[] = [
-  { src: "/life/01-friends-gophercon.webp", alt: "Friends at GopherCon", width: 960, height: 720, position: "50% 32%" },
-  { src: "/life/02-tech-meetup-trio.webp", alt: "Three friends at a tech meetup", width: 720, height: 960, position: "50% 16%" },
-  { src: "/life/03-devfest-nairobi-2025.webp", alt: "DevFest Nairobi 2025 photo frame", width: 720, height: 960, position: "50% 30%" },
-  { src: "/life/04-gdg-nairobi-friends.webp", alt: "Friends at GDG Nairobi", width: 723, height: 960, position: "50% 26%" },
-  { src: "/life/05-eid-traditional.webp", alt: "Eid gathering in traditional dress", width: 720, height: 960, position: "50% 20%" },
-  { src: "/life/06-build-with-ai-cafe.webp", alt: "Build with AI meetup at a cafe", width: 960, height: 640, position: "48% 42%" },
-  { src: "/life/07-morning-run.webp", alt: "Morning run selfie", width: 720, height: 960, position: "50% 64%" },
-  { src: "/life/08-mt-longonot-crater.webp", alt: "Group at Mt Longonot crater", width: 720, height: 480, position: "22% 38%" },
-  { src: "/life/09-tailscale-meetup-nairobi.webp", alt: "Tailscale meetup Nairobi", width: 720, height: 960, position: "50% 18%" },
-  { src: "/life/10-community-panel.webp", alt: "Community panel discussion", width: 960, height: 539, position: "50% 38%" },
-  { src: "/life/11-blockchain-centre-talk.webp", alt: "Talk at Blockchain Centre", width: 960, height: 640, position: "32% 42%" },
-  { src: "/life/12-nairobi-community-selfie.webp", alt: "Nairobi community selfie", width: 960, height: 720, position: "50% 42%" },
-  { src: "/life/13-devfest-nairobi-wall.webp", alt: "DevFest Nairobi sponsor wall", width: 960, height: 640, position: "36% 55%" },
-  { src: "/life/14-moringa-school.webp", alt: "Visit to Moringa School", width: 540, height: 960, position: "50% 28%" },
-  { src: "/life/15-ux-ui-audit-talk.webp", alt: "UX/UI audit workshop talk", width: 960, height: 762, position: "82% 48%" },
-  { src: "/life/16-football-huddle.webp", alt: "Football huddle on the pitch", width: 720, height: 960, position: "50% 64%" },
-  { src: "/life/17-pycon-africa-staff.webp", alt: "PyCon Africa staff", width: 720, height: 960, position: "50% 26%" },
-  { src: "/life/18-community-steps.webp", alt: "Community group on the steps", width: 720, height: 960, position: "50% 40%" },
-  { src: "/life/19-pycon-africa-kampala-2026.webp", alt: "PyCon Africa Kampala 2026 group", width: 640, height: 960, position: "50% 50%" },
-  { src: "/life/20-aws-community-day-pwani-2026.webp", alt: "AWS Community Day Kenya Pwani 2026", width: 960, height: 910, position: "50% 26%" },
+export const photos: { src: string; alt: string; tag: string; width: number; height: number; position: string }[] = [
+  { src: "/life/03-devfest-nairobi-2025.webp", alt: "DevFest Nairobi 2025 photo frame", tag: "DevFest Nairobi Frame", width: 720, height: 960, position: "50% 28%" },
+  { src: "/life/02-tech-meetup-trio.webp", alt: "Three friends at a tech meetup", tag: "Tech Meetup Trio", width: 720, height: 960, position: "50% 16%" },
+  { src: "/life/04-gdg-nairobi-friends.webp", alt: "Friends at GDG Nairobi", tag: "GDG Nairobi Friends", width: 723, height: 960, position: "50% 26%" },
+  { src: "/life/05-eid-traditional.webp", alt: "Eid gathering in traditional dress", tag: "Eid Celebration Day", width: 720, height: 960, position: "50% 20%" },
+  { src: "/life/06-build-with-ai-cafe.webp", alt: "Build with AI meetup at a cafe", tag: "Build With AI", width: 960, height: 640, position: "48% 42%" },
+  { src: "/life/07-morning-run.webp", alt: "Morning run selfie", tag: "Morning Run Club", width: 720, height: 960, position: "50% 64%" },
+  { src: "/life/08-mt-longonot-crater.webp", alt: "Group at Mt Longonot crater", tag: "Mt Longonot Hike", width: 720, height: 480, position: "22% 38%" },
+  { src: "/life/09-tailscale-meetup-nairobi.webp", alt: "Tailscale meetup Nairobi", tag: "Tailscale Nairobi Meetup", width: 720, height: 960, position: "50% 18%" },
+  { src: "/life/10-community-panel.webp", alt: "Community panel discussion", tag: "Tech Community Panel", width: 960, height: 539, position: "50% 38%" },
+  { src: "/life/11-blockchain-centre-talk.webp", alt: "Talk at Blockchain Centre", tag: "Blockchain Centre Talk", width: 960, height: 640, position: "32% 42%" },
+  { src: "/life/12-nairobi-community-selfie.webp", alt: "Nairobi community selfie", tag: "Nairobi Community Selfie", width: 960, height: 720, position: "50% 42%" },
+  { src: "/life/13-devfest-nairobi-wall.webp", alt: "DevFest Nairobi sponsor wall", tag: "DevFest Photo Wall", width: 960, height: 640, position: "36% 55%" },
+  { src: "/life/14-moringa-school.webp", alt: "Visit to Moringa School", tag: "Moringa School Visit", width: 540, height: 960, position: "50% 28%" },
+  { src: "/life/15-ux-ui-audit-talk.webp", alt: "UX/UI audit workshop talk", tag: "UX Audit Session", width: 960, height: 762, position: "82% 48%" },
+  { src: "/life/16-football-huddle.webp", alt: "Football huddle on the pitch", tag: "Weekend Football Huddle", width: 720, height: 960, position: "50% 64%" },
+  { src: "/life/17-pycon-africa-staff.webp", alt: "PyCon Africa staff", tag: "PyCon Africa Crew", width: 720, height: 960, position: "50% 26%" },
+  { src: "/life/18-community-steps.webp", alt: "Community group on the steps", tag: "Community Group Steps", width: 720, height: 960, position: "50% 40%" },
+  { src: "/life/19-pycon-africa-kampala-2026.webp", alt: "PyCon Africa Kampala 2026 group", tag: "PyCon Africa Kampala", width: 640, height: 960, position: "50% 50%" },
+  { src: "/life/01-friends-gophercon.webp", alt: "Friends at GopherCon", tag: "GopherCon Friends Hangout", width: 960, height: 720, position: "50% 32%" },
+  { src: "/life/20-aws-community-day-pwani-2026.webp", alt: "AWS Community Day Kenya Pwani 2026", tag: "AWS Pwani Community", width: 960, height: 910, position: "50% 26%" },
 ];
 
 export const books: {

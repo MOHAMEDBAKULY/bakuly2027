@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useReducer, useRef } from "react";
 
 /** "animated" for pointer input; keyboard input jumps instantly (reduced motion is handled in CSS). */
@@ -30,6 +32,7 @@ export function usePager(count: number) {
     trackClass: state.motion === "animated" ? "slider-track" : "",
     prev: (e: React.MouseEvent) => send({ type: "prev", motion: motionOf(e), count }),
     next: (e: React.MouseEvent) => send({ type: "next", motion: motionOf(e), count }),
+    step: (dir: "prev" | "next", motion: Motion) => send({ type: dir, motion, count }),
     goto: (page: number, e: React.MouseEvent) => send({ type: "goto", page, motion: motionOf(e) }),
     onKeyDown: (e: React.KeyboardEvent) => {
       if (e.key === "ArrowLeft") send({ type: "prev", motion: "instant", count });
@@ -58,10 +61,10 @@ export function PagerArrows({ pager, noun }: { pager: Pager; noun: string }) {
   return (
     <div className="flex items-center gap-1">
       <button type="button" aria-label={`Previous ${noun}`} className={arrow} onClick={pager.prev}>
-        <span aria-hidden="true">←</span>
+        <HugeiconsIcon icon={ArrowLeft01Icon} size={16} strokeWidth={1.8} aria-hidden="true" />
       </button>
       <button type="button" aria-label={`Next ${noun}`} className={arrow} onClick={pager.next}>
-        <span aria-hidden="true">→</span>
+        <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={1.8} aria-hidden="true" />
       </button>
     </div>
   );

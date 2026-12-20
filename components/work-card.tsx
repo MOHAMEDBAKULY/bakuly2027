@@ -17,15 +17,9 @@ export function FlagshipCard({ work, className = "" }: { work: Work; className?:
       <div className="min-h-0 flex-1">
         <MediaBox label={`Hero · ${work.title}`} ratio="fill" />
       </div>
-      <div className="flex flex-col gap-1.5 px-1.5 pb-1">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="truncate text-base font-semibold text-fg group-hover:underline">{work.title}</h3>
-          <span className="shrink-0 font-mono text-2xs text-micro">{work.year}</span>
-        </div>
-        <p className="truncate text-sm text-label">{work.outcome}</p>
-        <div className="flex flex-wrap gap-1.5">
-          <Tag>{work.role}</Tag>
-        </div>
+      <div className="flex items-center justify-between gap-2 px-1.5 pb-1">
+        <h3 className="truncate text-base font-semibold text-fg group-hover:underline">{work.title}</h3>
+        <span className="shrink-0 font-mono text-2xs tabular-nums text-micro">{work.year}</span>
       </div>
     </Link>
   );

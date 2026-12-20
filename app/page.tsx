@@ -35,12 +35,9 @@ export default function Home() {
       <Band id="built" index="02" title="Built & Interactive">
         <div className={bento}>
           {liveProducts.map((p, i) => (
-            <article key={p.name} className={`${cardBase} flex flex-col gap-2.5 p-2.5 ${productSpans[i]}`}>
-              <MediaBox label="Live product" ratio="16/10" className="lg:aspect-auto lg:h-[136px]" />
-              <div className="flex flex-col gap-0.5 px-1.5 pb-1">
-                <h3 className="truncate text-base font-semibold text-fg">{p.name}</h3>
-                <p className="truncate text-xs text-label">{p.note}</p>
-              </div>
+            <article key={p} className={`${cardBase} flex flex-col gap-2.5 p-2.5 lg:h-[212px] ${productSpans[i]}`}>
+              <MediaBox label="Live product" ratio="16/10" className="lg:aspect-auto lg:h-auto lg:min-h-0 lg:flex-1" />
+              <h3 className="truncate px-1.5 pb-1 text-base font-semibold text-fg">{p}</h3>
             </article>
           ))}
           <div className="col-span-2 h-[168px] md:col-span-2 lg:col-span-2">

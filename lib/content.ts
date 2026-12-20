@@ -116,8 +116,4 @@ export const books: { title: string; author: string; status: "Reading" | "Finish
   { title: "Book 15 (dummy)", author: "Author name", status: "Finished" },
 ];
 
-export const liveProducts = [
-  { name: "FotoAlly (placeholder)", note: "Dummy: live product slot, link TBD" },
-  { name: "Live product 02 (placeholder)", note: "Dummy: live product slot, link TBD" },
-  { name: "Live product 03 (placeholder)", note: "Dummy: live product slot, link TBD" },
-];
+export const liveProducts = ["FotoAlly (placeholder)", "Live product 02 (placeholder)", "Live product 03 (placeholder)"];

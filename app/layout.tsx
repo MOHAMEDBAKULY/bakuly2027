@@ -1,0 +1,28 @@
+import type { Metadata, Viewport } from "next";
+import { SiteHeader } from "@/components/site-header";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Mohamed Bakuly",
+  description: "Portfolio of Mohamed Bakuly (wireframe).",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b0b0b",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <a href="#main" className="skip-link fixed left-4 top-2 z-30 bg-fg px-3 py-2 text-sm text-bg">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" className="mx-auto max-w-[1280px] px-4 md:px-8">
+          {children}
+        </main>
+      </body>
+    </html>
+  );
+}

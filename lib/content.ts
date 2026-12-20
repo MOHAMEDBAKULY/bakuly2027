@@ -1,0 +1,47 @@
+export type WorkKind = "flagship" | "case-study" | "research";
+
+export type Work = {
+  slug: string;
+  kind: WorkKind;
+  title: string;
+  outcome: string;
+  role: string;
+  year: string;
+};
+
+export const profile = {
+  name: "Mohamed Bakuly",
+  positioning: "Product Designer & Builder",
+  role: "Lead Designer @ Builderspace",
+  email: "hello@example.com",
+  city: "Nairobi",
+  status: "Status: dummy",
+} as const;
+
+export const works: Work[] = [
+  { slug: "flagship-01", kind: "flagship", title: "Flagship 01 (dummy)", outcome: "Dummy outcome: +00% activation", role: "Lead design", year: "2026" },
+  { slug: "flagship-02", kind: "flagship", title: "Flagship 02 (dummy)", outcome: "Dummy outcome: 0× faster checkout", role: "Design + code", year: "2026" },
+  { slug: "flagship-03", kind: "flagship", title: "Flagship 03 (dummy)", outcome: "Dummy outcome: 00k monthly users", role: "Product design", year: "2025" },
+  { slug: "flagship-04", kind: "flagship", title: "Flagship 04 (dummy)", outcome: "Dummy outcome: −00% support tickets", role: "Design systems", year: "2025" },
+  { slug: "case-study-01", kind: "case-study", title: "Case study 01 (dummy)", outcome: "Dummy one-line outcome", role: "Lead design", year: "2025" },
+  { slug: "case-study-02", kind: "case-study", title: "Case study 02 (dummy)", outcome: "Dummy one-line outcome", role: "UX", year: "2024" },
+  { slug: "case-study-03", kind: "case-study", title: "Case study 03 (dummy)", outcome: "Dummy one-line outcome", role: "Design + code", year: "2024" },
+  { slug: "research-01", kind: "research", title: "Research 01 (dummy)", outcome: "Dummy finding summary", role: "Research lead", year: "2025" },
+  { slug: "research-02", kind: "research", title: "Research 02 (dummy)", outcome: "Dummy finding summary", role: "Interviews", year: "2024" },
+  { slug: "research-03", kind: "research", title: "Research 03 (dummy)", outcome: "Dummy finding summary", role: "Usability tests", year: "2023" },
+];
+
+export const flagships = works.filter((w) => w.kind === "flagship");
+export const studies = works.filter((w) => w.kind !== "flagship");
+
+export const kindLabel: Record<WorkKind, string> = {
+  flagship: "Flagship",
+  "case-study": "Case study",
+  research: "Research",
+};
+
+export const liveProducts = [
+  { name: "FotoAlly (placeholder)", note: "Dummy: live product slot, link TBD" },
+  { name: "Live product 02 (placeholder)", note: "Dummy: live product slot, link TBD" },
+  { name: "Live product 03 (placeholder)", note: "Dummy: live product slot, link TBD" },
+];

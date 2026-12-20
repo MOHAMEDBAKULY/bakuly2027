@@ -1,0 +1,148 @@
+"use client";
+
+import { useEffect, useReducer } from "react";
+
+type StopwatchState =
+  | { status: "idle" }
+  | { status: "running"; startedAt: number; elapsed: number; now: number }
+  | { status: "paused"; elapsed: number };
+
+type StopwatchEvent =
+  | { type: "start"; at: number }
+  | { type: "pause"; at: number }
+  | { type: "tick"; at: number }
+  | { type: "reset" };
+
+function stopwatch(state: StopwatchState, event: StopwatchEvent): StopwatchState {
+  switch (state.status) {
+    case "idle":
+      return event.type === "start" ? { status: "running", startedAt: event.at, elapsed: 0, now: event.at } : state;
+    case "running":
+      if (event.type === "tick") return { ...state, now: event.at };
+      if (event.type === "pause") return { status: "paused", elapsed: state.elapsed + event.at - state.startedAt };
+      if (event.type === "reset") return { status: "idle" };
+      return state;
+    case "paused":
+      if (event.type === "start") return { status: "running", startedAt: event.at, elapsed: state.elapsed, now: event.at };
+      if (event.type === "reset") return { status: "idle" };
+      return state;
+  }
+}
+
+function elapsedMs(s: StopwatchState) {
+  if (s.status === "idle") return 0;
+  if (s.status === "paused") return s.elapsed;
+  return s.elapsed + s.now - s.startedAt;
+}
+
+function formatMs(ms: number) {
+  const cs = Math.floor(ms / 10) % 100;
+  const sec = Math.floor(ms / 1000) % 60;
+  const min = Math.floor(ms / 60000) % 100;
+  return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
+}
+
+const btn = "h-10 w-24 border border-line bg-bg text-sm hover:border-mid disabled:text-mid disabled:hover:border-line";
+
+export function StopwatchWidget() {
+  const [state, send] = useReducer(stopwatch, { status: "idle" });
+
+  useEffect(() => {
+    if (state.status !== "running") return;
+    const id = window.setInterval(() => send({ type: "tick", at: performance.now() }), 50);
+    return () => window.clearInterval(id);
+  }, [state.status]);
+
+  const primaryLabel = state.status === "running" ? "Pause" : state.status === "paused" ? "Resume" : "Start";
+
+  return (
+    <div className="flex h-full flex-col justify-between gap-4 border border-line bg-surface p-4">
+      <div className="flex items-center justify-between">
+        <h3 className="text-sm font-semibold">Stopwatch</h3>
+        <span className="font-mono text-xs text-mid" aria-live="polite">
+          state: <span className="inline-block w-[7ch]">{state.status}</span>
+        </span>
+      </div>
+      <p className="font-mono text-3xl tabular-nums" aria-hidden="true">
+        {formatMs(elapsedMs(state))}
+      </p>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          className={btn}
+          onClick={() => send({ type: state.status === "running" ? "pause" : "start", at: performance.now() })}
+        >
+          {primaryLabel}
+        </button>
+        <button type="button" className={btn} disabled={state.status === "idle"} onClick={() => send({ type: "reset" })}>
+          Reset
+        </button>
+      </div>
+    </div>
+  );
+}
+
+type SubmitState = "idle" | "submitting" | "success" | "error";
+type SubmitEvent = "submit" | "resolve" | "reject" | "reset";
+
+const submitMachine: Record<SubmitState, Partial<Record<SubmitEvent, SubmitState>>> = {
+  idle: { submit: "submitting" },
+  submitting: { resolve: "success", reject: "error" },
+  success: { reset: "idle" },
+  error: { submit: "submitting", reset: "idle" },
+};
+
+function submitReducer(state: SubmitState, event: SubmitEvent): SubmitState {
+  return submitMachine[state][event] ?? state;
+}
+
+const submitCopy: Record<SubmitState, string> = {
+  idle: "Ready",
+  submitting: "Sending…",
+  success: "Sent",
+  error: "Failed (simulated)",
+};
+
+export function SubmitWidget() {
+  const [state, send] = useReducer(submitReducer, "idle");
+  const [attempt, bump] = useReducer((n: number) => n + 1, 0);
+
+  useEffect(() => {
+    if (state !== "submitting") return;
+    const id = window.setTimeout(() => send(attempt % 2 === 0 ? "resolve" : "reject"), 900);
+    return () => window.clearTimeout(id);
+  }, [state, attempt]);
+
+  return (
+    <div className="flex h-full flex-col justify-between gap-4 border border-line bg-surface p-4">
+      <div className="flex items-center justify-between">
+        <h3 className="text-sm font-semibold">Submit state machine</h3>
+        <span className="font-mono text-xs text-mid">alternates success / error</span>
+      </div>
+      <p className="font-mono text-xl" role="status">
+        {submitCopy[state]}
+      </p>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          className={btn}
+          disabled={state === "submitting" || state === "success"}
+          onClick={() => {
+            bump();
+            send("submit");
+          }}
+        >
+          {state === "error" ? "Retry" : "Submit"}
+        </button>
+        <button
+          type="button"
+          className={btn}
+          disabled={state === "idle" || state === "submitting"}
+          onClick={() => send("reset")}
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  );
+}

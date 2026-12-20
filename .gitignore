@@ -38,3 +38,7 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Next.js
+next-env.d.ts
+*.tsbuildinfo

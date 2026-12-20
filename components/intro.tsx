@@ -3,6 +3,7 @@ import { ClockCard, TalksCard } from "./about-cards";
 import { BooksShelf } from "./books-shelf";
 import { BrandLogos } from "./brand-logos";
 import { ContactLinks } from "./contact-links";
+import { ParticleText } from "./particle-text";
 import { PhotoSlider } from "./photo-slider";
 import { Label, cardBase } from "./ui";
 import { PreviewCard } from "./work-card";
@@ -21,9 +22,7 @@ export function Intro() {
             <h1 id="identity" className="text-3xl font-semibold tracking-[-0.02em] text-fg md:text-4xl">
               {profile.name}
             </h1>
-            <p className="text-base font-medium text-fg">
-              {profile.positioning}
-            </p>
+            <ParticleText text={profile.positioning} />
             <p className="text-xs text-label">{profile.role}</p>
             {/* Reserves Inter's measured line count per width (see .intro-bio) so the font swap can't push the grid down. */}
             <p className="intro-bio text-sm text-body">{profile.bio}</p>

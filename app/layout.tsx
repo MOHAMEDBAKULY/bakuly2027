@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable}>
       <body className="text-sm">
-        <a href="#main" className="skip-link fixed left-4 top-2 z-30 rounded-lg bg-fg px-3 py-2 text-xs text-canvas">
+        <a href="#main" className="skip-link no-print fixed left-4 top-2 z-30 rounded-lg bg-fg px-3 py-2 text-xs text-canvas">
           Skip to content
         </a>
         <main id="main" className="mx-auto max-w-[1280px] px-4 md:px-8">

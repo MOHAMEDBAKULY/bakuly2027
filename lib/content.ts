@@ -88,9 +88,10 @@ export const talks = [
 export const contact = {
   email: `mailto:${profile.email}`,
   cv: "/cv",
-  instagram: "https://www.instagram.com/example",
-  twitter: "https://twitter.com/example",
-  linkedin: "https://www.linkedin.com/in/example",
+  instagram: "https://www.instagram.com/mohamed.bakuly/",
+  twitter: "https://x.com/mohamedbakuly",
+  linkedin: "https://www.linkedin.com/in/mohamed-bakuly-053b66199/",
+  github: "https://github.com/MOHAMEDBAKULY",
 };
 
 /** Life & Photos slider: one photo at a time. */

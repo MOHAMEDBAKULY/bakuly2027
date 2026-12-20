@@ -82,10 +82,9 @@ export function Intro() {
           work={heroProduct}
           label="Product UI · preview"
           mediaClass="aspect-[16/10] sm:aspect-[2/1]"
-          large
           className="col-span-2 lg:col-span-3"
         />
-        <PreviewCard work={heroVisuals.poster} label="Poster · portrait" fill className="row-span-2 lg:row-span-1" />
+        <PreviewCard work={heroVisuals.poster} label="Poster · Builderspace" fill className="row-span-2 lg:row-span-1" />
         <PreviewCard
           work={heroVisuals.fotoally}
           label="Visual · FotoAlly"

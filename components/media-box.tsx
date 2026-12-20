@@ -13,15 +13,18 @@ const ratioClass: Record<Ratio, string> = {
 export function MediaBox({
   label,
   ratio = "16/10",
+  bare = false,
   className = "",
 }: {
   label: string;
   ratio?: Ratio;
+  /** No border or radius of its own: the parent card is the frame. */
+  bare?: boolean;
   className?: string;
 }) {
   return (
     <div
-      className={`${ratioClass[ratio]} relative w-full overflow-hidden rounded-xl border border-line bg-inner print-plain ${className}`}
+      className={`${ratioClass[ratio]} relative w-full overflow-hidden bg-inner print-plain ${bare ? "" : "rounded-xl border border-line"} ${className}`}
       role="img"
       aria-label={`Wireframe placeholder: ${label}`}
     >

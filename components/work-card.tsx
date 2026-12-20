@@ -32,37 +32,29 @@ export function FlagshipCard({ work, className = "" }: { work: Work; className?:
 }
 
 /**
- * Hero preview. Below lg the media keeps `mediaClass` (an aspect ratio) unless `fill`;
- * from lg every preview fills its fixed grid cell.
+ * Hero preview: the frame is the whole card, with one corner label. Below lg the card keeps
+ * `mediaClass` (an aspect ratio) unless `fill`; from lg every preview fills its grid cell.
  */
 export function PreviewCard({
   work,
   label,
   mediaClass = "",
   fill = false,
-  large = false,
   className = "",
 }: {
   work: Work;
   label: string;
   mediaClass?: string;
   fill?: boolean;
-  large?: boolean;
   className?: string;
 }) {
   return (
-    <Link href={`/work/${work.slug}`} className={`${cardBase} ${cardHover} group flex min-h-0 min-w-0 flex-col gap-2.5 p-2.5 ${className}`}>
-      <div className={`min-h-0 ${fill ? "flex-1" : "lg:flex-1"}`}>
-        <MediaBox label={label} ratio="fill" className={`${mediaClass} lg:aspect-auto`} />
-      </div>
-      <div className="flex min-w-0 flex-col gap-0.5 px-1 pb-0.5">
-        <div className="flex items-center justify-between gap-2">
-          <p className="truncate font-mono text-2xs text-micro">{large ? `${kindLabel[work.kind]} · ${work.role}` : work.role}</p>
-          <span className="shrink-0 font-mono text-2xs text-micro">{work.year}</span>
-        </div>
-        <h3 className={`truncate font-semibold text-fg group-hover:underline ${large ? "text-lg" : "text-sm"}`}>{work.title}</h3>
-        {large && <p className="truncate text-sm text-label">{work.outcome}</p>}
-      </div>
+    <Link
+      href={`/work/${work.slug}`}
+      aria-label={`${work.title.replace(" (dummy)", "")} — view project`}
+      className={`${cardBase} ${cardHover} block min-h-0 min-w-0 overflow-hidden ${className}`}
+    >
+      <MediaBox label={label} ratio="fill" bare className={fill ? "" : `${mediaClass} lg:aspect-auto`} />
     </Link>
   );
 }

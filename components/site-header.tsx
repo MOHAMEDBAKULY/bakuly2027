@@ -5,7 +5,6 @@ import { MobileNav } from "./mobile-nav";
 export const navLinks = [
   { href: "/#work", label: "Work" },
   { href: "/#built", label: "Built" },
-  { href: "/#life", label: "Life" },
   { href: "/#desk", label: "Desk" },
   { href: "/cv", label: "CV" },
 ] as const;

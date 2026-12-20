@@ -208,7 +208,7 @@ body {
   so swapping from the fallback font never grows these paragraphs. Re-measure if copy changes.
 */
 .intro-bio {
-  min-height: 6.25rem;
+  min-height: 3.75rem;
 }
 .cv-summary {
   min-height: 8.75rem;
@@ -218,9 +218,9 @@ body {
     min-height: 7.5rem;
   }
 }
-@media (min-width: 360px) {
+@media (min-width: 388px) {
   .intro-bio {
-    min-height: 5rem;
+    min-height: 2.5rem;
   }
 }
 @media (min-width: 390px) {
@@ -229,9 +229,6 @@ body {
   }
 }
 @media (min-width: 480px) {
-  .intro-bio {
-    min-height: 3.75rem;
-  }
   .cv-summary {
     min-height: 5rem;
   }
@@ -242,16 +239,18 @@ body {
   }
 }
 @media (min-width: 640px) {
-  .intro-bio {
-    min-height: 2.5rem;
-  }
   .cv-summary {
     min-height: 5rem;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 696px) {
   .intro-bio {
-    min-height: 3.75rem;
+    min-height: 1.25rem;
+  }
+}
+@media (min-width: 1024px) {
+  .intro-bio {
+    min-height: 2.5rem;
   }
 }
 

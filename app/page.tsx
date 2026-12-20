@@ -1,4 +1,3 @@
-import { BooksCard, PhotosCard, TalksCard } from "@/components/about-cards";
 import { Bento } from "@/components/bento";
 import { Intro } from "@/components/intro";
 import { MediaBox } from "@/components/media-box";
@@ -60,15 +59,7 @@ export default function Home() {
         </div>
       </Band>
 
-      <Band id="life" index="03" title="Talks, Life & Books">
-        <div className={bento}>
-          <PhotosCard className="col-span-2 md:row-span-2" />
-          <TalksCard className="col-span-2 md:col-span-1 md:row-span-2 lg:col-span-2 lg:row-span-1" />
-          <BooksCard className="col-span-2 md:col-span-3 lg:col-span-2" />
-        </div>
-      </Band>
-
-      <Band id="desk" index="04" title="Creative Desk">
+      <Band id="desk" index="03" title="Creative Desk">
         <Bento />
       </Band>
     </div>

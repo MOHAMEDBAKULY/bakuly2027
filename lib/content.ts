@@ -16,7 +16,7 @@ export const profile = {
   email: "hello@example.com",
   city: "Nairobi",
   status: "Status: dummy",
-  bio: "4+ years designing and shipping products for PyCon Africa, AWS Kenya, Shariff Consultancy, SpaceXAI Kenya, Codex Kenya, FotoAlly (Founding Designer) and Audread.",
+  bio: "4+ years designing and shipping products across community, cloud, consulting and startup teams.",
 } as const;
 
 export type Emblem = "pycon" | "aws" | "shariff" | "spacexai" | "codex" | "fotoally" | "audread";
@@ -53,23 +53,11 @@ export const kindLabel: Record<WorkKind, string> = {
   research: "Research",
 };
 
-export const workedWith = [
-  "PyCon Africa",
-  "AWS Kenya",
-  "Shariff Consultancy",
-  "SpaceXAI Kenya",
-  "Codex Kenya",
-  "FotoAlly (Founding Designer)",
-  "Audread",
-];
-
-export const currentWork = [
+export const currentWork: { name: string; note?: string }[] = [
+  { name: "Builderspace", note: "Branding" },
   { name: "FotoAlly", note: "Founding Designer" },
-  { name: "Audread", note: "Design + build" },
-  { name: "Builderspace", note: "UI experiments" },
+  { name: "Audread" },
 ];
-
-export const tools = ["Figma", "Cursor", "Next.js", "Framer", "Rive", "Claude"];
 
 export const talks = [
   { title: "Talk title 01 (dummy)", event: "PyCon Africa", year: "2026" },

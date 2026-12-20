@@ -5,28 +5,8 @@ export const cardBase = "rounded-2xl border border-line bg-card";
 /** Interactive cards: colour changes are instant; only transform/opacity ever animate. */
 export const cardHover = "hover:border-line-strong hover:bg-hover";
 
-export function Card({
-  as: Tag = "div",
-  className = "",
-  children,
-}: {
-  as?: "div" | "article" | "section";
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return <Tag className={`${cardBase} p-4 ${className}`}>{children}</Tag>;
-}
-
 export function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <p className={`font-mono text-2xs uppercase tracking-[0.04em] text-micro ${className}`}>{children}</p>;
-}
-
-export function Pill({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return (
-    <span className={`inline-flex h-6 items-center rounded-full border border-line bg-inner px-2.5 text-xs text-label ${className}`}>
-      {children}
-    </span>
-  );
 }
 
 export function Band({

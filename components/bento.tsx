@@ -1,5 +1,3 @@
-import { profile } from "@/lib/content";
-import { NairobiClock } from "./clock";
 import { MediaBox } from "./media-box";
 import { Label, cardBase } from "./ui";
 
@@ -18,6 +16,7 @@ type MediaCard = { span: Span; category: string; title: string };
 const mediaCards: MediaCard[] = [
   { span: "feature", category: "UI shot", title: "Feature UI shot (dummy)" },
   { span: "tall", category: "Editorial / print", title: "Builders Space Magazine (placeholder)" },
+  { span: "square", category: "Process", title: "Process sketch (dummy)" },
   { span: "square", category: "Merch", title: "RenderCon Kenya shirt (placeholder)" },
   { span: "square", category: "UI shot", title: "Square UI shot (dummy)" },
   { span: "wide", category: "Motion", title: "Motion study (dummy)" },
@@ -53,20 +52,14 @@ const goals = [
 
 export function Bento() {
   const doneCount = goals.filter((g) => g.done).length;
-  const [feature, magazine, shirt, squareUi, motion, poster, sticker, exp1, side, icons, exp2] = mediaCards;
+  const [feature, magazine, sketch, shirt, squareUi, motion, poster, sticker, exp1, side, icons, exp2] = mediaCards;
 
   return (
     <div className="grid grid-flow-dense auto-rows-[124px] grid-cols-2 gap-3 md:auto-rows-[140px] md:grid-cols-3 lg:auto-rows-[156px] lg:grid-cols-4 lg:gap-4">
       <MediaTile c={feature} />
       <MediaTile c={magazine} />
 
-      <article className={`${widget} ${spanClass.square} justify-between`}>
-        <Label>Location</Label>
-        <div className="flex flex-col gap-1">
-          <p className="text-base font-semibold text-fg">{profile.city}, KE</p>
-          <NairobiClock />
-        </div>
-      </article>
+      <MediaTile c={sketch} />
 
       <MediaTile c={shirt} />
       <MediaTile c={squareUi} />

@@ -18,16 +18,15 @@ export const profile = {
   bio: "4+ years designing and shipping products with AWS Kenya, PyCon Africa, RenderCon Kenya, Shariff Consultancy, and Audread.",
 } as const;
 
-export type Emblem = "pycon" | "aws" | "shariff" | "spacexai" | "codex" | "fotoally" | "audread";
-
-export const brands: { name: string; note?: string; emblem: Emblem }[] = [
-  { name: "PyCon Africa", emblem: "pycon" },
-  { name: "AWS Kenya", emblem: "aws" },
-  { name: "Shariff Consultancy", emblem: "shariff" },
-  { name: "SpaceXAI Kenya", emblem: "spacexai" },
-  { name: "Codex Kenya", emblem: "codex" },
-  { name: "FotoAlly", note: "Founding Designer", emblem: "fotoally" },
-  { name: "Audread", emblem: "audread" },
+/** Marquee order. Logos are 96×96 webp in public/logos/ (rendered as 40px circles). */
+export const brands: { name: string; logo: string }[] = [
+  { name: "Codex Kenya", logo: "/logos/codex-kenya.webp" },
+  { name: "AWS User Groups Pwani", logo: "/logos/aws-user-groups-pwani.webp" },
+  { name: "SpaceXAI Kenya", logo: "/logos/spacexai-kenya.webp" },
+  { name: "Builderspace", logo: "/logos/builderspace.webp" },
+  { name: "FotoAlly", logo: "/logos/fotoally.webp" },
+  { name: "PyCon Africa", logo: "/logos/pycon-africa.webp" },
+  { name: "Shariff Consultancy", logo: "/logos/shariff-consultancy.webp" },
 ];
 
 export const works: Work[] = [

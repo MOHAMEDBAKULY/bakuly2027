@@ -49,7 +49,7 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
         <h2 id="life-title" className="text-base font-semibold text-fg">
           Life &amp; Photos
         </h2>
-        <div className="flex items-center">
+        <div className="flex items-center gap-1">
           <button type="button" aria-label="Previous slide" className={control} onClick={(e) => send({ type: "prev", motion: motionOf(e) })}>
             <span aria-hidden="true">←</span>
           </button>
@@ -60,7 +60,7 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
                   type="button"
                   aria-label={`Slide ${i + 1}: ${frames.join(" and ")}`}
                   aria-current={i === state.slide ? "true" : undefined}
-                  className="group/dot inline-flex h-10 w-6 items-center justify-center lg:h-8 lg:w-5"
+                  className="slider-dot group/dot inline-flex h-10 w-6 items-center justify-center lg:h-8 lg:w-5"
                   onClick={(e) => send({ type: "go", slide: i, motion: motionOf(e) })}
                 >
                   <span

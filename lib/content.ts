@@ -95,12 +95,8 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/example",
 };
 
-/** Life & Photos slider: 3 slides, 2 frames each. */
-export const photoSlides = [
-  ["Running", "Hikes"],
-  ["Giving Talks", "Talk Q&A"],
-  ["Community meetup", "Community moments"],
-] as const;
+/** Life & Photos slider: one photo at a time. */
+export const photos = ["Running", "Hikes", "Giving Talks", "Talk Q&A", "Community 01", "Community 02"] as const;
 
 export const books: { title: string; author: string; status: "Reading" | "Finished" }[] = [
   { title: "Book 01 (dummy)", author: "Author name", status: "Reading" },

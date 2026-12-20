@@ -1,7 +1,7 @@
 "use client";
 
 import { books } from "@/lib/content";
-import { PagerControls, usePager } from "./pager";
+import { PagerDots, PagerStatus, usePager } from "./pager";
 import { cardBase } from "./ui";
 
 const PER_PAGE = 3;
@@ -25,15 +25,11 @@ export function BooksShelf() {
         <h2 id="books-title" className="text-base font-semibold text-fg">
           Reading shelf
         </h2>
-        <PagerControls
-          noun="books"
-          counter={`${first}–${last} / ${books.length}`}
-          announce={`books ${first} to ${last} of ${books.length}`}
-          width="w-[10ch]"
-          prev={pager.prev}
-          next={pager.next}
-        />
+        <PagerDots pager={pager} />
       </div>
+      <PagerStatus>
+        Page {pager.page + 1} of {PAGES}: books {first} to {last} of {books.length}
+      </PagerStatus>
 
       <div className="overflow-hidden">
         <div className={`flex ${pager.trackClass}`} style={{ transform: `translateX(-${pager.page * 100}%)` }}>

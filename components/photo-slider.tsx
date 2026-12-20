@@ -1,11 +1,11 @@
 "use client";
 
-import { photoSlides } from "@/lib/content";
+import { photos } from "@/lib/content";
 import { MediaBox } from "./media-box";
-import { PagerControls, usePager } from "./pager";
+import { PagerArrows, PagerStatus, usePager } from "./pager";
 import { cardBase } from "./ui";
 
-const COUNT = photoSlides.length;
+const COUNT = photos.length;
 
 export function PhotoSlider({ className = "" }: { className?: string }) {
   const pager = usePager(COUNT);
@@ -21,34 +21,26 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
         <h2 id="life-title" className="text-base font-semibold text-fg">
           Life &amp; Photos
         </h2>
-        <PagerControls
-          noun="slide"
-          counter={`${pager.page + 1} / ${COUNT}`}
-          announce={photoSlides[pager.page].join(" and ")}
-          width="w-[6ch]"
-          prev={pager.prev}
-          next={pager.next}
-        />
+        <PagerArrows pager={pager} noun="photo" />
       </div>
+      <PagerStatus>
+        Photo {pager.page + 1} of {COUNT}: {photos[pager.page]}
+      </PagerStatus>
 
-      <div className="min-h-[112px] flex-1 overflow-hidden rounded-xl">
+      <div className="aspect-[4/3] min-h-[112px] flex-1 overflow-hidden rounded-xl lg:aspect-auto">
         <div className={`flex h-full ${pager.trackClass}`} style={{ transform: `translateX(-${pager.page * 100}%)` }}>
-          {photoSlides.map((frames, i) => (
+          {photos.map((label, i) => (
             <div
-              key={frames[0]}
+              key={label}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${COUNT}`}
               inert={i !== pager.page}
-              className="grid h-full w-full shrink-0 grid-cols-2 gap-2"
+              className="photo h-full w-full shrink-0 overflow-hidden rounded-xl"
             >
-              {frames.map((label) => (
-                <div key={label} className="photo min-h-0 overflow-hidden rounded-xl">
-                  <div className="photo-media h-full">
-                    <MediaBox label={label} ratio="fill" />
-                  </div>
-                </div>
-              ))}
+              <div className="photo-media h-full">
+                <MediaBox label={label} ratio="fill" />
+              </div>
             </div>
           ))}
         </div>

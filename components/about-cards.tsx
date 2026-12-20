@@ -6,12 +6,9 @@ import { Label, cardBase } from "./ui";
 export function TalksCard() {
   return (
     <section aria-labelledby="talks-title" className={`${cardBase} flex flex-col gap-1 p-4`}>
-      <div className="flex h-8 items-center justify-between lg:h-6">
-        <h2 id="talks-title" className="text-base font-semibold text-fg">
-          Talks
-        </h2>
-        <Label>{talks.length} talks</Label>
-      </div>
+      <h2 id="talks-title" className="flex h-8 items-center text-base font-semibold text-fg lg:h-6">
+        Talks
+      </h2>
       <ul className="flex flex-col divide-y divide-line">
         {talks.map((t) => (
           <li key={t.title} className="flex h-9 items-center justify-between gap-3 lg:h-8">

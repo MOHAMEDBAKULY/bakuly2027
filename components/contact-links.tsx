@@ -1,74 +1,120 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { contact, profile } from "@/lib/content";
 
-type Item = { href: string; text: string; label?: string };
-
-const primary: Item[] = [
-  { href: contact.email, text: "Email", label: `Email ${profile.email}` },
+const primary = [
+  { href: contact.email, text: profile.email },
   { href: contact.cv, text: "View CV" },
 ];
 
-const social: Item[] = [
-  { href: contact.instagram, text: "Instagram", label: "Instagram profile" },
-  { href: contact.twitter, text: "Twitter", label: "Twitter profile" },
-  { href: contact.linkedin, text: "LinkedIn", label: "LinkedIn profile" },
+const iconProps = {
+  width: 16,
+  height: 16,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;
+
+/* Glyphs adapted from Feather (MIT). */
+const social: { href: string; name: string; icon: ReactNode }[] = [
+  {
+    href: contact.instagram,
+    name: "Instagram",
+    icon: (
+      <svg {...iconProps}>
+        <rect x="2" y="2" width="20" height="20" rx="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <path d="M17.5 6.5h.01" />
+      </svg>
+    ),
+  },
+  {
+    href: contact.twitter,
+    name: "Twitter",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+      </svg>
+    ),
+  },
+  {
+    href: contact.linkedin,
+    name: "LinkedIn",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <path d="M2 9h4v12H2z" />
+        <circle cx="4" cy="4" r="2" />
+      </svg>
+    ),
+  },
 ];
 
-/* No boxes: the h-10 inline-flex is the tap area (40px below lg). Colour changes are instant. */
-const primaryLink = "inline-flex h-10 items-center gap-1 rounded-sm text-sm font-medium text-fg hover:text-body lg:h-8";
-const socialLink = "inline-flex h-10 items-center rounded-sm text-xs text-label hover:text-fg lg:h-7";
+/* No boxes: the inline-flex height is the tap area (40px below lg). Colour changes are instant. */
+const sizes = {
+  card: { text: "text-sm font-medium text-fg hover:text-body", h: "h-10 lg:h-8" },
+  footer: { text: "text-xs text-label hover:text-fg", h: "h-10 lg:h-7" },
+};
+/* 40px (32px at lg) square hit area; the negative margin lines the first glyph up with the text above. */
+const iconLink = "inline-flex h-10 w-10 items-center justify-center rounded-sm text-label hover:text-fg lg:h-8 lg:w-8";
 
-function ContactLink({ item, className, arrow }: { item: Item; className: string; arrow?: boolean }) {
+function PrimaryLink({ href, text, className }: { href: string; text: string; className: string }) {
   const content = (
     <>
-      {item.text}
-      {arrow && (
-        <span aria-hidden="true" className="text-micro">
-          ↗
-        </span>
-      )}
+      {text}
+      <span aria-hidden="true" className="text-micro">
+        ↗
+      </span>
     </>
   );
-  return item.href.startsWith("/") ? (
-    <Link href={item.href} className={className}>
+  const cls = `inline-flex items-center gap-1 rounded-sm ${className}`;
+  return href.startsWith("/") ? (
+    <Link href={href} className={cls}>
       {content}
     </Link>
   ) : (
-    <a href={item.href} aria-label={item.label} className={className}>
+    <a href={href} className={cls}>
       {content}
     </a>
   );
 }
 
-/** Email, CV and socials: one source for the intro card and the footer. */
+/** Email, CV and social icons: one source for the intro card and the footer. */
 export function ContactLinks({ variant }: { variant: "card" | "footer" }) {
-  if (variant === "card") {
-    return (
-      <div className="flex flex-col">
-        <ul className="flex gap-5">
-          {primary.map((item) => (
-            <li key={item.text}>
-              <ContactLink item={item} className={primaryLink} arrow />
-            </li>
-          ))}
-        </ul>
-        <ul className="flex gap-4">
-          {social.map((item) => (
-            <li key={item.text}>
-              <ContactLink item={item} className={socialLink} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
-  }
-  return (
-    <ul className="grid grid-cols-3 gap-x-4 sm:flex sm:gap-x-5">
-      {[...primary, ...social].map((item) => (
-        <li key={item.text}>
-          <ContactLink item={item} className={`${socialLink} gap-1`} arrow={primary.includes(item)} />
+  const s = sizes[variant];
+  const icons = (
+    <ul className="-ml-3 flex lg:-ml-2">
+      {social.map((item) => (
+        <li key={item.name}>
+          <a href={item.href} aria-label={`${item.name} profile`} title={item.name} className={iconLink}>
+            {item.icon}
+          </a>
         </li>
       ))}
     </ul>
+  );
+  const links = (
+    <ul className="flex flex-wrap gap-x-5">
+      {primary.map((item) => (
+        <li key={item.text}>
+          <PrimaryLink {...item} className={`${s.text} ${s.h}`} />
+        </li>
+      ))}
+    </ul>
+  );
+  return variant === "card" ? (
+    <div className="flex flex-col">
+      {links}
+      {icons}
+    </div>
+  ) : (
+    <div className="flex flex-wrap items-center gap-x-5">
+      {links}
+      {icons}
+    </div>
   );
 }

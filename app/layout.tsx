@@ -13,7 +13,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Mohamed Bakuly",
-  description: "Portfolio of Mohamed Bakuly (wireframe).",
+  description: "Mohamed Bakuly, Brand & Product Designer in Nairobi (wireframe).",
 };
 
 export const viewport: Viewport = {

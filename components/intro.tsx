@@ -24,8 +24,8 @@ export function Intro() {
             <h1 id="identity" className="text-3xl font-semibold tracking-[-0.02em] text-fg md:text-4xl">
               {profile.name}
             </h1>
-            <p className="flex items-center gap-1.5 text-base font-medium text-fg">
-              {profile.positioning} <span className="font-mono text-2xs text-micro">(dummy)</span>
+            <p className="text-base font-medium text-fg">
+              {profile.positioning}
             </p>
             <p className="text-xs text-label">{profile.role}</p>
             {/* Reserves Inter's measured line count per width (see .intro-bio) so the font swap can't push the grid down. */}

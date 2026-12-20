@@ -11,9 +11,9 @@ export type Work = {
 
 export const profile = {
   name: "Mohamed Bakuly",
-  positioning: "Product Designer & Builder",
+  positioning: "Brand & Product Designer",
   role: "Lead Designer @ Builderspace",
-  email: "hello@example.com",
+  email: "mohamed.bakuly@gmail.com",
   city: "Nairobi",
   status: "Status: dummy",
   bio: "4+ years designing and shipping products with AWS Kenya, PyCon Africa, RenderCon Kenya, Shariff Consultancy, and Audread.",
@@ -79,7 +79,7 @@ export const talks = [
   { title: "Talk title 03 (dummy)", year: "2024" },
 ];
 
-/** Social URLs are placeholders, like the email. Shared by the intro card and the footer. */
+/** Social URLs are placeholders. Shared by the intro card and the footer. */
 export const contact = {
   email: `mailto:${profile.email}`,
   cv: "/cv",

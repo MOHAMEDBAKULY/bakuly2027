@@ -107,12 +107,18 @@ body {
   color: var(--color-fg);
 }
 
+/*
+  Fixed 168x34 box (two lines), wider than a ~90px slot so long labels fit.
+  --tip-dx is set by the island before the tip shows, keeping it inside the marquee fade.
+*/
 .marquee-tip-anchor {
   position: absolute;
-  inset-inline: 4px;
+  left: 50%;
+  width: 168px;
+  margin-left: -84px;
   bottom: calc(100% - 6px);
-  /* Fixed two-line box so the anchor itself never resizes. */
   height: 34px;
+  translate: var(--tip-dx, 0px) 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -191,6 +197,13 @@ body {
   .marquee-slot {
     scroll-snap-align: start;
   }
+  /* The last anchor must not widen the scroll range past the final logo. */
+  .marquee-slot:last-child .marquee-tip-anchor {
+    left: auto;
+    right: 4px;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
   .marquee-tip {
     transform: none;
     transition:
@@ -249,6 +262,11 @@ body {
   }
 }
 @media (min-width: 1024px) {
+  .intro-bio {
+    min-height: 3.75rem;
+  }
+}
+@media (min-width: 1162px) {
   .intro-bio {
     min-height: 2.5rem;
   }

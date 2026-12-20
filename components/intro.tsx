@@ -80,11 +80,11 @@ export function Intro() {
           work={heroProduct}
           image={{
             src: "/hero/product-ui-showcase.webp",
-            alt: "Three mobile health app screens for appointments, profile, and sharing",
+            alt: "Three mobile health records screens for records home, lab result, and sharing and access",
             width: 1440,
-            height: 1000,
+            height: 1005,
             fit: "object-contain object-center",
-            background: "#dddddf",
+            background: "#e9eaee",
           }}
           mediaClass="aspect-[16/10] sm:aspect-[2/1]"
           className="col-span-2 lg:col-span-3"
@@ -105,12 +105,12 @@ export function Intro() {
         <PreviewCard
           work={heroVisuals.fotoally}
           image={{
-            src: "/hero/fotoally-dashboard.webp",
-            alt: "FotoAlly dashboard with jobs, balance, and messages",
+            src: "/hero/tijarahub-wallet.webp",
+            alt: "TijaraHub Wallet trading dashboard UI",
             width: 1600,
-            height: 1109,
+            height: 1301,
             fit: "object-cover object-top",
-            background: "#fbfbfb",
+            background: "#0a0a0a",
           }}
           mediaClass="aspect-[4/3] sm:aspect-[16/10]"
           className="lg:col-span-2"

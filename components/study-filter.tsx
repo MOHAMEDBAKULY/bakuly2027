@@ -18,7 +18,7 @@ export function StudyFilter({ items, rows }: { items: Work[]; rows: Record<strin
 
   return (
     <div className="flex flex-col gap-3">
-      <div role="group" aria-label="Filter case studies and research" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter case studies and research" className="flex flex-wrap gap-1.5">
         {filters.map((f) => {
           const count = f.id === "all" ? items.length : items.filter((w) => w.kind === f.id).length;
           return (
@@ -27,7 +27,7 @@ export function StudyFilter({ items, rows }: { items: Work[]; rows: Record<strin
               type="button"
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className="h-10 border border-line px-3 text-xs text-mid aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
+              className="h-10 rounded-full border border-line bg-inner px-3.5 text-xs text-label hover:border-line-strong hover:text-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-canvas"
             >
               {f.label} <span className="font-mono tabular-nums">({count})</span>
             </button>
@@ -37,7 +37,7 @@ export function StudyFilter({ items, rows }: { items: Work[]; rows: Record<strin
       <p className="sr-only" aria-live="polite">
         Showing {visible.length} items
       </p>
-      <ul className="border-t border-line">{visible.map((w) => rows[w.slug])}</ul>
+      <ul className="flex flex-col">{visible.map((w) => rows[w.slug])}</ul>
     </div>
   );
 }

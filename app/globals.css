@@ -1,16 +1,24 @@
 @import "tailwindcss";
 
 /*
-  Five neutral tokens only. Spacing uses Tailwind's 4px scale;
+  Dark bento palette. Spacing uses Tailwind's 4px scale;
   type is limited to the sizes defined below.
+  Text alphas are AA (>= 4.5:1) on canvas, card, inner and hover:
+  micro uses .47 (not .38, which measures ~3.5:1). Keep micro text off hover-2.
 */
 @theme {
   --color-*: initial;
-  --color-bg: #0b0b0b;
-  --color-surface: #161616;
-  --color-mid: #8c8c8c;
-  --color-line: #2b2b2b;
-  --color-fg: #ededed;
+  --color-canvas: #0a0a0b;
+  --color-card: #161616;
+  --color-inner: #1a1a1a;
+  --color-hover: #222224;
+  --color-hover-2: #2e2e2e;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-fg: #fafafa;
+  --color-body: rgb(255 255 255 / 0.86);
+  --color-label: rgb(255 255 255 / 0.56);
+  --color-micro: rgb(255 255 255 / 0.47);
 
   /* micro 10 · label 11 · body 13 · h3/body 14 · h2 16/18 · h1 24/26 */
   --text-*: initial;
@@ -36,8 +44,8 @@
 }
 
 html {
-  background: var(--color-bg);
-  color: var(--color-fg);
+  background: var(--color-canvas);
+  color: var(--color-body);
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
 }
@@ -91,7 +99,7 @@ body {
   height: 64px;
   align-items: center;
   justify-content: center;
-  color: var(--color-mid);
+  color: var(--color-label);
 }
 
 .marquee-logo:focus-visible {
@@ -116,7 +124,7 @@ body {
   padding: 3px 8px;
   border-radius: 9px;
   background: var(--color-fg);
-  color: var(--color-bg);
+  color: var(--color-canvas);
   font-size: var(--text-xs);
   line-height: 14px;
   font-weight: 500;
@@ -172,7 +180,7 @@ body {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
-    scrollbar-color: var(--color-line) transparent;
+    scrollbar-color: var(--color-line-strong) transparent;
   }
   .marquee-track {
     animation: none;
@@ -195,6 +203,78 @@ body {
   }
 }
 
+/*
+  Line reserves (1.25rem per line) = Inter's measured wrap at the narrow end of each width band,
+  so swapping from the fallback font never grows these paragraphs. Re-measure if copy changes.
+*/
+.intro-bio {
+  min-height: 6.25rem;
+}
+.cv-summary {
+  min-height: 8.75rem;
+}
+@media (min-width: 340px) {
+  .cv-summary {
+    min-height: 7.5rem;
+  }
+}
+@media (min-width: 360px) {
+  .intro-bio {
+    min-height: 5rem;
+  }
+}
+@media (min-width: 390px) {
+  .cv-summary {
+    min-height: 6.25rem;
+  }
+}
+@media (min-width: 480px) {
+  .intro-bio {
+    min-height: 3.75rem;
+  }
+  .cv-summary {
+    min-height: 5rem;
+  }
+}
+@media (min-width: 600px) {
+  .cv-summary {
+    min-height: 3.75rem;
+  }
+}
+@media (min-width: 640px) {
+  .intro-bio {
+    min-height: 2.5rem;
+  }
+  .cv-summary {
+    min-height: 5rem;
+  }
+}
+@media (min-width: 768px) {
+  .intro-bio {
+    min-height: 3.75rem;
+  }
+}
+
+/* Life & Photos: subtle zoom for fine pointers only, transform only. */
+.photo-media {
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .photo:hover .photo-media {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-media {
+    transition: none;
+  }
+  .photo:hover .photo-media {
+    transform: none;
+  }
+}
+
 .skip-link:not(:focus) {
   position: absolute;
   width: 1px;
@@ -213,6 +293,7 @@ body {
     display: none !important;
   }
   .print-plain {
+    background: transparent !important;
     border-color: #000 !important;
     color: #000 !important;
   }

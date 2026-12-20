@@ -95,7 +95,7 @@ function Group({ copy }: { copy?: boolean }) {
 
 export function BrandLogos() {
   return (
-    <section aria-labelledby="brands-title" className="border-t border-line py-4 md:py-6">
+    <section aria-labelledby="brands-title" className="rounded-2xl border border-line bg-card px-2 pb-2">
       <h2 id="brands-title" className="sr-only">
         Brands & teams
       </h2>

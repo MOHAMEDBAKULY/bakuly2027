@@ -53,6 +53,38 @@ export const kindLabel: Record<WorkKind, string> = {
   research: "Research",
 };
 
+export const workedWith = [
+  "PyCon Africa",
+  "AWS Kenya",
+  "Shariff Consultancy",
+  "SpaceXAI Kenya",
+  "Codex Kenya",
+  "FotoAlly (Founding Designer)",
+  "Audread",
+];
+
+export const currentWork = [
+  { name: "FotoAlly", note: "Founding Designer" },
+  { name: "Audread", note: "Design + build" },
+  { name: "Builderspace", note: "UI experiments" },
+];
+
+export const tools = ["Figma", "Cursor", "Next.js", "Framer", "Rive", "Claude"];
+
+export const talks = [
+  { title: "Talk title 01 (dummy)", event: "PyCon Africa", year: "2026" },
+  { title: "Talk title 02 (dummy)", event: "AWS Kenya", year: "2025" },
+  { title: "Talk title 03 (dummy)", event: "Local meetup", year: "2024" },
+];
+
+export const books: { title: string; author: string; status: "Reading" | "Finished" }[] = [
+  { title: "Book 01 (dummy)", author: "Author name", status: "Reading" },
+  { title: "Book 02 (dummy)", author: "Author name", status: "Reading" },
+  { title: "Book 03 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 04 (dummy)", author: "Author name", status: "Finished" },
+  { title: "Book 05 (dummy)", author: "Author name", status: "Finished" },
+];
+
 export const liveProducts = [
   { name: "FotoAlly (placeholder)", note: "Dummy: live product slot, link TBD" },
   { name: "Live product 02 (placeholder)", note: "Dummy: live product slot, link TBD" },

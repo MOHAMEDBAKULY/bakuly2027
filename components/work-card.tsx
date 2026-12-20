@@ -1,22 +1,31 @@
 import Link from "next/link";
 import { kindLabel, type Work } from "@/lib/content";
 import { MediaBox } from "./media-box";
+import { cardBase, cardHover } from "./ui";
 
 export function Tag({ children }: { children: React.ReactNode }) {
-  return <span className="border border-line px-1.5 py-0.5 font-mono text-2xs text-mid">{children}</span>;
+  return (
+    <span className="inline-flex h-5 items-center rounded-full border border-line bg-inner px-2 font-mono text-2xs text-micro">
+      {children}
+    </span>
+  );
 }
 
-export function WorkCard({ work }: { work: Work }) {
+export function FlagshipCard({ work, className = "" }: { work: Work; className?: string }) {
   return (
-    <Link href={`/work/${work.slug}`} className="group flex flex-col gap-2.5 border border-line bg-surface p-2.5 hover:border-mid">
-      <MediaBox label={`Hero media · ${work.title}`} ratio="16/9" />
-      <div className="flex flex-col gap-0.5 px-0.5">
-        <h3 className="text-base font-semibold group-hover:underline">{work.title}</h3>
-        <p className="text-sm text-mid">{work.outcome}</p>
+    <Link href={`/work/${work.slug}`} className={`${cardBase} ${cardHover} group flex min-h-0 flex-col gap-3 p-2.5 ${className}`}>
+      <div className="min-h-0 flex-1">
+        <MediaBox label={`Hero · ${work.title}`} ratio="fill" />
       </div>
-      <div className="flex flex-wrap gap-1.5 px-0.5">
-        <Tag>{work.role}</Tag>
-        <Tag>{work.year}</Tag>
+      <div className="flex flex-col gap-1.5 px-1.5 pb-1">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="truncate text-base font-semibold text-fg group-hover:underline">{work.title}</h3>
+          <span className="shrink-0 font-mono text-2xs text-micro">{work.year}</span>
+        </div>
+        <p className="truncate text-sm text-label">{work.outcome}</p>
+        <div className="flex flex-wrap gap-1.5">
+          <Tag>{work.role}</Tag>
+        </div>
       </div>
     </Link>
   );
@@ -27,13 +36,13 @@ export function WorkRow({ work }: { work: Work }) {
     <li>
       <Link
         href={`/work/${work.slug}`}
-        className="grid grid-cols-[80px_1fr] items-center gap-3 border-b border-line py-2.5 hover:bg-surface sm:grid-cols-[96px_1fr_auto]"
+        className="grid grid-cols-[72px_1fr] items-center gap-3 rounded-xl p-2 hover:bg-hover sm:grid-cols-[96px_1fr_auto]"
       >
-        <MediaBox label="Thumb" ratio="4/3" />
+        <MediaBox label="Thumb" ratio="4/3" className="rounded-lg" />
         <div className="min-w-0">
-          <p className="font-mono text-2xs text-mid">{kindLabel[work.kind]}</p>
-          <h3 className="truncate text-base font-semibold">{work.title}</h3>
-          <p className="truncate text-sm text-mid">{work.outcome}</p>
+          <p className="font-mono text-2xs text-micro">{kindLabel[work.kind]}</p>
+          <h3 className="truncate text-base font-semibold text-fg">{work.title}</h3>
+          <p className="truncate text-sm text-label">{work.outcome}</p>
         </div>
         <div className="col-span-2 flex gap-1.5 sm:col-span-1">
           <Tag>{work.role}</Tag>

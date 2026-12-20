@@ -52,6 +52,149 @@ body {
   outline-offset: 2px;
 }
 
+/* Brand marquee: 4 slots per visible width, duplicated track loops at -50%. */
+.marquee {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  container-type: inline-size;
+  /* clip, not hidden: focus must not scroll the strip; the island re-times the animation instead. */
+  overflow: clip;
+  /* Headroom for two-line tooltips, inside the clip box. */
+  padding-top: 40px;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee-slot {
+  width: 25cqw;
+  flex-shrink: 0;
+}
+
+.marquee-logo {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-mid);
+}
+
+.marquee-logo:focus-visible {
+  outline-offset: -4px;
+  color: var(--color-fg);
+}
+
+.marquee-tip-anchor {
+  position: absolute;
+  inset-inline: 4px;
+  bottom: calc(100% - 6px);
+  /* Fixed two-line box so the anchor itself never resizes. */
+  height: 34px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.marquee-tip {
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 9px;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+  line-height: 14px;
+  font-weight: 500;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(4px) scale(0.95);
+  transform-origin: bottom center;
+  /* visibility only flips after the exit fade; hidden tips can't register as layout shift on font swap. */
+  visibility: hidden;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    visibility 0s linear 150ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-logo:hover {
+    color: var(--color-fg);
+  }
+  .marquee-logo:hover .marquee-tip {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+.marquee-logo:focus .marquee-tip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.marquee-logo:focus-visible .marquee-tip,
+.marquee[data-instant] .marquee-tip {
+  transition-duration: 0ms;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Static row of 4; the other 3 are reached by horizontal scroll (swipe, trackpad, or Tab). */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-group[aria-hidden] {
+    display: none;
+  }
+  .marquee-slot {
+    scroll-snap-align: start;
+  }
+  .marquee-tip {
+    transform: none;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 150ms;
+  }
+  .marquee-logo:hover .marquee-tip,
+  .marquee-logo:focus .marquee-tip {
+    transform: none;
+  }
+}
+
 .skip-link:not(:focus) {
   position: absolute;
   width: 1px;

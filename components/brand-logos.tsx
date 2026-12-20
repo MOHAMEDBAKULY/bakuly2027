@@ -1,52 +1,108 @@
 import { brands, type Emblem } from "@/lib/content";
+import { MarqueeStrip } from "./marquee-strip";
 
-/** Placeholder emblems: swap each tile's <svg> for the real logo SVG at the same 24×24 box. */
-const emblemPaths: Record<Emblem, React.ReactNode> = {
-  circle: <circle cx="12" cy="12" r="9" />,
-  square: <rect x="3.5" y="3.5" width="17" height="17" />,
-  triangle: <path d="M12 3.5 21 20H3Z" />,
-  diamond: <path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" />,
-  hexagon: <path d="M12 2.5 20.5 7.25v9.5L12 21.5 3.5 16.75v-9.5Z" />,
-  ring: (
+/** Wireframe stand-ins: replace each with the brand's real SVG inside the same 40×40 viewBox. */
+const emblems: Record<Emblem, React.ReactNode> = {
+  // Two interlocking rounded blocks with eyes (Python-style snakes)
+  pycon: (
     <>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="4" />
+      <path d="M20 6h-6a5 5 0 0 0-5 5v5h11v2H9a5 5 0 0 0-5 5v3a5 5 0 0 0 5 5h3" />
+      <path d="M20 34h6a5 5 0 0 0 5-5v-5H20v-2h11a5 5 0 0 0 5-5v-3a5 5 0 0 0-5-5h-3" />
+      <circle cx="14" cy="10.5" r="1.25" />
+      <circle cx="26" cy="29.5" r="1.25" />
     </>
   ),
-  bars: <path d="M5 20V9M10 20V4M15 20V12M20 20V7" />,
+  // Cloud with a smile arrow underneath
+  aws: (
+    <>
+      <path d="M12 23a6 6 0 0 1 1-11.9A8 8 0 0 1 28 12a5.5 5.5 0 0 1 0 11Z" />
+      <path d="M8 29c7 4.5 17 4.5 24 0" />
+      <path d="M29 26.5 32 29l-3.5 1.5" />
+    </>
+  ),
+  // Compass: ring with a diamond needle
+  shariff: (
+    <>
+      <circle cx="20" cy="20" r="14" />
+      <path d="M20 9l4 11-4 11-4-11Z" />
+      <path d="M16 20h8" />
+    </>
+  ),
+  // Planet with a tilted orbit and satellite
+  spacexai: (
+    <>
+      <circle cx="20" cy="20" r="7" />
+      <ellipse cx="20" cy="20" rx="16" ry="6" transform="rotate(-25 20 20)" />
+      <circle cx="33" cy="12.5" r="1.75" />
+    </>
+  ),
+  // Code brackets with a slash
+  codex: (
+    <>
+      <path d="M13 11 5 20l8 9" />
+      <path d="M27 11l8 9-8 9" />
+      <path d="M23 9l-6 22" />
+    </>
+  ),
+  // Camera aperture
+  fotoally: (
+    <>
+      <circle cx="20" cy="20" r="14" />
+      <path d="M20 6 26 20M32.1 13 17 22M32.1 27 14 20M20 34l-6-14M7.9 27 23 18M7.9 13 26 20" />
+    </>
+  ),
+  // Open book with a sound wave on the spine
+  audread: (
+    <>
+      <path d="M20 12c-4-3-10-3-14-1v19c4-2 10-2 14 1 4-3 10-3 14-1V11c-4-2-10-2-14 1Z" />
+      <path d="M20 12v19" />
+      <path d="M11 20v3M14 18v7M26 18v7M29 20v3" />
+    </>
+  ),
 };
+
+function Group({ copy }: { copy?: boolean }) {
+  return (
+    <ul className="marquee-group" aria-hidden={copy || undefined} inert={copy || undefined}>
+      {brands.map((b) => {
+        const label = b.note ? `${b.name} · ${b.note}` : b.name;
+        return (
+          <li key={b.name} className="marquee-slot">
+            <button type="button" className="marquee-logo" aria-label={label} tabIndex={copy ? -1 : undefined}>
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {emblems[b.emblem]}
+              </svg>
+              <span className="marquee-tip-anchor" aria-hidden="true">
+                <span className="marquee-tip">{label}</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export function BrandLogos() {
   return (
-    <section aria-labelledby="brands-title" className="border-t border-line py-6 md:py-8">
-      <h2 id="brands-title" className="mb-3 font-mono text-xs text-mid">
+    <section aria-labelledby="brands-title" className="border-t border-line py-4 md:py-6">
+      <h2 id="brands-title" className="sr-only">
         Brands & teams
       </h2>
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-        {brands.map((b) => (
-          <li
-            key={b.name}
-            className="flex h-16 min-w-0 items-center gap-2.5 border border-line bg-surface px-3 last:col-span-2 sm:last:col-span-1"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.25"
-              className="shrink-0 text-mid"
-              aria-hidden="true"
-            >
-              {emblemPaths[b.emblem]}
-            </svg>
-            <span className="flex min-w-0 flex-col">
-              <span className="text-xs font-semibold leading-tight">{b.name}</span>
-              {b.note && <span className="text-2xs text-mid">{b.note}</span>}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <MarqueeStrip>
+        <Group />
+        <Group copy />
+      </MarqueeStrip>
     </section>
   );
 }

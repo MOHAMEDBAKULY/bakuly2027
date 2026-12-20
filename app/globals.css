@@ -44,6 +44,8 @@
 }
 
 html {
+  /* Anchored sections and focused elements stay clear of the fixed dock (48px pill + 12px inset). */
+  scroll-padding-block: 16px calc(76px + env(safe-area-inset-bottom));
   background: var(--color-canvas);
   color: var(--color-body);
   color-scheme: dark;
@@ -53,6 +55,8 @@ html {
 body {
   font-family: var(--font-sans);
   overflow-x: clip;
+  /* The page always ends above the dock. */
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
 }
 
 :focus-visible {
@@ -311,6 +315,59 @@ body {
   }
 }
 
+/* Dock tooltips: same motion as the marquee tips (150ms ease-out, transform/opacity, instant on keyboard focus). */
+.dock-tip {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  padding: 3px 8px;
+  border-radius: 9px;
+  background: var(--color-fg);
+  color: var(--color-canvas);
+  font-size: var(--text-xs);
+  line-height: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  /* -50% centring lives in transform: the minifier drops a separate translate next to transform. */
+  transform: translateX(-50%) translateY(4px) scale(0.95);
+  transform-origin: bottom center;
+  visibility: hidden;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    visibility 0s linear 150ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dock-icon:hover .dock-tip {
+    opacity: 1;
+    transform: translateX(-50%);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+.dock-icon:focus-visible .dock-tip {
+  opacity: 1;
+  transform: translateX(-50%);
+  visibility: visible;
+  transition-duration: 0ms;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-tip {
+    transform: translateX(-50%);
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 150ms;
+  }
+  .dock-icon:hover .dock-tip,
+  .dock-icon:focus-visible .dock-tip {
+    transform: translateX(-50%);
+  }
+}
+
 .skip-link:not(:focus) {
   position: absolute;
   width: 1px;
@@ -324,6 +381,9 @@ body {
   body {
     background: #fff;
     color: #000;
+  }
+  body {
+    padding-bottom: 0;
   }
   .no-print {
     display: none !important;

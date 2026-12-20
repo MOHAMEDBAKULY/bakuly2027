@@ -70,7 +70,8 @@ export function PagerArrows({ pager, noun }: { pager: Pager; noun: string }) {
 /**
  * One dot per page, roving tabindex: only the active dot is a tab stop, and when a dot has
  * focus, ArrowLeft/Right (handled by the card) move focus along with the page.
- * Dots are micro (~4.8:1 on card) and fg when active; the button is a 24px (40px tall below lg) hit area.
+ * Dots are micro (~4.8:1 on card) and fg when active, on a 14px pitch (8px visual gap). Hit areas split
+ * the pitch at the midpoints, the outer two extend 5px outward, and all are 24px tall (40px below lg).
  */
 export function PagerDots({ pager }: { pager: Pager }) {
   const group = useRef<HTMLDivElement>(null);
@@ -91,7 +92,7 @@ export function PagerDots({ pager }: { pager: Pager }) {
             aria-current={active ? "true" : undefined}
             tabIndex={active ? 0 : -1}
             onClick={(e) => pager.goto(i, e)}
-            className="group inline-flex h-10 w-6 items-center justify-center rounded-full lg:h-6"
+            className="group inline-flex h-10 w-3.5 items-center justify-center rounded-full first:w-[19px] first:justify-end first:pr-1 last:w-[19px] last:justify-start last:pl-1 lg:h-6"
           >
             <span
               aria-hidden="true"

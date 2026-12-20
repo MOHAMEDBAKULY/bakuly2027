@@ -21,7 +21,7 @@ export function Band({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 pt-10 md:pt-12">
+    <section id={id} aria-labelledby={`${id}-title`} className="pt-10 md:pt-12">
       <div className="mb-3 flex items-center gap-3 lg:mb-4">
         <span className="font-mono text-2xs text-micro">{index}</span>
         <h2 id={`${id}-title`} className="text-lg font-semibold text-fg md:text-xl">

@@ -15,7 +15,6 @@ export const profile = {
   role: "Lead Designer @ Builderspace",
   email: "mohamed.bakuly@gmail.com",
   city: "Nairobi",
-  status: "Status: dummy",
   bio: "4+ years designing and shipping products with AWS Kenya, PyCon Africa, RenderCon Kenya, Shariff Consultancy, and Audread.",
 } as const;
 
@@ -108,12 +107,6 @@ export const books: { title: string; author: string; status: "Reading" | "Finish
   { title: "Book 07 (dummy)", author: "Author name", status: "Finished" },
   { title: "Book 08 (dummy)", author: "Author name", status: "Finished" },
   { title: "Book 09 (dummy)", author: "Author name", status: "Finished" },
-  { title: "Book 10 (dummy)", author: "Author name", status: "Finished" },
-  { title: "Book 11 (dummy)", author: "Author name", status: "Finished" },
-  { title: "Book 12 (dummy)", author: "Author name", status: "Finished" },
-  { title: "Book 13 (dummy)", author: "Author name", status: "Finished" },
-  { title: "Book 14 (dummy)", author: "Author name", status: "Finished" },
-  { title: "Book 15 (dummy)", author: "Author name", status: "Finished" },
 ];
 
 export const liveProducts = ["FotoAlly (placeholder)", "Live product 02 (placeholder)", "Live product 03 (placeholder)"];

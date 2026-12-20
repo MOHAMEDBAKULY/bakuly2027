@@ -18,10 +18,6 @@ export function Intro() {
       <div className="flex min-w-0 flex-col gap-3 lg:col-span-4 lg:gap-4">
         <article className={`${cardBase} flex flex-1 flex-col gap-5 p-5`}>
           <div className="flex flex-col gap-2">
-            <p className="inline-flex h-6 w-fit items-center gap-1.5 rounded-full border border-line px-2.5 text-xs text-fg">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-fg" aria-hidden="true" />
-              {profile.status}
-            </p>
             <h1 id="identity" className="text-3xl font-semibold tracking-[-0.02em] text-fg md:text-4xl">
               {profile.name}
             </h1>

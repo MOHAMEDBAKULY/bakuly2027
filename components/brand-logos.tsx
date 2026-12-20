@@ -10,9 +10,6 @@ function Group({ copy }: { copy?: boolean }) {
             <span className="logo-disc">
               <img src={b.logo} alt="" width={40} height={40} decoding="async" />
             </span>
-            <span className="marquee-tip-anchor" aria-hidden="true">
-              <span className="marquee-tip">{b.name}</span>
-            </span>
           </button>
         </li>
       ))}
@@ -22,9 +19,9 @@ function Group({ copy }: { copy?: boolean }) {
 
 export function BrandLogos() {
   return (
-    <section aria-labelledby="brands-title" className="rounded-2xl border border-line bg-card px-2">
-      <h2 id="brands-title" className="sr-only">
-        Brands & teams
+    <section aria-labelledby="brands-title" className="rounded-2xl border border-line bg-card px-3 pt-3">
+      <h2 id="brands-title" className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">
+        Clients
       </h2>
       <MarqueeStrip>
         <Group />

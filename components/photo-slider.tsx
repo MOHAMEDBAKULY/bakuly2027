@@ -159,7 +159,7 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
                   />
                 ) : null}
               </div>
-              <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full border border-white/10 bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md">
+              <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] px-2.5 py-1 text-[11px] font-medium text-[#FFFFFF] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md">
                 {photo.tag}
               </span>
             </div>

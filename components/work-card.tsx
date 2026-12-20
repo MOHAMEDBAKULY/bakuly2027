@@ -41,12 +41,14 @@ export type HeroImage = {
 export function PreviewCard({
   work,
   image,
+  chip,
   mediaClass = "",
   fill = false,
   className = "",
 }: {
   work: Work;
   image: HeroImage;
+  chip: string;
   mediaClass?: string;
   fill?: boolean;
   className?: string;
@@ -71,6 +73,9 @@ export function PreviewCard({
           decoding="async"
           className={`hero-shot absolute inset-0 h-full w-full ${image.fit}`}
         />
+        <span className="hero-chip pointer-events-none absolute bottom-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.78)] px-2.5 py-1 text-xs font-medium tracking-tight text-[#FFFFFF] backdrop-blur-md">
+          {chip}
+        </span>
       </span>
     </Link>
   );

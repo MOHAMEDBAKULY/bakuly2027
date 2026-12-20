@@ -86,6 +86,7 @@ export function Intro() {
             fit: "object-contain object-center",
             background: "#e9eaee",
           }}
+          chip="Hospital Management System"
           mediaClass="aspect-[16/10] sm:aspect-[2/1]"
           className="col-span-2 lg:col-span-3"
         />
@@ -99,6 +100,7 @@ export function Intro() {
             fit: "object-cover object-center lg:object-contain",
             background: "#f5c208",
           }}
+          chip="Builderspace Magazine"
           fill
           className="row-span-2 lg:row-span-1"
         />
@@ -112,6 +114,7 @@ export function Intro() {
             fit: "object-cover object-top",
             background: "#0a0a0a",
           }}
+          chip="TijaraHub Trading Dashboard"
           mediaClass="aspect-[4/3] sm:aspect-[16/10]"
           className="lg:col-span-2"
         />
@@ -125,6 +128,7 @@ export function Intro() {
             fit: "object-cover object-center",
             background: "#f4f5f7",
           }}
+          chip="Audread Logo"
           mediaClass="aspect-[4/3] sm:aspect-[16/10]"
         />
         <ClockCard className="col-span-2 lg:col-span-1" />

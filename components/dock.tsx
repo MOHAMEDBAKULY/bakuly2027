@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const pill =
-  "pointer-events-auto flex items-center gap-1 rounded-full border border-line-strong bg-card/80 p-1 shadow-[0_8px_24px_rgb(0_0_0/0.45)] backdrop-blur-md";
+const pill = "dock-pill pointer-events-auto flex items-center gap-1 rounded-full p-1";
 const textLink = "inline-flex h-10 items-center rounded-full px-4 text-sm font-medium";
 const iconLink = "dock-icon relative inline-flex h-10 w-10 items-center justify-center rounded-full";
 const state = (active: boolean) => (active ? "bg-hover-2 text-fg" : "text-label hover:bg-hover hover:text-fg");
@@ -30,7 +29,7 @@ export function Dock() {
   return (
     <nav
       aria-label="Primary"
-      className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center gap-2 px-4 pb-[calc(12px+env(safe-area-inset-bottom))]"
+      className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center gap-2 px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(1.75rem+env(safe-area-inset-bottom))]"
     >
       <ul className={pill}>
         <li>

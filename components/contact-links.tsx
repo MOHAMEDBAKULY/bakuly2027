@@ -83,8 +83,9 @@ function PrimaryLink({ href, text, label, className }: { href: string; text: str
       {content}
     </Link>
   ) : (
-    <a href={href} aria-label={label} className={cls}>
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}>
       {content}
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }

@@ -84,9 +84,9 @@ export const talks = [
   { title: "Master the Pen Tool", place: "Online", year: "2026", href: "https://designradio.eventparlour.com/e/M32QMV" },
 ];
 
-/** Shared by the intro card and the footer. */
+/** Shared by the intro card, the footer, and the CV page. */
 export const contact = {
-  email: `mailto:${profile.email}`,
+  email: `https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`,
   cv: "/cv",
   instagram: "https://www.instagram.com/mohamed.bakuly/",
   twitter: "https://x.com/mohamedbakuly",

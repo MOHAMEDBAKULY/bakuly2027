@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
+import { contact, profile } from "@/lib/content";
 import { PrintButton } from "./print-button";
 
 export const metadata: Metadata = { title: "CV · Mohamed Bakuly" };
@@ -104,7 +105,10 @@ export default function CvPage() {
           <p className="cv-row text-xs text-label print-plain">
             <span>Nairobi, Kenya</span>
             <span className="cv-sep" aria-hidden="true"> · </span>
-            <a href="mailto:mohamed.bakuly@gmail.com" className={link}>mohamed.bakuly@gmail.com</a>
+            <a href={contact.email} {...external} className={link}>
+              {profile.email}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
             <span className="cv-sep" aria-hidden="true"> · </span>
             <a href="tel:+254791701364" className={`${link} tabular-nums`}>+254 791 701 364</a>
           </p>

@@ -73,9 +73,9 @@ export const currentWork: { name: string; note: string }[] = [
 
 /** Experiments: swap each href for the real URL; status is optional. */
 export const experiments: { name: string; href: string; status?: string }[] = [
-  { name: "Photo Album Website (dummy)", href: "https://example.com/photo-album", status: "Live" },
-  { name: "Calendar (dummy)", href: "https://example.com/calendar", status: "WIP" },
-  { name: "Experiment 03 (dummy)", href: "https://example.com/experiment-03" },
+  { name: "Stadium Viewer 3D", href: "https://talanta-stadium-viewer.vercel.app/", status: "Live" },
+  { name: "Museum Visit 3D", href: "https://museum-of-kenya.vercel.app/", status: "Live" },
+  { name: "Chat UI", href: "https://claude-chat-ui-sooty.vercel.app/", status: "Live" },
 ];
 
 export const talks = [

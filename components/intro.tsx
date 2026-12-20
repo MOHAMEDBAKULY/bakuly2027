@@ -48,6 +48,8 @@ export function Intro() {
                 <li key={x.name}>
                   <a
                     href={x.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={`flex h-10 items-center justify-between gap-3 px-3 text-fg hover:bg-hover lg:h-9 ${i === 0 ? "rounded-t-[11px]" : ""} ${i === experiments.length - 1 ? "rounded-b-[11px]" : ""}`}
                   >
                     <span className="truncate">{x.name}</span>
@@ -57,6 +59,7 @@ export function Intro() {
                         ↗
                       </span>
                     </span>
+                    <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </li>
               ))}

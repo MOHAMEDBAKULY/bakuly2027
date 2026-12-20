@@ -6,7 +6,7 @@ import { PagerArrows, PagerStatus, usePager } from "./pager";
 import { cardBase } from "./ui";
 
 const COUNT = photos.length;
-const AUTO_MS = 4500;
+const AUTO_MS = 2500;
 
 function near(page: number, i: number) {
   const d = Math.abs(i - page);
@@ -135,7 +135,7 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
       </PagerStatus>
 
       <div className="aspect-[4/3] min-h-[112px] flex-1 overflow-hidden rounded-xl lg:aspect-auto">
-        <div className={`flex h-full ${pager.trackClass}`} style={{ transform: `translateX(-${pager.page * 100}%)` }}>
+        <div className={`photo-track flex h-full ${pager.trackClass}`} style={{ transform: `translateX(-${pager.page * 100}%)` }}>
           {photos.map((photo, i) => (
             <div
               key={photo.src}

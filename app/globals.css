@@ -378,8 +378,8 @@ body {
   filter: drop-shadow(0 0 8px rgba(225, 48, 108, 0.55));
 }
 .social-x:focus-visible {
-  color: #ec4899;
-  filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.55));
+  color: #facc15;
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.55));
 }
 .social-github:focus-visible {
   color: #4ade80;
@@ -395,8 +395,8 @@ body {
     filter: drop-shadow(0 0 8px rgba(225, 48, 108, 0.55));
   }
   .social-x:hover {
-    color: #ec4899;
-    filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.55));
+    color: #facc15;
+    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.55));
   }
   .social-linkedin:hover {
     color: #38bdf8;
@@ -417,8 +417,12 @@ body {
 .slider-track {
   transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
 }
+.photo-track.slider-track {
+  transition-duration: 380ms;
+}
 @media (prefers-reduced-motion: reduce) {
-  .slider-track {
+  .slider-track,
+  .photo-track.slider-track {
     transition: none;
   }
 }

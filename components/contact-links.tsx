@@ -107,7 +107,6 @@ export function ContactLinks({ variant }: { variant: "card" | "footer" }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${item.name} (opens in a new tab)`}
-            title={item.name}
             className={`${iconLink} ${item.tone}`}
           >
             {item.icon}

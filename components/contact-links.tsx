@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { contact, profile } from "@/lib/content";
 
-const primary = [
+const primary: { href: string; text: string; label?: string }[] = [
   { href: contact.email, text: profile.email },
-  { href: contact.cv, text: "View CV" },
+  { href: contact.cv, text: "CV", label: "View CV" },
 ];
 
 const iconProps = {
@@ -62,22 +62,26 @@ const sizes = {
 /* 40px (32px at lg) square hit area; the negative margin lines the first glyph up with the text above. */
 const iconLink = "inline-flex h-10 w-10 items-center justify-center rounded-sm text-label hover:text-fg lg:h-8 lg:w-8";
 
-function PrimaryLink({ href, text, className }: { href: string; text: string; className: string }) {
+/* Underline on the text only (not the arrow); only its colour transitions. */
+const underline =
+  "underline decoration-micro decoration-1 underline-offset-[3px] transition-[text-decoration-color] duration-150 ease-out group-hover:decoration-fg group-focus-visible:decoration-fg";
+
+function PrimaryLink({ href, text, label, className }: { href: string; text: string; label?: string; className: string }) {
   const content = (
     <>
-      {text}
+      <span className={underline}>{text}</span>
       <span aria-hidden="true" className="text-micro">
         ↗
       </span>
     </>
   );
-  const cls = `inline-flex items-center gap-1 rounded-sm ${className}`;
+  const cls = `group inline-flex items-center gap-1 rounded-sm ${className}`;
   return href.startsWith("/") ? (
-    <Link href={href} className={cls}>
+    <Link href={href} aria-label={label} className={cls}>
       {content}
     </Link>
   ) : (
-    <a href={href} className={cls}>
+    <a href={href} aria-label={label} className={cls}>
       {content}
     </a>
   );

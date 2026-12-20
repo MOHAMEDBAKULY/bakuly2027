@@ -1,3 +1,5 @@
-# New repo
+# Bakuly2027
 
-This repo was created by a Cursor cloud agent.
+Mohamed Bakuly's 2027 portfolio website.
+
+Stack: TBD.

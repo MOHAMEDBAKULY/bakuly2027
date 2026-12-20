@@ -79,12 +79,12 @@ export const experiments: { name: string; href: string; status?: string }[] = [
 ];
 
 export const talks = [
-  { title: "Talk title 01 (dummy)", year: "2026" },
-  { title: "Talk title 02 (dummy)", year: "2025" },
-  { title: "Talk title 03 (dummy)", year: "2024" },
+  { title: "Beyond AI Slop", place: "Nairobi", year: "2026", href: "https://beyond-ai-slop.vercel.app/1" },
+  { title: "Grok Bot for Designers", place: "Nairobi", year: "2026", href: "https://www.figma.com/slides/DDf7zLO6j73ARuBodeNKPC" },
+  { title: "Master the Pen Tool", place: "Online", year: "2026", href: "https://designradio.eventparlour.com/e/M32QMV" },
 ];
 
-/** Social URLs are placeholders. Shared by the intro card and the footer. */
+/** Shared by the intro card and the footer. */
 export const contact = {
   email: `mailto:${profile.email}`,
   cv: "/cv",

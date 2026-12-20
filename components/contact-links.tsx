@@ -71,20 +71,13 @@ const sizes = {
 /* 40px (32px at lg) square hit area; the negative margin lines the first glyph up with the text above. */
 const iconLink = "inline-flex h-10 w-10 items-center justify-center rounded-sm text-label hover:text-fg lg:h-8 lg:w-8";
 
-/* Underline on the text only (not the arrow); only its colour transitions. */
+/* Thin muted underline; only its colour transitions. */
 const underline =
   "underline decoration-micro decoration-1 underline-offset-[3px] transition-[text-decoration-color] duration-150 ease-out group-hover:decoration-fg group-focus-visible:decoration-fg";
 
 function PrimaryLink({ href, text, label, className }: { href: string; text: string; label?: string; className: string }) {
-  const content = (
-    <>
-      <span className={underline}>{text}</span>
-      <span aria-hidden="true" className="text-micro">
-        ↗
-      </span>
-    </>
-  );
-  const cls = `group inline-flex items-center gap-1 rounded-sm ${className}`;
+  const content = <span className={underline}>{text}</span>;
+  const cls = `group inline-flex items-center rounded-sm ${className}`;
   return href.startsWith("/") ? (
     <Link href={href} aria-label={label} className={cls}>
       {content}

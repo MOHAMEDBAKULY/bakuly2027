@@ -73,12 +73,26 @@ export const currentWork: { name: string; note?: string }[] = [
   { name: "Audread" },
 ];
 
-/** Slide/video URLs are placeholders, like the email. */
 export const talks = [
-  { title: "Talk title 01 (dummy)", event: "PyCon Africa", year: "2026", slides: "https://example.com/talks/01/slides", video: "https://example.com/talks/01/video" },
-  { title: "Talk title 02 (dummy)", event: "AWS Kenya", year: "2025", slides: "https://example.com/talks/02/slides", video: "https://example.com/talks/02/video" },
-  { title: "Talk title 03 (dummy)", event: "Local meetup", year: "2024", slides: "https://example.com/talks/03/slides", video: "https://example.com/talks/03/video" },
+  { title: "Talk title 01 (dummy)", year: "2026" },
+  { title: "Talk title 02 (dummy)", year: "2025" },
+  { title: "Talk title 03 (dummy)", year: "2024" },
 ];
+
+/** Social URLs are placeholders, like the email. Shared by the intro card and the footer. */
+export const contact = {
+  email: `mailto:${profile.email}`,
+  cv: "/cv",
+  instagram: "https://www.instagram.com/example",
+  linkedin: "https://www.linkedin.com/in/example",
+};
+
+/** Life & Photos slider: 3 slides, 2 frames each. */
+export const photoSlides = [
+  ["Running", "Hikes"],
+  ["Giving Talks", "Talk Q&A"],
+  ["Community meetup", "Community moments"],
+] as const;
 
 export const books: { title: string; author: string; status: "Reading" | "Finished" }[] = [
   { title: "Book 01 (dummy)", author: "Author name", status: "Reading" },

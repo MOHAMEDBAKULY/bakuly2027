@@ -1,5 +1,6 @@
 import { talks } from "@/lib/content";
 import { NairobiClock } from "./clock";
+import { TimeOrb } from "./time-orb";
 import { Label, cardBase } from "./ui";
 
 /** Link rows: title left, place · year right. The negative inset lets the hover fill bleed past the text. */
@@ -33,9 +34,12 @@ export function TalksCard() {
 
 export function ClockCard({ className = "" }: { className?: string }) {
   return (
-    <div className={`${cardBase} flex items-center justify-between gap-3 p-4 lg:flex-col lg:items-start ${className}`}>
-      <Label>Nairobi time</Label>
-      <NairobiClock />
+    <div className={`${cardBase} relative flex items-center justify-between gap-3 overflow-hidden p-4 lg:flex-col lg:items-start ${className}`}>
+      <TimeOrb />
+      <div className="clock-copy relative z-10 flex w-full items-center justify-between gap-3 lg:flex-col lg:items-start">
+        <Label className="text-fg">Nairobi time</Label>
+        <NairobiClock />
+      </div>
     </div>
   );
 }

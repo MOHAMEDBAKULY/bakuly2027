@@ -8,6 +8,12 @@ const PER_PAGE = 3;
 const PAGES = Math.ceil(books.length / PER_PAGE);
 const pages = Array.from({ length: PAGES }, (_, i) => books.slice(i * PER_PAGE, (i + 1) * PER_PAGE));
 
+const badge: Record<(typeof books)[number]["status"], string> = {
+  Reading: "bg-[#dcfce7] text-[#14532d]",
+  Next: "bg-[#fef3c7] text-[#854d0e]",
+  Finished: "bg-[#3f3f46] text-[#e4e4e7]",
+};
+
 /** Reading shelf: 3 books per page; off-page books are inert. */
 export function BooksShelf() {
   const pager = usePager(PAGES);
@@ -44,21 +50,23 @@ export function BooksShelf() {
             >
               {page.map((b) => (
                 <li key={b.title} className="flex h-9 min-w-0 items-center gap-2.5 lg:h-8">
-                  <span
-                    className="relative h-9 w-6 shrink-0 overflow-hidden rounded-[4px] border border-line bg-inner lg:h-8 lg:w-[22px]"
-                    role="img"
-                    aria-label={`Cover placeholder: ${b.title}`}
-                  >
-                    <span className="absolute inset-y-0 left-1 w-px bg-line-strong" aria-hidden="true" />
+                  <span className="relative h-9 w-6 shrink-0 overflow-hidden rounded-[4px] border border-line bg-inner lg:h-8 lg:w-[22px]">
+                    <img
+                      src={b.cover}
+                      alt=""
+                      width={b.width}
+                      height={b.height}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="truncate text-xs font-medium text-fg">{b.title}</span>
                     <span className="truncate text-2xs text-micro">{b.author}</span>
                   </span>
                   <span
-                    className={`inline-flex h-4 shrink-0 items-center rounded-full border px-1.5 font-mono text-2xs leading-none ${
-                      b.status === "Reading" ? "border-fg bg-fg text-canvas" : "border-line bg-inner text-label"
-                    }`}
+                    className={`inline-flex h-4 min-w-[4.25rem] shrink-0 items-center justify-center rounded-full px-1.5 font-mono text-2xs leading-none ${badge[b.status]}`}
                   >
                     {b.status}
                   </span>

@@ -24,7 +24,7 @@ export function NairobiClock() {
   return (
     <span className="flex flex-col gap-0.5 font-mono tabular-nums">
       <span className="inline-block w-[8ch] text-xl text-fg">{time}</span>
-      <span className="text-2xs text-micro">EAT · UTC+3</span>
+      <span className="text-2xs text-label">EAT · UTC+3</span>
     </span>
   );
 }

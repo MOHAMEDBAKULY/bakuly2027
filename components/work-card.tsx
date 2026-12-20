@@ -25,19 +25,28 @@ export function FlagshipCard({ work, className = "" }: { work: Work; className?:
   );
 }
 
+export type HeroImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  fit: string;
+  background: string;
+};
+
 /**
- * Hero preview: the frame is the whole card, with one corner label. Below lg the card keeps
+ * Hero preview: the artwork fills the card. Below lg the card keeps
  * `mediaClass` (an aspect ratio) unless `fill`; from lg every preview fills its grid cell.
  */
 export function PreviewCard({
   work,
-  label,
+  image,
   mediaClass = "",
   fill = false,
   className = "",
 }: {
   work: Work;
-  label: string;
+  image: HeroImage;
   mediaClass?: string;
   fill?: boolean;
   className?: string;
@@ -46,9 +55,23 @@ export function PreviewCard({
     <Link
       href={`/work/${work.slug}`}
       aria-label={`${work.title.replace(" (dummy)", "")} — view project`}
-      className={`${cardBase} ${cardHover} block min-h-0 min-w-0 overflow-hidden ${className}`}
+      className={`${cardBase} ${cardHover} group block min-h-0 min-w-0 overflow-hidden ${className}`}
     >
-      <MediaBox label={label} ratio="fill" bare className={fill ? "" : `${mediaClass} lg:aspect-auto`} />
+      <span
+        className={`relative block w-full overflow-hidden ${fill ? "h-full" : `h-full ${mediaClass} lg:aspect-auto`}`}
+        style={{ background: image.background }}
+      >
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className={`hero-shot absolute inset-0 h-full w-full ${image.fit}`}
+        />
+      </span>
     </Link>
   );
 }

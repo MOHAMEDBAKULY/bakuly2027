@@ -78,18 +78,55 @@ export function Intro() {
         <h2 className="sr-only">Selected work</h2>
         <PreviewCard
           work={heroProduct}
-          label="Product UI · preview"
+          image={{
+            src: "/hero/product-ui-showcase.webp",
+            alt: "Three mobile health app screens for appointments, profile, and sharing",
+            width: 1440,
+            height: 1000,
+            fit: "object-contain object-center",
+            background: "#dddddf",
+          }}
           mediaClass="aspect-[16/10] sm:aspect-[2/1]"
           className="col-span-2 lg:col-span-3"
         />
-        <PreviewCard work={heroVisuals.poster} label="Poster · Builderspace" fill className="row-span-2 lg:row-span-1" />
+        <PreviewCard
+          work={heroVisuals.poster}
+          image={{
+            src: "/hero/builderspace-year-one.webp",
+            alt: "Builders Space Year One magazine cover",
+            width: 1000,
+            height: 1415,
+            fit: "object-cover object-center lg:object-contain",
+            background: "#f5c208",
+          }}
+          fill
+          className="row-span-2 lg:row-span-1"
+        />
         <PreviewCard
           work={heroVisuals.fotoally}
-          label="Visual · FotoAlly"
+          image={{
+            src: "/hero/fotoally-dashboard.webp",
+            alt: "FotoAlly dashboard with jobs, balance, and messages",
+            width: 1600,
+            height: 1109,
+            fit: "object-cover object-top",
+            background: "#fbfbfb",
+          }}
           mediaClass="aspect-[4/3] sm:aspect-[16/10]"
           className="lg:col-span-2"
         />
-        <PreviewCard work={heroVisuals.audread} label="Visual · Audread" mediaClass="aspect-[4/3] sm:aspect-[16/10]" />
+        <PreviewCard
+          work={heroVisuals.audread}
+          image={{
+            src: "/hero/audread-icons.webp",
+            alt: "Six Audread mascot app icon variants",
+            width: 960,
+            height: 960,
+            fit: "object-cover object-center",
+            background: "#f4f5f7",
+          }}
+          mediaClass="aspect-[4/3] sm:aspect-[16/10]"
+        />
         <ClockCard className="col-span-2 lg:col-span-1" />
         <PhotoSlider className="col-span-2 md:col-span-1 lg:col-span-2" />
         <div className="col-span-2 flex flex-col gap-3 md:col-span-1 lg:col-span-2 lg:gap-4">

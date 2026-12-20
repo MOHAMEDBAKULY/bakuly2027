@@ -42,7 +42,7 @@ function formatMs(ms: number) {
   return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
 }
 
-const btn = "h-10 w-24 border border-line bg-bg text-sm hover:border-mid disabled:text-mid disabled:hover:border-line";
+const btn = "h-10 w-20 border border-line bg-bg text-xs hover:border-mid disabled:text-mid disabled:hover:border-line";
 
 export function StopwatchWidget() {
   const [state, send] = useReducer(stopwatch, { status: "idle" });
@@ -56,14 +56,14 @@ export function StopwatchWidget() {
   const primaryLabel = state.status === "running" ? "Pause" : state.status === "paused" ? "Resume" : "Start";
 
   return (
-    <div className="flex h-full flex-col justify-between gap-4 border border-line bg-surface p-4">
+    <div className="flex h-full flex-col justify-between gap-3 border border-line bg-surface p-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold">Stopwatch</h3>
-        <span className="font-mono text-xs text-mid" aria-live="polite">
+        <h3 className="text-base font-semibold">Stopwatch</h3>
+        <span className="font-mono text-2xs text-mid" aria-live="polite">
           state: <span className="inline-block w-[7ch]">{state.status}</span>
         </span>
       </div>
-      <p className="font-mono text-3xl tabular-nums" aria-hidden="true">
+      <p className="font-mono text-xl tabular-nums" aria-hidden="true">
         {formatMs(elapsedMs(state))}
       </p>
       <div className="flex gap-2">
@@ -114,12 +114,12 @@ export function SubmitWidget() {
   }, [state, attempt]);
 
   return (
-    <div className="flex h-full flex-col justify-between gap-4 border border-line bg-surface p-4">
+    <div className="flex h-full flex-col justify-between gap-3 border border-line bg-surface p-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold">Submit state machine</h3>
-        <span className="font-mono text-xs text-mid">alternates success / error</span>
+        <h3 className="text-base font-semibold">Submit state machine</h3>
+        <span className="font-mono text-2xs text-mid">alternates success / error</span>
       </div>
-      <p className="font-mono text-xl" role="status">
+      <p className="font-mono text-lg" role="status">
         {submitCopy[state]}
       </p>
       <div className="flex gap-2">

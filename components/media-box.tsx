@@ -1,6 +1,7 @@
-type Ratio = "16/10" | "4/3" | "1/1" | "3/4" | "fill";
+type Ratio = "16/9" | "16/10" | "4/3" | "1/1" | "3/4" | "fill";
 
 const ratioClass: Record<Ratio, string> = {
+  "16/9": "aspect-video",
   "16/10": "aspect-[16/10]",
   "4/3": "aspect-[4/3]",
   "1/1": "aspect-square",
@@ -19,7 +20,7 @@ export function MediaBox({ label, ratio = "16/10" }: { label: string; ratio?: Ra
         <line x1="0" y1="0" x2="100%" y2="100%" stroke="currentColor" />
         <line x1="100%" y1="0" x2="0" y2="100%" stroke="currentColor" />
       </svg>
-      <span className="absolute left-2 top-2 bg-surface px-2 py-1 font-mono text-xs text-mid">{label}</span>
+      <span className="absolute left-1.5 top-1.5 bg-surface px-1.5 py-0.5 font-mono text-2xs text-mid">{label}</span>
     </div>
   );
 }

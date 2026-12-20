@@ -16,7 +16,20 @@ export const profile = {
   email: "hello@example.com",
   city: "Nairobi",
   status: "Status: dummy",
+  bio: "4+ years designing and shipping products for PyCon Africa, AWS Kenya, Shariff Consultancy, SpaceXAI Kenya, Codex Kenya, FotoAlly (Founding Designer) and Audread.",
 } as const;
+
+export type Emblem = "circle" | "square" | "triangle" | "diamond" | "hexagon" | "ring" | "bars";
+
+export const brands: { name: string; note?: string; emblem: Emblem }[] = [
+  { name: "PyCon Africa", emblem: "circle" },
+  { name: "AWS Kenya", emblem: "square" },
+  { name: "Shariff Consultancy", emblem: "triangle" },
+  { name: "SpaceXAI Kenya", emblem: "diamond" },
+  { name: "Codex Kenya", emblem: "hexagon" },
+  { name: "FotoAlly", note: "Founding Designer", emblem: "ring" },
+  { name: "Audread", emblem: "bars" },
+];
 
 export const works: Work[] = [
   { slug: "flagship-01", kind: "flagship", title: "Flagship 01 (dummy)", outcome: "Dummy outcome: +00% activation", role: "Lead design", year: "2026" },

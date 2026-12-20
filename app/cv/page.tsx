@@ -5,42 +5,47 @@ export const metadata: Metadata = { title: "CV · Mohamed Bakuly" };
 
 const experience = [
   { role: "Lead Designer", org: "Builderspace", period: "20XX–Present" },
-  { role: "Dummy role 02", org: "Dummy company", period: "20XX–20XX" },
+  { role: "Founding Designer", org: "FotoAlly", period: "20XX–20XX" },
   { role: "Dummy role 03", org: "Dummy company", period: "20XX–20XX" },
 ];
 
 function CvSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-2 border-t border-line py-6 print-plain sm:grid-cols-[160px_1fr] sm:gap-8">
-      <h2 className="font-mono text-xs uppercase text-mid print-plain">{title}</h2>
-      <div className="flex flex-col gap-4">{children}</div>
+    <section className="grid gap-1.5 border-t border-line py-5 print-plain sm:grid-cols-[136px_1fr] sm:gap-6">
+      <h2 className="font-mono text-2xs uppercase text-mid print-plain">{title}</h2>
+      <div className="flex flex-col gap-3">{children}</div>
     </section>
   );
 }
 
 export default function CvPage() {
   return (
-    <article className="mx-auto max-w-[72ch] py-12 text-base md:py-16">
-      <header className="flex flex-col gap-2 pb-8">
-        <h1 className="text-3xl font-semibold">{profile.name}</h1>
-        <p>{profile.positioning} (dummy)</p>
-        <p className="text-sm text-mid print-plain">
+    <article className="mx-auto max-w-[68ch] py-8 text-sm md:py-10">
+      <header className="flex flex-col gap-1 pb-6">
+        <h1 className="text-3xl font-semibold tracking-[-0.02em] md:text-4xl">{profile.name}</h1>
+        <p className="text-base font-medium">{profile.positioning}</p>
+        <p className="text-xs text-mid print-plain">
           {profile.city}, Kenya · <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </p>
       </header>
 
       <CvSection title="Summary">
-        <p>Dummy summary: two sentences on focus, scope of work, and the kind of teams you lead.</p>
+        {/* Reserves Inter's measured line count (5 mobile / 4 desktop) so the font swap can't push the page down. */}
+        <p className="min-h-25 md:min-h-20">
+          Product designer and builder with 4+ years across community, cloud, consulting and startup teams:
+          PyCon Africa, AWS Kenya, Shariff Consultancy, SpaceXAI Kenya, Codex Kenya, FotoAlly (Founding
+          Designer) and Audread.
+        </p>
       </CvSection>
 
       <CvSection title="Experience">
         {experience.map((e) => (
           <div key={e.role} className="flex flex-col gap-1">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-semibold">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base font-semibold">
                 {e.role}, {e.org}
               </h3>
-              <span className="font-mono text-xs tabular-nums text-mid print-plain">{e.period}</span>
+              <span className="font-mono text-2xs tabular-nums text-mid print-plain">{e.period}</span>
             </div>
             <ul className="list-disc pl-5 text-mid print-plain">
               <li>Dummy achievement with a measurable result.</li>

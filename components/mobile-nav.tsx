@@ -50,7 +50,7 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setState(open ? "closed" : "open")}
-        className="h-10 w-20 border border-line text-sm"
+        className="h-10 w-20 border border-line text-xs"
       >
         {open ? "Close" : "Menu"}
       </button>
@@ -64,7 +64,7 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
           <ul className="flex flex-col px-4 py-2">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={() => close(false)} className="block py-3 text-base">
+                <Link href={l.href} onClick={() => close(false)} className="flex h-11 items-center text-base">
                   {l.label}
                 </Link>
               </li>

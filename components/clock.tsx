@@ -22,9 +22,9 @@ const getServerSnapshot = () => "--:--:--";
 export function NairobiClock() {
   const time = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return (
-    <span className="inline-flex items-baseline gap-2 font-mono text-sm tabular-nums">
+    <span className="inline-flex items-baseline gap-1.5 font-mono text-xs tabular-nums">
       <span className="inline-block w-[8ch]">{time}</span>
-      <span className="text-mid">EAT · UTC+3</span>
+      <span className="text-2xs text-mid">EAT · UTC+3</span>
     </span>
   );
 }

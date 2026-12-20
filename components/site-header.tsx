@@ -13,11 +13,11 @@ export function SiteHeader() {
   return (
     <header className="no-print sticky top-0 z-20 border-b border-line bg-bg">
       <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between px-4 md:px-8">
-        <Link href="/" className="text-sm font-semibold">
+        <Link href="/" className="inline-flex h-10 items-center text-sm font-semibold tracking-[-0.01em]">
           {profile.name}
         </Link>
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-6 text-sm">
+          <ul className="flex items-center gap-5 text-xs">
             {navLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="text-mid hover:text-fg">

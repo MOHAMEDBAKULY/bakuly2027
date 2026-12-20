@@ -377,15 +377,13 @@ body {
   color: #e1306c;
   filter: drop-shadow(0 0 8px rgba(225, 48, 108, 0.55));
 }
-.social-x:focus-visible,
-.social-github:focus-visible {
-  color: #ffffff;
-}
 .social-x:focus-visible {
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+  color: #ec4899;
+  filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.55));
 }
 .social-github:focus-visible {
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+  color: #4ade80;
+  filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.5));
 }
 .social-linkedin:focus-visible {
   color: #38bdf8;
@@ -397,16 +395,16 @@ body {
     filter: drop-shadow(0 0 8px rgba(225, 48, 108, 0.55));
   }
   .social-x:hover {
-    color: #ffffff;
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+    color: #ec4899;
+    filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.55));
   }
   .social-linkedin:hover {
     color: #38bdf8;
     filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
   }
   .social-github:hover {
-    color: #ffffff;
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+    color: #4ade80;
+    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.5));
   }
 }
 @media (prefers-reduced-motion: reduce) {

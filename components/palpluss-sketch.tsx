@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ShimmerImage } from "./shimmer-image";
-import { TileOverlay } from "./tile-chrome";
+import { TileCount, useOverlaySwipe } from "./tile-chrome";
 
 type View = "grid" | "final";
 
@@ -28,10 +28,11 @@ const views: { id: View; label: string; src: string; alt: string; width: number;
 ];
 
 const other = (v: View): View => (v === "grid" ? "final" : "grid");
+const viewIndex = (v: View) => (v === "grid" ? 0 : 1);
 
 /**
  * Process sketch tile: Palpluss construction grid and final lockup.
- * Both frames are ~2:1 and cover the square card; title and view toggle sit on the image.
+ * The tile shows the artwork and a slide count; the overlay keeps the view toggle.
  */
 export function PalplussSketch({ className = "" }: { className?: string }) {
   const [view, setView] = useState<View>("grid");
@@ -40,6 +41,7 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const groupId = useId();
   const active = views.find((v) => v.id === view) ?? views[0];
+  const swipe = useOverlaySwipe(() => setView(other));
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -65,15 +67,11 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
     }
   };
 
-  const toggle = (size: "sm" | "md") => (
+  const toggle = (
     <div
       role="group"
       aria-label="Palpluss view"
-      className={`inline-flex items-center ${
-        size === "sm"
-          ? "rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.88)] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md"
-          : "gap-0.5 rounded-full border border-line bg-card/90 p-0.5 backdrop-blur-sm"
-      }`}
+      className="inline-flex items-center gap-0.5 rounded-full border border-line bg-card/90 p-0.5 backdrop-blur-sm"
     >
       {views.map((v) => {
         const selected = v.id === view;
@@ -84,16 +82,8 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
             aria-pressed={selected}
             aria-controls={groupId}
             onClick={() => setView(v.id)}
-            className={`pressable rounded-full font-normal transition-colors motion-reduce:transition-none focus-visible:[outline-offset:-2px] ${
-              size === "sm" ? "h-10 min-w-10 px-2 text-2xs leading-4" : "h-7 px-3 text-xs"
-            } ${
-              size === "sm"
-                ? selected
-                  ? "bg-[#F2F2F2] text-[#0A0A0B]"
-                  : "text-[#F2F2F2] hover:bg-[rgba(255,255,255,0.12)]"
-                : selected
-                  ? "bg-fg text-canvas"
-                  : "text-label hover:text-fg"
+            className={`pressable h-10 min-w-10 rounded-full px-3 text-xs font-normal transition-colors motion-reduce:transition-none focus-visible:[outline-offset:-2px] ${
+              selected ? "bg-fg text-canvas" : "text-label hover:text-fg"
             }`}
           >
             {v.label}
@@ -111,7 +101,7 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
           type="button"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
-          aria-label={`Expand Palpluss ${active.label.toLowerCase()} view`}
+          aria-label={`Open Palpluss logo process, ${viewIndex(view) + 1} of ${views.length}`}
           className="absolute inset-0 block h-full w-full cursor-zoom-in focus-visible:[outline-offset:-3px]"
         >
           {views.map((v) => (
@@ -128,8 +118,11 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
             />
           ))}
         </button>
+        <span className="sr-only" aria-live="polite">
+          Palpluss {active.label} view, {viewIndex(view) + 1} of {views.length}
+        </span>
       </div>
-      <TileOverlay title="Palpluss">{toggle("sm")}</TileOverlay>
+      <TileCount index={viewIndex(view)} count={views.length} />
 
       <dialog
         ref={dialogRef}
@@ -152,7 +145,7 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
         className="m-0 h-dvh max-h-none w-dvw max-w-none bg-black/90 p-0 text-body open:grid open:place-items-center"
       >
         {open ? (
-          <div className="flex w-full max-w-[min(96vw,1280px)] flex-col items-center gap-3 px-3">
+          <div className="flex w-full max-w-[min(96vw,1280px)] flex-col items-center gap-3 px-3" {...swipe}>
             <div
               className="relative aspect-[2/1] w-full max-h-[78dvh] overflow-hidden rounded-2xl border border-line"
               style={{ backgroundColor: active.bg }}
@@ -171,16 +164,19 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
               ))}
             </div>
             <div className="flex items-center gap-2">
-              {toggle("md")}
+              {toggle}
               <button
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="grid h-8 w-8 place-items-center rounded-full border border-line bg-card text-base font-normal leading-none text-label hover:text-fg"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-base font-normal leading-none text-label hover:text-fg"
               >
                 <span aria-hidden="true">×</span>
               </button>
             </div>
+            <p aria-live="polite" className="sr-only">
+              Palpluss {active.label} view, {viewIndex(view) + 1} of {views.length}
+            </p>
           </div>
         ) : null}
       </dialog>

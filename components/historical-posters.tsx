@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ShimmerImage } from "./shimmer-image";
-import { mediaCard, TileOverlay, TilePager, tileHit } from "./tile-chrome";
+import { mediaCard, TileCount, useOverlaySwipe } from "./tile-chrome";
 
 export const historicalPosters = [
   {
@@ -27,9 +27,8 @@ const H = 2000;
 const count = historicalPosters.length;
 
 /**
- * Creative Desk poster slot. The poster fills the tall card edge to edge; title and pager
- * sit on the image. One poster shows at a time; arrows, counter and a click-to-expand dialog
- * show all three.
+ * Creative Desk poster slot. The poster fills the tall card; only the slide count sits on the
+ * image. Click opens a dialog with prev/next, swipe, keyboard arrows, Escape and close.
  */
 export function HistoricalPostersSlot() {
   const [index, setIndex] = useState(0);
@@ -62,6 +61,7 @@ export function HistoricalPostersSlot() {
   };
 
   const poster = historicalPosters[index];
+  const swipe = useOverlaySwipe(step);
 
   return (
     <article
@@ -75,7 +75,7 @@ export function HistoricalPostersSlot() {
           type="button"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
-          aria-label={`Expand poster: ${poster.title}, ${index + 1} of ${count}`}
+          aria-label={`Open Kabaka Mutesa II and Menelik II posters, ${index + 1} of ${count}`}
           className="absolute inset-0 z-[2] cursor-zoom-in focus-visible:[outline-offset:-3px]"
         />
         {historicalPosters.map((p, i) => (
@@ -96,19 +96,7 @@ export function HistoricalPostersSlot() {
           {poster.title}, poster {index + 1} of {count}
         </span>
       </div>
-      <TileOverlay title="Kabaka Mutesa II & Menelik II">
-        <TilePager>
-          <button type="button" onClick={() => step(-1)} aria-label="Previous poster" className={tileHit}>
-            <span aria-hidden="true">‹</span>
-          </button>
-          <span aria-hidden="true" className="min-w-[1.75rem] text-center font-mono text-2xs tabular-nums text-[#F2F2F2]">
-            {index + 1}/{count}
-          </span>
-          <button type="button" onClick={() => step(1)} aria-label="Next poster" className={tileHit}>
-            <span aria-hidden="true">›</span>
-          </button>
-        </TilePager>
-      </TileOverlay>
+      <TileCount index={index} count={count} />
 
       <dialog
         ref={dialogRef}
@@ -128,7 +116,7 @@ export function HistoricalPostersSlot() {
         className="m-auto max-h-none max-w-none bg-transparent p-0 text-fg backdrop:bg-[rgba(0,0,0,0.82)] backdrop:backdrop-blur-sm"
       >
         {open ? (
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-4" {...swipe}>
             <div
               className="relative overflow-hidden rounded-xl"
               style={{ aspectRatio: `${W} / ${H}`, height: "min(76dvh, calc((100vw - 2rem) * 1.25))", width: "auto" }}
@@ -140,7 +128,7 @@ export function HistoricalPostersSlot() {
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous poster"
-                className="pressable grid h-8 w-8 place-items-center rounded-full border border-line bg-card text-base text-fg"
+                className="pressable grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-base text-fg"
               >
                 <span aria-hidden="true">‹</span>
               </button>
@@ -154,7 +142,7 @@ export function HistoricalPostersSlot() {
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next poster"
-                className="pressable grid h-8 w-8 place-items-center rounded-full border border-line bg-card text-base text-fg"
+                className="pressable grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-base text-fg"
               >
                 <span aria-hidden="true">›</span>
               </button>
@@ -162,11 +150,14 @@ export function HistoricalPostersSlot() {
                 type="button"
                 onClick={close}
                 aria-label="Close poster viewer"
-                className="pressable grid h-8 w-8 place-items-center rounded-full border border-line bg-card text-sm text-fg"
+                className="pressable grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-sm text-fg"
               >
                 <span aria-hidden="true">✕</span>
               </button>
             </div>
+            <p className="sr-only" aria-live="polite">
+              {poster.title}, poster {index + 1} of {count}
+            </p>
           </div>
         ) : null}
       </dialog>

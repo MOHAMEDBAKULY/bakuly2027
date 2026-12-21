@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon, ArrowExpand01Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ShimmerImage } from "./shimmer-image";
-import { TileOverlay, TilePager, tileHit } from "./tile-chrome";
+import { TileCount, useOverlaySwipe } from "./tile-chrome";
 
 type Shot = { src: string; title: string; width: number; height: number };
 
@@ -100,24 +100,7 @@ export function KitabuShot() {
   }, [open, go, closeLightbox]);
 
   const shot = kitabuShots[index];
-
-  const controls = (
-    <TilePager>
-      <button type="button" aria-label="Previous Kitabu screen" className={tileHit} onClick={() => go(-1)}>
-        <HugeiconsIcon icon={ArrowLeft01Icon} size={14} strokeWidth={1.8} aria-hidden="true" />
-      </button>
-      <span className="min-w-[2.75rem] text-center font-mono text-2xs font-normal tabular-nums text-[#F2F2F2]" aria-hidden="true">
-        {index + 1} / {COUNT}
-      </span>
-      <button type="button" aria-label="Next Kitabu screen" className={tileHit} onClick={() => go(1)}>
-        <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={1.8} aria-hidden="true" />
-      </button>
-      <span aria-hidden="true" className="mx-0.5 h-3 w-px bg-[rgba(255,255,255,0.15)]" />
-      <button type="button" aria-label="Open Kitabu screens full screen" aria-haspopup="dialog" className={tileHit} onClick={openLightbox}>
-        <HugeiconsIcon icon={ArrowExpand01Icon} size={13} strokeWidth={1.8} aria-hidden="true" />
-      </button>
-    </TilePager>
-  );
+  const swipe = useOverlaySwipe(go);
 
   return (
     <>
@@ -138,7 +121,7 @@ export function KitabuShot() {
           ref={expandRef}
           type="button"
           onClick={openLightbox}
-          aria-label={`Expand ${alt(index)}`}
+          aria-label={`Open Kitabu Project screens, ${index + 1} of ${COUNT}`}
           aria-haspopup="dialog"
           className="absolute inset-0 z-[1] block h-full w-full cursor-zoom-in focus-visible:[outline-offset:-3px]"
         >
@@ -164,7 +147,7 @@ export function KitabuShot() {
           {alt(index)}
         </p>
       </div>
-      <TileOverlay title="Kitabu Project">{controls}</TileOverlay>
+      <TileCount index={index} count={COUNT} />
 
       {open
         ? createPortal(
@@ -183,6 +166,7 @@ export function KitabuShot() {
                 onClick={(e) => {
                   if (e.target === e.currentTarget) closeLightbox();
                 }}
+                {...swipe}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
                   <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">

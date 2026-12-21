@@ -5,7 +5,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ShimmerImage } from "./shimmer-image";
-import { TileOverlay } from "./tile-chrome";
 
 const SRC = "/creative-desk/loose-cut-stage.webp";
 const ALT = "Loose Cut curved red LED stage with two grey armchairs, reading \"THIS IS THE LOOSE CUT · Off Script\"";
@@ -15,7 +14,7 @@ const H = 1200;
 const lbCtl =
   "pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] text-[#E6E6E6] backdrop-blur-md hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 
-/** Loose Cut stage visual. The 4:3 render covers the square card; the title sits on the image. */
+/** Loose Cut stage visual. The 4:3 render covers the square card; click opens the lightbox. */
 export function LooseCutShot() {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -54,7 +53,7 @@ export function LooseCutShot() {
         type="button"
         data-square-shot
         onClick={() => setOpen(true)}
-        aria-label="Expand Loose Cut stage visual full screen"
+        aria-label="Open Loose Cut stage visual"
         aria-haspopup="dialog"
         className="absolute inset-0 block h-full w-full cursor-zoom-in overflow-hidden bg-black print-plain focus-visible:[outline-offset:-3px]"
       >
@@ -67,8 +66,6 @@ export function LooseCutShot() {
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
       </button>
-      <TileOverlay title="Loose Cut stage visual" />
-
       {open
         ? createPortal(
             <div

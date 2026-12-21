@@ -5,7 +5,7 @@ import { LooseCutShot } from "./loose-cut-shot";
 import { MerchandiseShot } from "./merchandise-shot";
 import { MediaBox } from "./media-box";
 import { PalplussSketch } from "./palpluss-sketch";
-import { mediaCard, TileOverlay } from "./tile-chrome";
+import { mediaCard } from "./tile-chrome";
 import { Label, cardBase } from "./ui";
 
 type Span = "wide" | "tall" | "square" | "feature";
@@ -40,8 +40,7 @@ const widget = `${cardBase} flex min-h-0 flex-col gap-2 overflow-hidden p-3.5`;
 function MediaTile({ c }: { c: MediaCard }) {
   return (
     <article className={`${mediaCard} ${spanClass[c.span]}`}>
-      <MediaBox label={c.category} ratio="fill" bare showLabel={false} className="absolute inset-0" />
-      <TileOverlay title={c.title} category={c.category} />
+      <MediaBox label={c.title} ratio="fill" bare showLabel={false} className="absolute inset-0" />
     </article>
   );
 }

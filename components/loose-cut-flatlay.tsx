@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ShimmerImage } from "./shimmer-image";
-import { TileOverlay } from "./tile-chrome";
 
 const SRC = "/creative-desk/loose-cut-shufa-aliku.webp";
 const WIDTH = 1600;
@@ -15,7 +14,7 @@ const DESK = "#d4d4d4";
 
 /**
  * Sticker sheet (Artifact) tile. The 3:2 flat-lay covers the square card, centered on the
- * phone and Loose Cut notebook; the title sits on the image. Click opens a full-screen dialog.
+ * phone and Loose Cut notebook. Click opens a full-screen dialog.
  */
 export function LooseCutFlatlay({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
@@ -47,7 +46,7 @@ export function LooseCutFlatlay({ className = "" }: { className?: string }) {
           type="button"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
-          aria-label={`Expand ${TITLE} flat-lay`}
+          aria-label={`Open ${TITLE} flat-lay`}
           className="absolute inset-0 z-[1] block h-full w-full cursor-zoom-in focus-visible:[outline-offset:-3px]"
         >
           <ShimmerImage
@@ -60,8 +59,6 @@ export function LooseCutFlatlay({ className = "" }: { className?: string }) {
           />
         </button>
       </div>
-      <TileOverlay title={TITLE} />
-
       <dialog
         ref={dialogRef}
         aria-label={`${TITLE} flat-lay`}
@@ -100,7 +97,7 @@ export function LooseCutFlatlay({ className = "" }: { className?: string }) {
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="grid h-8 w-8 place-items-center rounded-full border border-line bg-card text-base font-normal leading-none text-label hover:text-fg"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-base font-normal leading-none text-label hover:text-fg"
               >
                 <span aria-hidden="true">×</span>
               </button>

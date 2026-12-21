@@ -5,7 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ShimmerImage } from "./shimmer-image";
-import { TileOverlay, TilePager, tileHit } from "./tile-chrome";
+import { TileCount, useOverlaySwipe } from "./tile-chrome";
 
 type Piece = { src: string; brand: string; title: string; width: number; height: number; bg: string };
 
@@ -100,6 +100,7 @@ export function MerchandiseShot() {
   }, [open, go, closeLightbox]);
 
   const piece = merchandisePieces[index];
+  const swipe = useOverlaySwipe(go);
 
   return (
     <>
@@ -121,7 +122,7 @@ export function MerchandiseShot() {
           ref={expandRef}
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={`Expand ${alt(index)}`}
+          aria-label={`Open merchandise mockups, ${index + 1} of ${COUNT}`}
           aria-haspopup="dialog"
           className="absolute inset-0 z-[1] block h-full w-full cursor-zoom-in focus-visible:[outline-offset:-3px]"
         >
@@ -147,19 +148,7 @@ export function MerchandiseShot() {
           {alt(index)}
         </p>
       </div>
-      <TileOverlay title="Merch" titleAriaLabel="Merchandise">
-        <TilePager>
-          <button type="button" aria-label="Previous merchandise piece" className={tileHit} onClick={() => go(-1)}>
-            <HugeiconsIcon icon={ArrowLeft01Icon} size={12} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <span className="min-w-[2.25rem] text-center font-mono text-2xs font-normal tabular-nums text-[#F2F2F2]" aria-hidden="true">
-            {index + 1} / {COUNT}
-          </span>
-          <button type="button" aria-label="Next merchandise piece" className={tileHit} onClick={() => go(1)}>
-            <HugeiconsIcon icon={ArrowRight01Icon} size={12} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-        </TilePager>
-      </TileOverlay>
+      <TileCount index={index} count={COUNT} />
 
       {open
         ? createPortal(
@@ -178,6 +167,7 @@ export function MerchandiseShot() {
                 onClick={(e) => {
                   if (e.target === e.currentTarget) closeLightbox();
                 }}
+                {...swipe}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
                   <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">

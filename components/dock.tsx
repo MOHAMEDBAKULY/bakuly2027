@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useSiteView, type SiteView } from "./view-state";
 
 const pill = "dock-pill pointer-events-auto flex items-center gap-1 rounded-full p-0.5";
-const textLink = "inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium";
-const iconLink = "dock-icon relative inline-flex h-9 w-9 items-center justify-center rounded-full";
+const textLink = "pressable inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium";
+const iconLink = "dock-icon pressable relative inline-flex h-9 w-9 items-center justify-center rounded-full";
 const state = (active: boolean) => (active ? "bg-hover-2 text-fg" : "text-label hover:bg-hover hover:text-fg");
 
 const icon = {
@@ -33,7 +33,6 @@ export function Dock() {
   const onWorkRoute = path.startsWith("/work/");
 
   const activate = (next: SiteView) => (event: React.MouseEvent<HTMLElement>) => {
-    if (!onHome) return;
     event.preventDefault();
     go(next, originFrom(event));
   };

@@ -3,7 +3,7 @@ export const bento = "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:ga
 
 export const cardBase = "rounded-2xl border border-line bg-card";
 /** Interactive cards: colour changes are instant; only transform/opacity ever animate. */
-export const cardHover = "hover:border-line-strong hover:bg-hover";
+export const cardHover = "card-hover";
 
 export function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <p className={`font-mono text-2xs uppercase tracking-[0.04em] text-micro ${className}`}>{children}</p>;

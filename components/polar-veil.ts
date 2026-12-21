@@ -57,9 +57,20 @@ void main() {
   band *= 1.0 - settle;
 
   float cover = u_reveal_mode < 0.5 ? reveal : (1.0 - u_lift);
-  vec3 rgb = vec3(0.035, 0.039, 0.047);
-  rgb += band * (1.0 - abs(reveal - 0.5) * 1.4) * vec3(0.08, 0.22, 0.26);
-  rgb += pow(band, 8.0) * vec3(0.10, 0.28, 0.34);
+  // Nairobi Time orb stops: cyan, indigo, violet, magenta.
+  vec3 cyan = vec3(0.133, 0.902, 0.941);
+  vec3 indigo = vec3(0.231, 0.510, 0.965);
+  vec3 violet = vec3(0.545, 0.361, 0.965);
+  vec3 magenta = vec3(0.925, 0.282, 0.600);
+  float trail = clamp(reveal, 0.0, 1.0);
+  float seam = 1.0 - abs(reveal - 0.5) * 1.4;
+  vec3 aurora = mix(cyan, indigo, smoothstep(0.0, 0.28, trail));
+  aurora = mix(aurora, violet, smoothstep(0.28, 0.62, trail));
+  aurora = mix(aurora, magenta, smoothstep(0.58, 0.95, trail));
+  vec3 rgb = vec3(0.039, 0.039, 0.047);
+  rgb += band * max(seam, 0.0) * aurora * 0.78;
+  rgb += band * (1.0 - trail) * cyan * 0.35;
+  rgb += pow(band, 8.0) * mix(cyan, magenta, trail);
   float alpha = clamp(cover + band * 0.35 * (1.0 - u_lift), 0.0, 1.0);
   gl_FragColor = vec4(rgb, alpha);
 }

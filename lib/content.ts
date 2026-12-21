@@ -49,6 +49,67 @@ export const works: Work[] = [
 const bySlug = (slug: string) => works.find((w) => w.slug === slug)!;
 
 /** Hero previews are their own entries, so they never repeat the 01 Flagship Work cards. */
+export type Showcase = {
+  title: string;
+  category: string;
+  scope: string;
+  image: { src: string; alt: string; width: number; height: number; background: string };
+};
+
+/** Hero showcase projects. Case-study pages use these titles and the real hero artwork. */
+export const showcases: Record<string, Showcase> = {
+  "product-ui-01": {
+    title: "Hospital System",
+    category: "Product UI",
+    scope: "Health records",
+    image: {
+      src: "/hero/product-ui-showcase.webp",
+      alt: "Three mobile health records screens for records home, lab result, and sharing and access",
+      width: 1440,
+      height: 1005,
+      background: "#e9eaee",
+    },
+  },
+  "builderspace-branding": {
+    title: "Builderspace Magazine",
+    category: "Editorial",
+    scope: "Magazine",
+    image: {
+      src: "/hero/builderspace-year-one.webp",
+      alt: "Builders Space Year One magazine cover",
+      width: 1000,
+      height: 1415,
+      background: "#f5c208",
+    },
+  },
+  "fotoally-visuals": {
+    title: "Tijarah Hub",
+    category: "Product UI",
+    scope: "Trading dashboard",
+    image: {
+      src: "/hero/tijarahub-wallet.webp",
+      alt: "TijaraHub Wallet trading dashboard UI",
+      width: 1600,
+      height: 1301,
+      background: "#0a0a0a",
+    },
+  },
+  "audread-visuals": {
+    title: "Audread",
+    category: "Brand",
+    scope: "App icons",
+    image: {
+      src: "/hero/audread-icons.webp",
+      alt: "Six Audread mascot app icon variants",
+      width: 960,
+      height: 960,
+      background: "#f4f5f7",
+    },
+  },
+};
+
+export const showcaseOrder = ["product-ui-01", "builderspace-branding", "fotoally-visuals", "audread-visuals"];
+
 export const heroProduct = bySlug("product-ui-01");
 export const heroVisuals = {
   poster: bySlug("builderspace-branding"),

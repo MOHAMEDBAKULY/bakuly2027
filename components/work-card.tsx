@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { kindLabel, type Work } from "@/lib/content";
+import { CaseStudyLink } from "./case-study-link";
 import { MediaBox } from "./media-box";
 import { cardBase, cardHover } from "./ui";
 
@@ -13,15 +13,15 @@ export function Tag({ children }: { children: React.ReactNode }) {
 
 export function FlagshipCard({ work, className = "" }: { work: Work; className?: string }) {
   return (
-    <Link href={`/work/${work.slug}`} className={`${cardBase} ${cardHover} group flex min-h-0 flex-col gap-3 p-2.5 ${className}`}>
+    <CaseStudyLink href={`/work/${work.slug}`} className={`${cardBase} ${cardHover} group flex min-h-0 flex-col gap-3 p-2.5 ${className}`}>
       <div className="min-h-0 flex-1">
         <MediaBox label={`Hero · ${work.title}`} ratio="fill" />
       </div>
       <div className="flex items-center justify-between gap-2 px-1.5 pb-1">
-        <h3 className="truncate text-base font-semibold text-fg group-hover:underline">{work.title}</h3>
+        <h3 className="truncate text-base font-semibold text-fg">{work.title}</h3>
         <span className="shrink-0 font-mono text-2xs tabular-nums text-micro">{work.year}</span>
       </div>
-    </Link>
+    </CaseStudyLink>
   );
 }
 
@@ -56,7 +56,7 @@ export function PreviewCard({
   className?: string;
 }) {
   return (
-    <Link
+    <CaseStudyLink
       href={`/work/${work.slug}`}
       aria-label={`${work.title.replace(" (dummy)", "")} — view project`}
       data-hero-tip=""
@@ -79,16 +79,16 @@ export function PreviewCard({
           className={`hero-shot absolute inset-0 h-full w-full ${image.fit}`}
         />
       </span>
-    </Link>
+    </CaseStudyLink>
   );
 }
 
 export function WorkRow({ work }: { work: Work }) {
   return (
     <li>
-      <Link
+      <CaseStudyLink
         href={`/work/${work.slug}`}
-        className="grid grid-cols-[72px_1fr] items-center gap-3 rounded-xl p-2 hover:bg-hover sm:grid-cols-[96px_1fr_auto]"
+        className="card-hover grid grid-cols-[72px_1fr] items-center gap-3 rounded-xl p-2 sm:grid-cols-[96px_1fr_auto]"
       >
         <MediaBox label="Thumb" ratio="4/3" className="rounded-lg" />
         <div className="min-w-0">
@@ -100,7 +100,7 @@ export function WorkRow({ work }: { work: Work }) {
           <Tag>{work.role}</Tag>
           <Tag>{work.year}</Tag>
         </div>
-      </Link>
+      </CaseStudyLink>
     </li>
   );
 }

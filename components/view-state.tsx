@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { playPolarVeil } from "./polar-veil";
 
 export type SiteView = "dashboard" | "work" | "playground";
@@ -12,6 +12,7 @@ type ViewContextValue = {
   view: SiteView;
   transitioning: boolean;
   go: (view: SiteView, origin?: Origin) => void;
+  leaveTo: (href: string, origin?: Origin) => void;
 };
 
 const ViewContext = createContext<ViewContextValue | null>(null);
@@ -33,6 +34,7 @@ function defaultOrigin(): Origin {
 
 export function ViewProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [view, setView] = useState<SiteView>("dashboard");
   const [transitioning, setTransitioning] = useState(false);
   const viewRef = useRef(view);
@@ -74,31 +76,41 @@ export function ViewProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  const runVeil = useCallback((origin: Origin | undefined, swap: () => void) => {
+    if (lockRef.current) return;
+    lockRef.current = true;
+    setTransitioning(true);
+    void playPolarVeil(origin ?? defaultOrigin(), swap).finally(() => {
+      window.setTimeout(() => {
+        lockRef.current = false;
+        setTransitioning(false);
+      }, 280);
+    });
+  }, []);
+
   const go = useCallback(
     (next: SiteView, origin?: Origin) => {
       if (pathname !== "/") {
-        window.location.assign(hashFor(next));
+        runVeil(origin, () => router.push(hashFor(next)));
         return;
       }
-      if (lockRef.current) return;
       if (next === viewRef.current) {
         window.scrollTo(0, 0);
         return;
       }
-      lockRef.current = true;
-      setTransitioning(true);
-      const point = origin ?? defaultOrigin();
-      void playPolarVeil(point, () => applyView(next, "push")).finally(() => {
-        window.setTimeout(() => {
-          lockRef.current = false;
-          setTransitioning(false);
-        }, 280);
-      });
+      runVeil(origin, () => applyView(next, "push"));
     },
-    [applyView, pathname],
+    [applyView, pathname, router, runVeil],
   );
 
-  const value = useMemo(() => ({ view, transitioning, go }), [view, transitioning, go]);
+  const leaveTo = useCallback(
+    (href: string, origin?: Origin) => {
+      runVeil(origin, () => router.push(href));
+    },
+    [router, runVeil],
+  );
+
+  const value = useMemo(() => ({ view, transitioning, go, leaveTo }), [view, transitioning, go, leaveTo]);
   return <ViewContext.Provider value={value}>{children}</ViewContext.Provider>;
 }
 

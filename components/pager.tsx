@@ -55,7 +55,7 @@ export function PagerStatus({ children }: { children: React.ReactNode }) {
 }
 
 const arrow =
-  "inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-inner text-label transition-transform duration-150 ease-out hover:border-line-strong hover:bg-hover hover:text-fg active:scale-[0.97] motion-reduce:transition-none lg:h-8 lg:w-8";
+  "pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-inner text-label hover:border-line-strong hover:bg-hover hover:text-fg lg:h-8 lg:w-8";
 
 export function PagerArrows({ pager, noun }: { pager: Pager; noun: string }) {
   return (

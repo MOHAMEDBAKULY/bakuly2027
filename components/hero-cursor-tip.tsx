@@ -18,6 +18,9 @@ export function HeroCursorTip() {
   const point = useRef({ x: 0, y: 0 });
   const [tip, setTip] = useState<Tip | null>(null);
   const [visible, setVisible] = useState(false);
+  const [instant, setInstant] = useState(false);
+  const visibleRef = useRef(false);
+  visibleRef.current = visible;
 
   const place = () => {
     const el = tipRef.current;
@@ -54,7 +57,10 @@ export function HeroCursorTip() {
     const cardFrom = (target: EventTarget | null) =>
       target instanceof Element ? target.closest<HTMLElement>("[data-hero-tip]") : null;
 
-    const hide = () => setVisible(false);
+    const hide = () => {
+      setVisible(false);
+      setInstant(false);
+    };
 
     const onMove = (event: PointerEvent) => {
       if (!fine.matches || event.pointerType !== "mouse") {
@@ -73,7 +79,11 @@ export function HeroCursorTip() {
         return;
       }
       point.current = { x: event.clientX, y: event.clientY };
-      setTip((prev) => (prev?.action === action && prev?.name === name ? prev : { action, name }));
+      setTip((prev) => {
+        if (prev?.action === action && prev?.name === name) return prev;
+        setInstant(visibleRef.current);
+        return { action, name };
+      });
       setVisible(true);
       schedule();
     };
@@ -104,11 +114,13 @@ export function HeroCursorTip() {
   return (
     <div
       ref={tipRef}
-      className={`hero-cursor-tip pointer-events-none fixed left-0 top-0 z-40 flex gap-1.5 ${visible && tip ? "is-visible" : ""}`}
+      className={`hero-cursor-tip pointer-events-none fixed left-0 top-0 z-40 ${visible && tip ? "is-visible" : ""} ${instant ? "is-instant" : ""}`}
       aria-hidden="true"
     >
-      <span className="hero-cursor-pill">{tip?.action ?? ""}</span>
-      <span className="hero-cursor-pill">{tip?.name ?? ""}</span>
+      <div className="hero-cursor-tip-inner">
+        <span className="hero-cursor-pill">{tip?.action ?? ""}</span>
+        <span className="hero-cursor-pill">{tip?.name ?? ""}</span>
+      </div>
     </div>
   );
 }

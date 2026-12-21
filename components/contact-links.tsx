@@ -78,7 +78,7 @@ const iconLink =
 
 /* Thin muted underline; only its colour transitions. */
 const underline =
-  "underline decoration-micro decoration-1 underline-offset-[3px] transition-[text-decoration-color] duration-150 ease-out group-hover:decoration-fg group-focus-visible:decoration-fg";
+  "underline decoration-micro decoration-1 underline-offset-[3px] transition-[color,text-decoration-color] duration-150 [transition-timing-function:var(--ease-out)] group-hover:decoration-fg group-focus-visible:decoration-fg";
 
 function PrimaryLink({ href, text, label, className }: { href: string; text: string; label?: string; className: string }) {
   const content = <span className={underline}>{text}</span>;

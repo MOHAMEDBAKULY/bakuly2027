@@ -1,269 +1,225 @@
-const DURATION_MS = 1000;
-// The gallery runs Energy Halo Blast for 1160ms; 1000ms keeps repeats snappy.
-// Swap the view once the blast front is clearly under way, then hold the swap
-// until the destination has committed (route pushes render asynchronously).
-const SWAP_AT = 0.18;
-const HOLD_UNTIL = 0.62;
-const MAX_WAIT_MS = 1500;
+// Energy Halo Blast, refined: an origin-aware circular reveal of the new screen, drawn by the
+// browser's View Transitions API from GPU snapshot layers, with a soft ripple of transform/opacity
+// rings on top. No DOM clone, no WebGL, no per-frame JS. Browsers without View Transitions (or
+// engines that reject path clips) fall back to a clip-path reveal of a frozen clone.
 
-const VERTEX = `
-attribute vec2 a_position;
-varying vec2 v_uv;
-void main() {
-  v_uv = vec2(a_position.x * 0.5 + 0.5, 0.5 - a_position.y * 0.5);
-  gl_Position = vec4(a_position, 0.0, 1.0);
-}
-`;
+// Full-viewport spatial transition: past the 300ms UI budget because it crosses the whole screen,
+// far shorter than the old 1000ms.
+const DURATION_MS = 480;
+// Strong ease-out (quint-like): the front moves on the very first frame and settles gently.
+const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
+// Rings start this far out (px) so the wave is visible on the first frames.
+const RING_START_PX = 28;
+// Longest we wait for a route change (case study pages) to commit before revealing anyway.
+const ROUTE_WAIT_MS = 400;
 
-// Adapted from the "Energy Halo Blast" fragment shader in animation-gallery-xi.vercel.app.
-// The gallery mixes snapshots of the old and new screens; here the old screen is a DOM
-// clone masked to a circular hole, so this pass only draws the holographic ripple,
-// the compressed band ahead of the front, and the bright core at the origin.
-const FRAGMENT = `
-precision highp float;
+type Origin = { x: number; y: number };
 
-uniform vec2 u_resolution;
-uniform vec2 u_origin;
-uniform float u_progress;
-uniform float u_max_distance;
-uniform float u_time;
-uniform float u_dpr;
-uniform float u_fade;
+type Active = {
+  ripple: HTMLElement;
+  old: HTMLElement | null;
+  vt: ViewTransition | null;
+  anim: Animation | null;
+  swapped: boolean;
+  swap: () => void;
+  done: () => void;
+  watchdog: number;
+};
 
-varying vec2 v_uv;
+type ViewTransition = {
+  ready: Promise<void>;
+  finished: Promise<void>;
+  skipTransition: () => void;
+};
 
-void main() {
-  vec2 px = v_uv * u_resolution;
-  vec2 delta = px - u_origin;
-  float d = length(delta);
-  float life = sin(3.14159265 * u_progress);
+let active: Active | null = null;
 
-  float radius = u_progress * (u_max_distance + 200.0 * u_dpr);
-  float front = d - radius;
-
-  float rings = sin(front * 0.07 / u_dpr - u_time * 6.0);
-  float ringEnergy = exp(-abs(front) * 0.006 / u_dpr) * life;
-  float halo = pow(max(0.0, rings), 3.0) * ringEnergy;
-  float crest = pow(max(0.0, rings), 8.0) * ringEnergy;
-  float compress = (1.0 - smoothstep(0.0, 120.0 * u_dpr, abs(front))) * life;
-
-  // Bright bloom at the point of origin, strongest early in the blast.
-  float core = exp(-d / (90.0 * u_dpr)) * pow(1.0 - u_progress, 1.5);
-  float coreRing = exp(-abs(d - radius * 0.35) / (18.0 * u_dpr)) * pow(1.0 - u_progress, 2.0);
-
-  vec3 rgb = halo * vec3(0.42, 0.62, 1.0);
-  rgb += crest * vec3(0.78, 0.88, 1.0);
-  rgb += compress * 0.06 * vec3(0.5, 0.66, 1.0);
-  rgb += core * vec3(0.85, 0.92, 1.0) + coreRing * vec3(0.55, 0.72, 1.0);
-
-  float alpha = clamp(halo * 0.85 + crest + compress * 0.10 + core * 0.9 + coreRing * 0.6, 0.0, 1.0);
-  gl_FragColor = vec4(rgb * u_fade, alpha * u_fade);
-}
-`;
-
-function HOLD_UNTIL_RADIUS(maxDistance: number) {
-  return easeInOutCubic(HOLD_UNTIL) * (maxDistance + 200);
+function maxRadius(o: Origin) {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  return Math.ceil(Math.hypot(Math.max(o.x, w - o.x), Math.max(o.y, h - o.y))) + 2;
 }
 
-function easeInOutCubic(t: number) {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+/** Soft concentric rings + a faint origin glow, centred on the origin, in the top layer. */
+function mountRipple(o: Origin, radius: number) {
+  const el = document.createElement("div");
+  el.className = "halo-ripple";
+  el.setAttribute("aria-hidden", "true");
+  el.setAttribute("popover", "manual");
+  el.dataset.halo = "";
+  el.style.left = o.x + "px";
+  el.style.top = o.y + "px";
+  el.style.setProperty("--halo-d", radius * 2 + "px");
+  el.style.setProperty("--halo-s0", Math.min(0.2, RING_START_PX / radius).toFixed(4));
+  el.innerHTML =
+    '<i class="halo-glow"></i><i class="halo-ring"></i><i class="halo-ring halo-ring-2"></i><i class="halo-ring halo-ring-3"></i>';
+  document.body.appendChild(el);
+  try {
+    (el as HTMLElement & { showPopover?: () => void }).showPopover?.();
+  } catch {}
+  return el;
 }
 
-function compile(gl: WebGLRenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
-
-/** Snapshot of the current screen: a fixed, inert clone that the blast punches a hole through. */
+/** Frozen, inert copy of the current screen (fallback only). */
 function cloneScreen() {
   const layer = document.createElement("div");
-  layer.className = "halo-blast-old";
+  layer.className = "halo-old";
   layer.setAttribute("aria-hidden", "true");
   layer.setAttribute("inert", "");
-  layer.dataset.haloBlast = "";
+  layer.dataset.halo = "";
   const clone = document.body.cloneNode(true) as HTMLElement;
-  clone.querySelectorAll("[data-halo-blast], script, iframe, video, audio").forEach((n) => n.remove());
+  clone.querySelectorAll("[data-halo], script, iframe, video, audio").forEach((n) => n.remove());
   clone.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
-  clone.querySelectorAll<HTMLElement>("*").forEach((n) => {
-    n.style.animation = "none";
-    n.style.transition = "none";
+  const src = document.body.querySelectorAll("canvas");
+  clone.querySelectorAll("canvas").forEach((c, i) => {
+    try {
+      c.getContext("2d")?.drawImage(src[i], 0, 0);
+    } catch {}
   });
-  clone.classList.add("halo-blast-clone");
-  clone.style.top = `${-window.scrollY}px`;
+  clone.classList.add("halo-clone");
+  clone.style.top = -window.scrollY + "px";
   layer.appendChild(clone);
   document.body.appendChild(layer);
   return layer;
 }
 
-function setHole(layer: HTMLElement, x: number, y: number, radius: number, feather: number) {
-  const inner = Math.max(0, radius - feather);
-  const outer = Math.max(0.01, radius + feather);
-  const mask = `radial-gradient(circle at ${x}px ${y}px, transparent 0, transparent ${inner}px, #000 ${outer}px)`;
-  layer.style.setProperty("-webkit-mask-image", mask);
-  layer.style.setProperty("mask-image", mask);
+function holeClip(o: Origin, r: number) {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const k = Math.max(r, 0.01);
+  return (
+    'path(evenodd, "M0 0H' + w + "V" + h + "H0Z " +
+    "M" + (o.x - k) + " " + o.y +
+    "a" + k + " " + k + " 0 1 0 " + 2 * k + " 0" +
+    "a" + k + " " + k + " 0 1 0 " + (-2 * k) + ' 0Z")'
+  );
 }
 
-let cancelActive: (() => void) | null = null;
+function teardown(state: Active) {
+  window.clearTimeout(state.watchdog);
+  try {
+    (state.ripple as HTMLElement & { hidePopover?: () => void }).hidePopover?.();
+  } catch {}
+  state.ripple.remove();
+  state.old?.remove();
+  document.documentElement.classList.remove("halo-vt");
+  if (active === state) active = null;
+}
+
+/** Wait until the destination has committed (route transitions), capped. */
+async function waitSettled(isSettled: () => boolean) {
+  const start = performance.now();
+  while (!isSettled() && performance.now() - start < ROUTE_WAIT_MS) {
+    await new Promise((r) => setTimeout(r, 16));
+  }
+}
 
 /**
- * Energy Halo Blast transition. The blast starts at `origin` (viewport px) and its
- * circular front expands outward; the new screen is revealed inside the front,
- * behind the holographic ripple. Resolves once every overlay is removed.
+ * Energy Halo Blast transition. The blast starts at the origin (viewport px) and a circular
+ * front expands outward, revealing the new screen inside it behind a soft ripple.
+ * Resolves once every overlay is removed.
  */
-export function playEnergyHaloBlast(
-  origin: { x: number; y: number },
-  onSwap: () => void,
-  isSettled: () => boolean = () => true,
-) {
-  cancelActive?.();
+export function playEnergyHaloBlast(origin: Origin, onSwap: () => void, isSettled: () => boolean = () => true) {
+  // A new trigger mid-flight finishes the previous transition at once instead of being dropped.
+  if (active) {
+    const prev = active;
+    if (!prev.swapped) {
+      prev.swapped = true;
+      prev.swap();
+    }
+    try {
+      prev.vt?.skipTransition();
+    } catch {}
+    prev.anim?.cancel();
+    teardown(prev);
+    prev.done();
+  }
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     onSwap();
     return Promise.resolve();
   }
 
-  const old = cloneScreen();
-  const canvas = document.createElement("canvas");
-  canvas.className = "halo-blast";
-  canvas.setAttribute("aria-hidden", "true");
-  canvas.dataset.haloBlast = "";
-  document.body.appendChild(canvas);
+  const radius = maxRadius(origin);
+  const root = document.documentElement;
+  const state: Active = {
+    ripple: mountRipple(origin, radius),
+    old: null,
+    vt: null,
+    anim: null,
+    swapped: false,
+    swap: onSwap,
+    done: () => {},
+    watchdog: 0,
+  };
+  active = state;
 
-  const gl = canvas.getContext("webgl", {
-    alpha: true,
-    premultipliedAlpha: false,
-    antialias: false,
-    depth: false,
-    stencil: false,
-  });
-  const vertex = gl ? compile(gl, gl.VERTEX_SHADER, VERTEX) : null;
-  const fragment = gl ? compile(gl, gl.FRAGMENT_SHADER, FRAGMENT) : null;
-  const program = gl ? gl.createProgram() : null;
-  const buffer = gl ? gl.createBuffer() : null;
-  const useGl = Boolean(gl && vertex && fragment && program && buffer);
-
-  let dpr = 1;
-  let maxDistance = 1;
-  const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    maxDistance = Math.hypot(
-      Math.max(origin.x, w - origin.x),
-      Math.max(origin.y, h - origin.y),
-    );
-    if (!gl) return;
-    canvas.width = Math.max(1, Math.round(w * dpr));
-    canvas.height = Math.max(1, Math.round(h * dpr));
-    gl.viewport(0, 0, canvas.width, canvas.height);
+  const doSwap = () => {
+    if (!state.swapped) {
+      state.swapped = true;
+      onSwap();
+    }
   };
 
-  let u: Record<string, WebGLUniformLocation | null> = {};
-  if (useGl && gl && program && buffer) {
-    gl.attachShader(program, vertex!);
-    gl.attachShader(program, fragment!);
-    gl.linkProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
-    gl.useProgram(program);
-    const position = gl.getAttribLocation(program, "a_position");
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
-    for (const name of ["u_resolution", "u_origin", "u_progress", "u_max_distance", "u_time", "u_dpr", "u_fade"]) {
-      u[name] = gl.getUniformLocation(program, name);
-    }
-  }
-  resize();
-
-  let frame = 0;
-  let swapped = false;
-  let done = false;
-  let frozenRadius: number | null = null;
-  const start = performance.now();
+  const startVT = (document as Document & { startViewTransition?: (cb: () => Promise<void> | void) => ViewTransition })
+    .startViewTransition;
 
   return new Promise<void>((resolve) => {
-    const cleanup = () => {
-      if (done) return;
-      done = true;
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-      if (gl && useGl) {
-        gl.deleteBuffer(buffer);
-        gl.deleteProgram(program);
-        gl.deleteShader(vertex);
-        gl.deleteShader(fragment);
-      }
-      canvas.remove();
-      old.remove();
-      if (cancelActive === cancel) cancelActive = null;
-      resolve();
-    };
-    const cancel = () => {
-      if (!swapped) {
-        swapped = true;
-        onSwap();
-      }
-      cleanup();
-    };
-    cancelActive = cancel;
-
-    const draw = (now: number) => {
-      if (done) return;
-      const elapsed = now - start;
-      const linear = Math.min(1, elapsed / DURATION_MS);
-      const progress = easeInOutCubic(linear);
-
-      if (!swapped && progress >= SWAP_AT) {
-        swapped = true;
-        onSwap();
-      }
-
-      // Front radius in CSS px, matching the gallery: progress * (maxDistance + 200).
-      let radius = progress * (maxDistance + 200);
-      const settled = swapped && isSettled();
-      if (swapped && !settled && progress >= HOLD_UNTIL && elapsed < MAX_WAIT_MS) {
-        // Destination not committed yet: park the front until it is, so the old screen never shows through.
-        frozenRadius ??= HOLD_UNTIL_RADIUS(maxDistance);
-        radius = frozenRadius;
-      }
-      setHole(old, origin.x, origin.y, radius, 40);
-
-      if (useGl && gl) {
-        gl.uniform2f(u.u_resolution, canvas.width, canvas.height);
-        // px.y runs top-to-bottom in this shader (v_uv.y = 0 at the top).
-        gl.uniform2f(u.u_origin, origin.x * dpr, origin.y * dpr);
-        gl.uniform1f(u.u_progress, frozenRadius !== null && !settled ? HOLD_UNTIL : progress);
-        gl.uniform1f(u.u_max_distance, maxDistance * dpr);
-        gl.uniform1f(u.u_time, elapsed / 1000);
-        gl.uniform1f(u.u_dpr, dpr);
-        gl.uniform1f(u.u_fade, 1);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-      }
-
-      const finished = linear >= 1 && (settled || !swapped || elapsed >= MAX_WAIT_MS);
-      if (!finished) {
-        frame = requestAnimationFrame(draw);
+    state.done = resolve;
+    const finish = () => {
+      if (active !== state && !state.ripple.isConnected) {
+        resolve();
         return;
       }
-      if (!swapped) {
-        swapped = true;
-        onSwap();
-      }
-      cleanup();
+      doSwap();
+      teardown(state);
+      resolve();
     };
 
-    window.addEventListener("resize", resize);
-    frame = requestAnimationFrame(draw);
+    if (typeof startVT === "function") {
+      root.style.setProperty("--halo-x", origin.x + "px");
+      root.style.setProperty("--halo-y", origin.y + "px");
+      root.style.setProperty("--halo-r", radius + "px");
+      root.classList.add("halo-vt");
+      try {
+        const vt = startVT.call(document, async () => {
+          doSwap();
+          await waitSettled(isSettled);
+        });
+        state.vt = vt;
+        vt.ready.catch(() => {});
+        vt.finished.then(finish, finish);
+        // Safety net: if the transition never settles, still swap and clear every overlay.
+        state.watchdog = window.setTimeout(() => {
+          try {
+            vt.skipTransition();
+          } catch {}
+          finish();
+        }, DURATION_MS + ROUTE_WAIT_MS + 600);
+        return;
+      } catch {
+        root.classList.remove("halo-vt");
+      }
+    }
+
+    // Fallback: frozen clone on top, circular hole opened with a clip-path animation.
+    state.old = cloneScreen();
+    doSwap();
+    const from = holeClip(origin, 0);
+    const to = holeClip(origin, radius);
+    state.old.style.clipPath = from;
+    try {
+      state.anim = state.old.animate([{ clipPath: from }, { clipPath: to }], {
+        duration: DURATION_MS,
+        easing: EASE_OUT,
+        fill: "forwards",
+      });
+      state.anim.finished.then(finish, finish);
+    } catch {
+      state.old.style.clipPath = "";
+      window.setTimeout(finish, DURATION_MS);
+    }
+    state.watchdog = window.setTimeout(finish, DURATION_MS + 600);
   });
 }
+

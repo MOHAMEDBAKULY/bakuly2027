@@ -1791,5 +1791,204 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+  "myoneapp-redesign": {
+    slug: "myoneapp-redesign",
+    eyebrow: "Product Redesign",
+    title: "MyOneApp (M-PESA) — Redesign",
+    subtitle: "A calmer home that puts the people you pay most right under your balance.",
+    description:
+      "Product redesign of the MyOneApp (M-PESA) home, activity, and discover screens. A 22-pin audit of the Home screen led to swipeable M-PESA, Airtime, and Bonga wallet cards, Frequents moved under the balance, a 1-tap Do it again list, and a 4-tab bar.",
+    meta: [
+      { label: "Role", value: "Product Redesign" },
+      { label: "Scope", value: "Home · Activity · Discover · Send" },
+      { label: "Product", value: "MyOneApp (M-PESA)" },
+      { label: "Audit", value: "22 pins on Home" },
+    ],
+    numbers: [
+      { value: "22", detail: "Issues pinned on the Home screen audit: 7 High, 10 Medium, 5 Low" },
+      { value: "12", detail: "Break-UI findings, alongside 6 Journey and 4 Craft/Emil findings" },
+      { value: "2.7:1", detail: "Contrast of the #2CB34A “M-PESA balance” label on white; AA needs 4.5:1" },
+      { value: "4", detail: "Tabs in the redesigned bar: Home, Activity, Discover, Zuri" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/myoneapp-redesign/07-redesigned-home-mpesa-airtime.webp",
+      width: 1400,
+      height: 1400,
+      alt: "Redesigned MyOneApp home with dark swipeable M-PESA and Airtime wallet cards, Frequents directly below, and a Do it again list with Repeat buttons.",
+    },
+    heroPair: [
+      {
+        kind: "image",
+        src: "/case-studies/myoneapp-redesign/08-redesigned-home-bonga-hidden.webp",
+        width: 1400,
+        height: 1400,
+        alt: "Redesigned home showing the Bonga points card and the masked balance state, Ksh ••••••, with a Show toggle.",
+      },
+      {
+        kind: "image",
+        src: "/case-studies/myoneapp-redesign/09-redesigned-activity-discover-light.webp",
+        width: 1400,
+        height: 1400,
+        alt: "Redesigned Activity with All / M-PESA / Airtime / Bonga filters and November 2026 money in and out, beside Discover with the Lipa na M-PESA banner.",
+      },
+    ],
+    heroNote: "Redesigned home with the M-PESA and Airtime cards, the Bonga card and hidden balance, and Activity and Discover.",
+    sections: [
+      {
+        id: "exploration",
+        label: "01 First Exploration",
+        title: "Home as a hub for everything",
+        paragraphs: [
+          "The first pass opened with two onboarding screens: “Tills, bills and Paybills in one search”, with a Paid Mama Mboga · Till · Ksh 640.00 receipt, and “Send money in seconds”, with Ksh 1,000.00 sent to Mum and the fee shown before you confirm.",
+          "Home put a white balance card (Ksh 12,480, Fuliza available · Ksh 2,150) above an Explore rail and an 8-tile grid. Frequents sat underneath, and a 5-tab bar ran Home, Activity, Discover, Search, Zuri. Finance opened a sheet of 9 services, from Fuliza and Ziidi Trader to M-Shwari and Ziidi Sharia, and both light and dark modes were drawn.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/01-onboarding-screens.webp",
+            width: 1400,
+            height: 1400,
+            alt: "Two onboarding screens: Tills, bills and Paybills in one search, and Send money in seconds.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/02-home-explore-light.webp",
+            width: 1400,
+            height: 1400,
+            alt: "First exploration home in light mode with the Explore grid, Frequents at the bottom, and the Finance bottom sheet with 9 services.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/03-home-explore-dark.webp",
+            width: 1400,
+            height: 1400,
+            alt: "First exploration home and Finance sheet in dark mode.",
+          },
+        ],
+      },
+      {
+        id: "states",
+        label: "02 States & Flows",
+        title: "Overdue, checkout, and statements",
+        paragraphs: [
+          "An overdue Fuliza balance turned the line under the balance red: “Fuliza overdue · Ksh 1,050 · repay by 8 Dec”, with a red-tinted Repay pill on the card.",
+          "Buy airtime offered a Pay with choice of M-PESA Ksh 12,480, Bonga Points Ksh 248, or Fuliza Ksh 2,150. Statement & activity added a Download statement row (PDF or Excel), December money out of −Ksh 18,240 and money in of +Ksh 24,500, and transactions grouped by day. Discover listed services by category.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/04-fuliza-overdue-airtime.webp",
+            width: 1400,
+            height: 1400,
+            alt: "Home with the Fuliza overdue banner and Repay pill, beside Buy airtime with M-PESA, Bonga Points, and Fuliza as payment options.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/05-statement-discover-dark.webp",
+            width: 1400,
+            height: 1400,
+            alt: "Statement & activity with download statement and December inflow and outflow, beside the Discover directory, in dark mode.",
+          },
+        ],
+      },
+      {
+        id: "audit",
+        label: "03 22-Pin Audit",
+        title: "The loop that matters was last",
+        paragraphs: [
+          "The Home screen audit pinned 22 issues: 7 High, 10 Medium, and 5 Low, split across Break-UI (12), Journey (6), and Craft/Emil (4). Its verdict: Home is calm and on-brand, but it does not protect the loop that matters, checking your balance and then sending to someone you know.",
+          "Frequents, the send-to-someone row, was the 3rd block on the page, below the fold, and the tab bar cut its labels mid-glyph. The hide-balance eye showed a slashed eye while the balance was visible, and no masked state was drawn. The “M-PESA balance” label in #2CB34A measured 2.7:1 on white, and tab items at 72×41 fell under 44pt.",
+          "Explore repeated the Discover tab, and Home had no loading, offline, or error state. Grades were C for first value, C for the core loop, D for failure paths, and C for discoverability.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/06-screen-audit-22-pins.webp",
+            width: 1600,
+            height: 1839,
+            alt: "Screen audit board of the MyOneApp home with 22 numbered pins and findings, a journey summary, and counts: 22 issues, High 7, Med 10, Low 5.",
+          },
+        ],
+      },
+      {
+        id: "redesigned-home",
+        label: "04 Redesigned Home",
+        title: "Balance, then the people you pay",
+        paragraphs: [
+          "The redesigned home opens on dark, high-contrast swipeable wallet cards: M-PESA (Ksh 12,480, Fuliza available · Ksh 2,150), Airtime (Ksh 75, Data 1.2 GB · ends 2 Dec), and Bonga (1,240 pts · Worth about Ksh 248). Each card carries its own actions, and a Hide toggle sits on the card.",
+          "Frequents moved directly under the balance card. Below it, a new Do it again list offers 1-tap Repeat on recent sends, such as Sent to Mum (Ksh 13,000) and Sent to Joseph (20 Nov · Ksh 500). The tab bar dropped to 4 tabs: Home, Activity, Discover, Zuri, with Search moved to the header.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/07-redesigned-home-mpesa-airtime.webp",
+            width: 1400,
+            height: 1400,
+            alt: "Redesigned home with the M-PESA card and the Airtime card, Frequents under the card, Do it again with Repeat buttons, and the 4-tab bar.",
+          },
+        ],
+      },
+      {
+        id: "privacy",
+        label: "05 Hidden Balance",
+        title: "A real masked state",
+        paragraphs: [
+          "Hiding the balance now masks it: the card reads Ksh ••••••, Fuliza available is masked too, and the toggle switches to Show. The Bonga card shows points alongside their approximate value in shillings.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/08-redesigned-home-bonga-hidden.webp",
+            width: 1400,
+            height: 1400,
+            alt: "Redesigned home with the Bonga points card (1,240 pts, worth about Ksh 248) and the M-PESA card with the balance masked as Ksh ••••••.",
+          },
+        ],
+      },
+      {
+        id: "activity-discover",
+        label: "06 Activity & Discover",
+        title: "Filter by wallet, pay a till by name",
+        paragraphs: [
+          "Activity filters by All, M-PESA, Airtime, and Bonga, and shows November 2026 money in (+Ksh 48,200.00) and money out (−Ksh 31,950.75) with a Get statement link.",
+          "Discover leads with Lipa na M-PESA, “Pay any till by name. No number to remember.”, then Pay and send (Airtime, Pay bill, Buy goods, Withdraw) and Mini-apps (Bus tickets, Water, School fees, Health). Both screens are drawn in light and dark mode.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/09-redesigned-activity-discover-light.webp",
+            width: 1400,
+            height: 1400,
+            alt: "Redesigned Activity with wallet filters and November 2026 money in and out, beside Discover with the Lipa na M-PESA banner, in light mode.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/10-redesigned-activity-bonga-dark.webp",
+            width: 1400,
+            height: 1400,
+            alt: "Redesigned Activity and the Bonga home card in dark mode.",
+          },
+        ],
+      },
+      {
+        id: "confirm",
+        label: "07 Confirm Send",
+        title: "The Fuliza split, spelled out",
+        paragraphs: [
+          "When a send is larger than the M-PESA balance, the Confirm send sheet shows the split before the PIN: To Mum · 0712 345 318, Amount Ksh 13,000, From M-PESA Ksh 12,480, From Fuliza Ksh 620, Charge Ksh 100, and Balance after Ksh 0. The button repeats the total, Send Ksh 13,000.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/11-confirm-send-fuliza-split.webp",
+            width: 896,
+            height: 1816,
+            alt: "Send money screen with the Confirm send sheet showing the M-PESA and Fuliza split, charge, balance after, PIN boxes, and Send Ksh 13,000.",
+          },
+        ],
+      },
+    ],
+  },
   ...researchStudies,
 };

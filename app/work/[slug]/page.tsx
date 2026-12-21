@@ -18,6 +18,13 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Case studies chain in list order (skipping any placeholder rows); the last one leads into Research.
+function nextCaseStudy(slug: string) {
+  const order = works.filter((w) => w.kind === "case-study");
+  const later = order.slice(order.findIndex((w) => w.slug === slug) + 1).find((w) => !w.title.includes("(dummy)"));
+  return later?.slug ?? researchOrder[0];
+}
+
 function projectTitle(slug: string, fallback: string) {
   return showcases[slug]?.title ?? fallback.replace(" (dummy)", "");
 }
@@ -70,10 +77,8 @@ export default async function WorkPage({ params }: Props) {
       ? showcaseOrder[(showcaseIndex + 1) % showcaseOrder.length]
       : researchIndex >= 0
         ? researchOrder[(researchIndex + 1) % researchOrder.length]
-        : work.slug === "kahawani"
-          ? "savannah-pay"
-          : work.slug === "savannah-pay"
-            ? researchOrder[0]
+        : work.kind === "case-study"
+          ? nextCaseStudy(work.slug)
           : works[(works.findIndex((item) => item.slug === work.slug) + 1) % works.length].slug;
   const nextWork = works.find((item) => item.slug === nextSlug)!;
   const nextTitle = projectTitle(nextWork.slug, nextWork.title);

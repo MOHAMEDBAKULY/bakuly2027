@@ -1,6 +1,7 @@
 import { KitabuShot } from "./kitabu-shot";
 import { HistoricalPostersSlot } from "./historical-posters";
 import { MediaBox } from "./media-box";
+import { PalplussSketch } from "./palpluss-sketch";
 import { Label, cardBase } from "./ui";
 
 type Span = "wide" | "tall" | "square" | "feature";
@@ -63,7 +64,7 @@ export function Bento() {
       </article>
       <HistoricalPostersSlot />
 
-      <MediaTile c={sketch} />
+      <PalplussSketch className={`${card} ${spanClass[sketch.span]}`} />
 
       <MediaTile c={shirt} />
       <MediaTile c={squareUi} />

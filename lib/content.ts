@@ -34,7 +34,7 @@ export const works: Work[] = [
   { slug: "builderspace-branding", kind: "visual", title: "Builderspace", outcome: "Dummy: identity, posters and event system", role: "Branding", year: "2026" },
   { slug: "fotoally-visuals", kind: "visual", title: "FotoAlly", outcome: "Dummy: launch visuals and app shots", role: "Founding Designer", year: "2026" },
   { slug: "audread-visuals", kind: "visual", title: "Audread", outcome: "Dummy: listening-first reading UI", role: "Design + build", year: "2025" },
-  { slug: "case-study-01", kind: "case-study", title: "Case study 01 (dummy)", outcome: "Dummy one-line outcome", role: "Lead design", year: "2025" },
+  { slug: "kahawani", kind: "case-study", title: "Kahawani — Mombasa Coffee Brand", outcome: "Coastal coffee identity: emblems, packaging, signage, menu, and merch", role: "Brand Identity", year: "Mombasa" },
   { slug: "case-study-02", kind: "case-study", title: "Case study 02 (dummy)", outcome: "Dummy one-line outcome", role: "UX", year: "2024" },
   { slug: "case-study-03", kind: "case-study", title: "Case study 03 (dummy)", outcome: "Dummy one-line outcome", role: "Design + code", year: "2024" },
   { slug: "audread-ux-audit", kind: "research", title: "Audread UX/UI Audit", outcome: "24 issues across 140 phone screenshots · 1.89 GB RAM peak · 13-week redesign roadmap", role: "UX/UI Audit", year: "Nov 2026" },
@@ -187,6 +187,13 @@ export const researchOrder = [
 ];
 
 export const studyCovers: Record<string, FlagshipCover> = {
+  kahawani: {
+    src: "/case-studies/kahawani/03-storefront-signage.webp",
+    alt: "Kahawani storefront sign with the K rosette medallion, wordmark, and tagline above a terracotta awning",
+    width: 1400,
+    height: 933,
+    background: "#FFF1D6",
+  },
   "audread-ux-audit": {
     src: "/research/audread/01-cover.webp",
     alt: "Audread UX/UI Audit cover slide",

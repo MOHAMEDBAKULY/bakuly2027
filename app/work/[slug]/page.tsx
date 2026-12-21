@@ -70,7 +70,9 @@ export default async function WorkPage({ params }: Props) {
       ? showcaseOrder[(showcaseIndex + 1) % showcaseOrder.length]
       : researchIndex >= 0
         ? researchOrder[(researchIndex + 1) % researchOrder.length]
-        : works[(works.findIndex((item) => item.slug === work.slug) + 1) % works.length].slug;
+        : work.slug === "kahawani"
+          ? researchOrder[0]
+          : works[(works.findIndex((item) => item.slug === work.slug) + 1) % works.length].slug;
   const nextWork = works.find((item) => item.slug === nextSlug)!;
   const nextTitle = projectTitle(nextWork.slug, nextWork.title);
   const study = caseStudies[work.slug];

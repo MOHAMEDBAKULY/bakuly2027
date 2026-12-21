@@ -59,10 +59,10 @@ export function WorkView() {
               <span className="sr-only">Opens in a new tab</span>
             </a>
           ))}
-          <div className="col-span-2 h-[168px] md:col-span-2 lg:col-span-2">
+          <div className="col-span-2 h-[352px] md:col-span-2 lg:col-span-2">
             <StopwatchWidget />
           </div>
-          <div className="col-span-2 h-[168px] md:col-span-1 lg:col-span-2">
+          <div className="col-span-2 h-[352px] md:col-span-1 lg:col-span-2">
             <SubmitWidget />
           </div>
           <article className={`${cardBase} col-span-full flex flex-col gap-3 p-4`}>

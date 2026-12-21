@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#0a0a0a"/>
+  <path d="M5 21c4.2-9 6.2-9 10.5-1.6S21.8 28 27 19" fill="none" stroke="url(#veil)" stroke-width="2.2" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="veil" x1="5" y1="14" x2="27" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22e6f0"/>
+      <stop offset="0.48" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+</svg>

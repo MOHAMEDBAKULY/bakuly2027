@@ -69,12 +69,12 @@ const social: { href: string; name: string; tone: string; icon: ReactNode }[] = 
 
 /* No boxes: the inline-flex height is the tap area (40px below lg). Colour changes are instant. */
 const sizes = {
-  card: { text: "text-sm font-medium text-fg hover:text-body", h: "h-10 lg:h-8" },
-  footer: { text: "text-xs text-label hover:text-fg", h: "h-10 lg:h-7" },
+  card: { text: "text-sm font-medium text-fg hover:text-body", h: "min-h-10 lg:min-h-8" },
+  footer: { text: "text-xs text-label hover:text-fg", h: "min-h-10 lg:min-h-7" },
 };
 /* 40px (32px at lg) square hit area; the negative margin lines the first glyph up with the text above. */
 const iconLink =
-  "social-icon inline-flex h-10 w-10 items-center justify-center rounded-sm text-label lg:h-8 lg:w-8";
+  "social-icon pressable inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm text-label lg:h-8 lg:w-8";
 
 /* Thin muted underline; only its colour transitions. */
 const underline =
@@ -82,7 +82,7 @@ const underline =
 
 function PrimaryLink({ href, text, label, className }: { href: string; text: string; label?: string; className: string }) {
   const content = <span className={underline}>{text}</span>;
-  const cls = `group inline-flex items-center rounded-sm ${className}`;
+  const cls = `group pressable inline-flex min-w-0 items-center rounded-sm break-anywhere ${className}`;
   return href.startsWith("/") ? (
     <Link href={href} aria-label={label} className={cls}>
       {content}

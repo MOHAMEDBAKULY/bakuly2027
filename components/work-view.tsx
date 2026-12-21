@@ -33,7 +33,7 @@ export function WorkView() {
           {liveProducts.map((p, i) => (
             <article key={p} className={`${cardBase} flex flex-col gap-2.5 p-2.5 lg:h-[212px] ${productSpans[i]}`}>
               <MediaBox label="Live product" ratio="16/10" className="lg:aspect-auto lg:h-auto lg:min-h-0 lg:flex-1" />
-              <h3 className="truncate px-1.5 pb-1 text-base font-semibold text-fg">{p}</h3>
+              <h3 className="min-w-0 truncate px-1.5 pb-1 text-base font-semibold text-fg">{p}</h3>
             </article>
           ))}
           <div className="col-span-2 h-[168px] md:col-span-2 lg:col-span-2">
@@ -43,9 +43,9 @@ export function WorkView() {
             <SubmitWidget />
           </div>
           <article className={`${cardBase} col-span-full flex flex-col gap-3 p-4`}>
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="text-base font-semibold text-fg">Case Studies &amp; Research</h3>
-              <Label>{studies.length} entries</Label>
+            <div className="flex min-w-0 items-center justify-between gap-3">
+              <h3 className="min-w-0 truncate text-base font-semibold text-fg">Case Studies &amp; Research</h3>
+              <Label className="shrink-0 tabular-nums">{studies.length} entries</Label>
             </div>
             <StudyFilter items={studies} rows={rows} />
           </article>

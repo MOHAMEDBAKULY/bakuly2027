@@ -1,6 +1,7 @@
 import { kindLabel, type Work } from "@/lib/content";
 import { CaseStudyLink } from "./case-study-link";
 import { MediaBox } from "./media-box";
+import { ShimmerImage } from "./shimmer-image";
 import { cardBase, cardHover } from "./ui";
 
 export function Tag({ children }: { children: React.ReactNode }) {
@@ -13,12 +14,12 @@ export function Tag({ children }: { children: React.ReactNode }) {
 
 export function FlagshipCard({ work, className = "" }: { work: Work; className?: string }) {
   return (
-    <CaseStudyLink href={`/work/${work.slug}`} className={`${cardBase} ${cardHover} group flex min-h-0 flex-col gap-3 p-2.5 ${className}`}>
+    <CaseStudyLink href={`/work/${work.slug}`} className={`${cardBase} ${cardHover} pressable group flex min-h-0 min-w-0 flex-col gap-3 p-2.5 ${className}`}>
       <div className="min-h-0 flex-1">
         <MediaBox label={`Hero · ${work.title}`} ratio="fill" />
       </div>
-      <div className="flex items-center justify-between gap-2 px-1.5 pb-1">
-        <h3 className="truncate text-base font-semibold text-fg">{work.title}</h3>
+      <div className="flex min-w-0 items-center justify-between gap-2 px-1.5 pb-1">
+        <h3 className="min-w-0 truncate text-base font-semibold text-fg">{work.title}</h3>
         <span className="shrink-0 font-mono text-2xs tabular-nums text-micro">{work.year}</span>
       </div>
     </CaseStudyLink>
@@ -62,21 +63,20 @@ export function PreviewCard({
       data-hero-tip=""
       data-tip-action={tipAction}
       data-tip-name={tipName}
-      className={`${cardBase} ${cardHover} group block min-h-0 min-w-0 overflow-hidden ${className}`}
+      className={`${cardBase} ${cardHover} pressable group block min-h-0 min-w-0 overflow-hidden ${className}`}
     >
       <span
         className={`relative block w-full overflow-hidden ${fill ? "h-full" : `h-full ${mediaClass} lg:aspect-auto`}`}
         style={{ background: image.background }}
       >
-        <img
+        <ShimmerImage
           src={image.src}
           alt={image.alt}
           width={image.width}
           height={image.height}
           loading="eager"
           fetchPriority="high"
-          decoding="async"
-          className={`hero-shot absolute inset-0 h-full w-full ${image.fit}`}
+          className={`hero-shot absolute inset-0 z-[1] h-full w-full ${image.fit}`}
         />
       </span>
     </CaseStudyLink>
@@ -88,15 +88,15 @@ export function WorkRow({ work }: { work: Work }) {
     <li>
       <CaseStudyLink
         href={`/work/${work.slug}`}
-        className="card-hover grid grid-cols-[72px_1fr] items-center gap-3 rounded-xl p-2 sm:grid-cols-[96px_1fr_auto]"
+        className="card-hover pressable grid min-w-0 grid-cols-[72px_minmax(0,1fr)] items-center gap-3 rounded-xl p-2 sm:grid-cols-[96px_minmax(0,1fr)_auto]"
       >
-        <MediaBox label="Thumb" ratio="4/3" className="rounded-lg" />
+        <MediaBox label="Thumb" ratio="4/3" className="rounded-lg shrink-0" />
         <div className="min-w-0">
           <p className="font-mono text-2xs text-micro">{kindLabel[work.kind]}</p>
           <h3 className="truncate text-base font-semibold text-fg">{work.title}</h3>
           <p className="truncate text-sm text-label">{work.outcome}</p>
         </div>
-        <div className="col-span-2 flex gap-1.5 sm:col-span-1">
+        <div className="col-span-2 flex min-w-0 flex-wrap gap-1.5 sm:col-span-1 sm:shrink-0">
           <Tag>{work.role}</Tag>
           <Tag>{work.year}</Tag>
         </div>

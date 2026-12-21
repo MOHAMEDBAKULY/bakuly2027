@@ -37,7 +37,7 @@ function MediaTile({ c }: { c: MediaCard }) {
       <div className="min-h-0 flex-1">
         <MediaBox label={c.category} ratio="fill" />
       </div>
-      <h3 className="truncate px-1 text-xs text-body">{c.title}</h3>
+      <h3 className="min-w-0 truncate px-1 text-xs text-body">{c.title}</h3>
     </article>
   );
 }
@@ -73,7 +73,7 @@ export function Bento() {
         </div>
         <ul className="flex flex-col gap-1.5 text-xs">
           {goals.map((g) => (
-            <li key={g.label} className={g.done ? "text-label line-through" : "text-body"}>
+            <li key={g.label} className={`min-w-0 break-anywhere ${g.done ? "text-label line-through" : "text-body"}`}>
               <span className="font-mono" aria-hidden="true">
                 {g.done ? "[x] " : "[ ] "}
               </span>

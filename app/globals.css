@@ -43,6 +43,23 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* Fine pointers only. Coarse and touch hover must not stick. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant group-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:is(:where(.group):hover *) {
+      @slot;
+    }
+  }
+}
+
 html {
   /* Anchored sections and focused elements stay clear of the fixed dock (42px pill + 12px inset). */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -52,6 +69,39 @@ html {
   color: var(--color-body);
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+.pressable {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.break-anywhere {
+  overflow-wrap: anywhere;
+}
+
+#main,
+.site-footer {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+@media (min-width: 768px) {
+  #main,
+  .site-footer {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+  }
 }
 
 .pressable {
@@ -92,6 +142,7 @@ body {
 /* Brand marquee: 4 slots per visible width, duplicated track loops at -50%. */
 .marquee {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  touch-action: pan-y;
   container-type: inline-size;
   /* clip, not hidden: focus must not scroll the strip; the island re-times the animation instead. */
   overflow: clip;
@@ -143,6 +194,7 @@ body {
 
 /* Real logos: 40px circle, centre-cropped, hairline ring so light logos keep an edge on the card. */
 .logo-disc {
+  position: relative;
   display: block;
   width: 40px;
   height: 40px;
@@ -191,6 +243,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     overflow-x: auto;
+    touch-action: pan-x pan-y;
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
     scrollbar-color: var(--color-line-strong) transparent;
@@ -365,6 +418,66 @@ body {
   }
 }
 
+.pan-y {
+  touch-action: pan-y;
+}
+
+/* Calm obsidian sheen. Transform-only, so it stays on the compositor. */
+.skeleton-bone {
+  position: relative;
+  overflow: hidden;
+  background: #141416;
+}
+.skeleton-bone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 18%, rgb(255 255 255 / 0.045) 50%, transparent 82%);
+  transform: translate3d(-100%, 0, 0);
+  animation: skeleton-sheen 2.8s var(--ease-in-out) infinite;
+  pointer-events: none;
+}
+@keyframes skeleton-sheen {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bone::before {
+    animation: none;
+    transform: none;
+    background: rgb(255 255 255 / 0.035);
+  }
+}
+
+.media-fade {
+  transition: opacity 180ms var(--ease-out);
+}
+.media-fade.is-waiting {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-fade {
+    transition: opacity 180ms var(--ease-out);
+  }
+}
+
+/* Hero artwork and Life & Photos stay still on hover. */
+.hero-shot,
+.photo-media img {
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .hero-shot,
+  .photo:hover .photo-media img,
+  .hero-shot:hover {
+    transform: none;
+  }
+}
+
 /* Life & Photos slider: pointer changes slide; keyboard changes and reduced motion jump instantly. */
 .slider-track {
   transition: transform 220ms var(--ease-in-out);
@@ -482,8 +595,12 @@ body {
       opacity 150ms var(--ease-out),
       visibility 0s linear 150ms;
   }
-  .dock-icon:hover .dock-tip,
   .dock-icon:focus-visible .dock-tip {
+    transform: translateX(-50%);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .dock-icon:hover .dock-tip {
     transform: translateX(-50%);
   }
 }
@@ -494,8 +611,47 @@ body {
   inset: 0;
   z-index: 30;
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   pointer-events: none;
+}
+
+/* Fixed offline banner. Hidden state stays out of flow and off the pointer. */
+.offline-banner {
+  display: flex;
+  max-width: 36rem;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  background: rgba(14, 14, 18, 0.88);
+  padding: 0.375rem 0.375rem 0.375rem 0.875rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 28px rgb(0 0 0 / 0.38);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    visibility 0s linear 180ms;
+}
+.offline-banner.is-offline {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .offline-banner,
+  .offline-banner.is-offline {
+    transform: none;
+    transition: opacity 180ms var(--ease-out), visibility 0s linear 180ms;
+  }
 }
 
 .polar-veil-fallback {

@@ -95,7 +95,7 @@ export function PagerDots({ pager }: { pager: Pager }) {
             aria-current={active ? "true" : undefined}
             tabIndex={active ? 0 : -1}
             onClick={(e) => pager.goto(i, e)}
-            className="group inline-flex h-10 w-3.5 items-center justify-center rounded-full first:w-[19px] first:justify-end first:pr-1 last:w-[19px] last:justify-start last:pl-1 lg:h-6"
+            className="pressable group inline-flex h-10 w-3.5 items-center justify-center rounded-full first:w-[19px] first:justify-end first:pr-1 last:w-[19px] last:justify-start last:pl-1 lg:h-6"
           >
             <span
               aria-hidden="true"

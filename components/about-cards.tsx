@@ -7,7 +7,7 @@ import { Label, cardBase } from "./ui";
 export function TalksCard() {
   return (
     <section aria-labelledby="talks-title" className={`${cardBase} flex flex-col gap-1 p-4`}>
-      <h2 id="talks-title" className="flex h-8 items-center text-base font-semibold text-fg lg:h-6">
+      <h2 id="talks-title" className="flex min-h-8 items-center text-base font-semibold text-fg lg:min-h-6">
         Talks
       </h2>
       <ul className="flex flex-col divide-y divide-line">
@@ -17,10 +17,10 @@ export function TalksCard() {
               href={t.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="-mx-2 flex h-10 min-w-0 items-center justify-between gap-3 rounded-lg px-2 hover:bg-hover lg:h-8"
+              className="pressable -mx-2 flex min-h-10 min-w-0 items-center justify-between gap-3 rounded-lg px-2 hover:bg-hover lg:min-h-8"
             >
-              <span className="truncate text-sm text-fg">{t.title}</span>
-              <span className="shrink-0 font-mono text-2xs tabular-nums text-micro">
+              <span className="min-w-0 truncate text-sm text-fg">{t.title}</span>
+              <span className="max-w-[46%] shrink-0 truncate font-mono text-2xs tabular-nums text-micro">
                 {t.place} · {t.year}
               </span>
               <span className="sr-only">(opens in a new tab)</span>

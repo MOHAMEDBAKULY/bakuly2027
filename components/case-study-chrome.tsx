@@ -46,7 +46,7 @@ export function CaseStudyChrome() {
     <>
       <nav
         aria-label="Case study sections"
-        className="pointer-events-none fixed top-28 left-6 z-10 hidden w-44 lg:block"
+        className="pointer-events-none fixed top-28 left-[max(1.5rem,env(safe-area-inset-left))] z-10 hidden w-44 lg:block"
       >
         <ol className="pointer-events-auto flex flex-col gap-2">
           {sections.map((section) => {
@@ -56,7 +56,7 @@ export function CaseStudyChrome() {
                 <a
                   href={`#${section.id}`}
                   aria-current={current ? "true" : undefined}
-                  className={`block font-mono text-2xs uppercase tracking-[0.04em] transition-colors duration-200 [transition-timing-function:var(--ease-out)] ${current ? "text-fg" : "text-micro hover:text-label"}`}
+                  className={`pressable block font-mono text-2xs uppercase tracking-[0.04em] ${current ? "text-fg" : "text-micro hover:text-label"}`}
                 >
                   {section.label}
                 </a>
@@ -68,7 +68,7 @@ export function CaseStudyChrome() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed top-28 right-5 z-10 hidden h-[42vh] w-0.5 bg-line-strong lg:block"
+        className="pointer-events-none fixed top-28 right-[max(1.25rem,env(safe-area-inset-right))] z-10 hidden h-[42dvh] w-0.5 bg-line-strong lg:block"
       >
         <span
           className="absolute top-0 left-0 w-0.5 origin-top bg-fg"

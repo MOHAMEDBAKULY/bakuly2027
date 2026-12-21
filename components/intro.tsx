@@ -34,9 +34,9 @@ export function Intro() {
             <Label>Current work</Label>
             <ul className="flex flex-col divide-y divide-line rounded-xl border border-line bg-inner text-sm">
               {currentWork.map((c) => (
-                <li key={c.name} className="flex h-9 items-center justify-between gap-3 px-3">
-                  <span className="text-fg">{c.name}</span>
-                  <span className="truncate text-xs text-label">{c.note}</span>
+                <li key={c.name} className="flex min-h-9 min-w-0 items-center justify-between gap-3 px-3">
+                  <span className="min-w-0 truncate text-fg">{c.name}</span>
+                  <span className="max-w-[46%] shrink-0 truncate text-xs text-label">{c.note}</span>
                 </li>
               ))}
             </ul>
@@ -51,9 +51,9 @@ export function Intro() {
                     href={x.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex h-10 items-center justify-between gap-3 px-3 text-fg hover:bg-hover lg:h-9 ${i === 0 ? "rounded-t-[11px]" : ""} ${i === experiments.length - 1 ? "rounded-b-[11px]" : ""}`}
+                    className={`pressable flex min-h-10 min-w-0 items-center justify-between gap-3 px-3 text-fg hover:bg-hover lg:min-h-9 ${i === 0 ? "rounded-t-[11px]" : ""} ${i === experiments.length - 1 ? "rounded-b-[11px]" : ""}`}
                   >
-                    <span className="truncate">{x.name}</span>
+                    <span className="min-w-0 truncate">{x.name}</span>
                     <span className="flex shrink-0 items-center gap-1.5 text-xs text-label">
                       {x.status}
                       <span aria-hidden="true" className="text-micro">

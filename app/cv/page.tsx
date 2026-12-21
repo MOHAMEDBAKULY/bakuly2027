@@ -81,7 +81,7 @@ const references = [
 ];
 
 const tel = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;
-const link = "text-fg underline decoration-micro decoration-1 underline-offset-[3px] hover:decoration-fg";
+const link = "break-anywhere text-fg underline decoration-micro decoration-1 underline-offset-[3px] hover:decoration-fg";
 const list = "list-disc pl-5 text-label print-plain";
 
 function CvSection({ title, children }: { title: string; children: React.ReactNode }) {
@@ -98,10 +98,10 @@ export default function CvPage() {
     <div className="cv-page pb-16 pt-4 md:pt-6">
       <article className="cv-article mx-auto max-w-[76ch] rounded-2xl border border-line bg-card px-5 py-6 text-sm text-body print-plain md:px-10 md:py-10">
         <header className="flex flex-col gap-1 pb-6">
-          <h1 className="text-3xl font-semibold tracking-[-0.02em] text-fg print-plain md:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-[-0.02em] break-anywhere text-fg print-plain md:text-4xl">
             Mohamed Rashid Khamis Bakuly
           </h1>
-          <p className="text-base font-medium text-fg print-plain">Graphic Designer · Brand Designer · UX/UI Designer</p>
+          <p className="text-base font-medium break-anywhere text-fg print-plain">Graphic Designer · Brand Designer · UX/UI Designer</p>
           <p className="cv-row text-xs text-label print-plain">
             <span>Nairobi, Kenya</span>
             <span className="cv-sep" aria-hidden="true"> · </span>

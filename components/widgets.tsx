@@ -43,7 +43,7 @@ function formatMs(ms: number) {
 }
 
 const btn =
-  "h-10 w-20 rounded-lg border border-line bg-inner text-xs text-fg hover:border-line-strong hover:bg-hover-2 disabled:text-label disabled:hover:border-line disabled:hover:bg-inner";
+  "pressable h-10 min-w-20 rounded-lg border border-line bg-inner px-3 text-xs text-fg hover:border-line-strong hover:bg-hover-2 disabled:text-label disabled:hover:border-line disabled:hover:bg-inner";
 
 export function StopwatchWidget() {
   const [state, send] = useReducer(stopwatch, { status: "idle" });
@@ -58,9 +58,9 @@ export function StopwatchWidget() {
 
   return (
     <div className="flex h-full flex-col justify-between gap-3 rounded-2xl border border-line bg-card p-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-semibold text-fg">Stopwatch</h3>
-        <span className="font-mono text-2xs text-micro" aria-live="polite">
+      <div className="flex min-w-0 items-center justify-between gap-3">
+        <h3 className="min-w-0 truncate text-base font-semibold text-fg">Stopwatch</h3>
+        <span className="shrink-0 font-mono text-2xs text-micro" aria-live="polite">
           state: <span className="inline-block w-[7ch]">{state.status}</span>
         </span>
       </div>
@@ -116,9 +116,9 @@ export function SubmitWidget() {
 
   return (
     <div className="flex h-full flex-col justify-between gap-3 rounded-2xl border border-line bg-card p-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-semibold text-fg">Submit state machine</h3>
-        <span className="font-mono text-2xs text-micro">alternates success / error</span>
+      <div className="flex min-w-0 items-center justify-between gap-3">
+        <h3 className="min-w-0 truncate text-base font-semibold text-fg">Submit state machine</h3>
+        <span className="shrink-0 font-mono text-2xs text-micro">alternates success / error</span>
       </div>
       <p className="font-mono text-lg text-fg" role="status">
         {submitCopy[state]}

@@ -265,7 +265,7 @@ export function TimeOrb() {
 
   return (
     <div ref={wrapRef} className="absolute inset-0 overflow-hidden rounded-2xl" aria-hidden="true">
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+      <canvas ref={canvasRef} width={640} height={360} className="absolute inset-0 h-full w-full" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgb(10_10_11_/_0.55)_100%)]" />
     </div>
   );

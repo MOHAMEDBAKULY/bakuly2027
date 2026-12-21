@@ -1,14 +1,15 @@
 import { brands } from "@/lib/content";
 import { MarqueeStrip } from "./marquee-strip";
+import { ShimmerImage } from "./shimmer-image";
 
 function Group({ copy }: { copy?: boolean }) {
   return (
     <ul className="marquee-group" aria-hidden={copy || undefined} inert={copy || undefined}>
       {brands.map((b) => (
         <li key={b.name} className="marquee-slot">
-          <button type="button" className="marquee-logo" aria-label={b.name} tabIndex={copy ? -1 : undefined}>
+          <button type="button" className="marquee-logo pressable" aria-label={b.name} tabIndex={copy ? -1 : undefined}>
             <span className="logo-disc">
-              <img src={b.logo} alt="" width={40} height={40} decoding="async" />
+              <ShimmerImage src={b.logo} alt="" width={40} height={40} fallback="silent" className="h-full w-full object-cover" />
             </span>
           </button>
         </li>

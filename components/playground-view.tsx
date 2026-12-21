@@ -17,11 +17,11 @@ export function PlaygroundView() {
               href={experiment.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${cardBase} ${cardHover} flex min-h-[148px] flex-col justify-between gap-6 p-4`}
+              className={`${cardBase} ${cardHover} pressable flex min-h-[148px] min-w-0 flex-col justify-between gap-6 p-4`}
             >
-              <span className="flex items-center justify-between gap-3">
-                <span className="text-base font-semibold text-fg">{experiment.name}</span>
-                <span aria-hidden="true" className="text-micro">
+              <span className="flex min-w-0 items-center justify-between gap-3">
+                <span className="min-w-0 truncate text-base font-semibold text-fg">{experiment.name}</span>
+                <span aria-hidden="true" className="shrink-0 text-micro">
                   ↗
                 </span>
               </span>

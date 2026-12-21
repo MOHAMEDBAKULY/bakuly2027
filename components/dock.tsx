@@ -40,7 +40,7 @@ export function Dock() {
   return (
     <nav
       aria-label="Primary"
-      className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+      className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(0.75rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]"
     >
       <ul className={pill}>
         <li>

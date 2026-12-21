@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Work } from "@/lib/content";
+import { StatusCard } from "./status-card";
 
 type Filter = "all" | "case-study" | "research";
 
@@ -27,7 +28,7 @@ export function StudyFilter({ items, rows }: { items: Work[]; rows: Record<strin
               type="button"
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className="h-10 rounded-full border border-line bg-inner px-3.5 text-xs text-label hover:border-line-strong hover:text-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-canvas"
+              className="pressable h-10 shrink-0 rounded-full border border-line bg-inner px-3.5 text-xs text-label hover:border-line-strong hover:text-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-canvas"
             >
               {f.label} <span className="font-mono tabular-nums">({count})</span>
             </button>
@@ -37,7 +38,11 @@ export function StudyFilter({ items, rows }: { items: Work[]; rows: Record<strin
       <p className="sr-only" aria-live="polite">
         Showing {visible.length} items
       </p>
-      <ul className="flex flex-col">{visible.map((w) => rows[w.slug])}</ul>
+      {visible.length === 0 ? (
+        <StatusCard eyebrow="Coming soon" title="Nothing in this group yet" />
+      ) : (
+        <ul className="flex min-w-0 flex-col">{visible.map((w) => rows[w.slug])}</ul>
+      )}
     </div>
   );
 }

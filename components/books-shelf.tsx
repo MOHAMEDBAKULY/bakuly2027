@@ -2,6 +2,7 @@
 
 import { books } from "@/lib/content";
 import { PagerDots, PagerStatus, usePager } from "./pager";
+import { ShimmerImage } from "./shimmer-image";
 import { cardBase } from "./ui";
 
 const PER_PAGE = 3;
@@ -37,7 +38,7 @@ export function BooksShelf() {
         Page {pager.page + 1} of {PAGES}: books {first} to {last} of {books.length}
       </PagerStatus>
 
-      <div className="overflow-hidden">
+      <div className="pan-y overflow-hidden">
         <div className={`flex ${pager.trackClass}`} style={{ transform: `translateX(-${pager.page * 100}%)` }}>
           {pages.map((page, i) => (
             <ul
@@ -49,15 +50,15 @@ export function BooksShelf() {
               className="flex w-full shrink-0 flex-col gap-2 lg:gap-1.5"
             >
               {page.map((b) => (
-                <li key={b.title} className="flex h-9 min-w-0 items-center gap-2.5 lg:h-8">
+                <li key={b.title} className="flex min-h-9 min-w-0 items-center gap-2.5 lg:min-h-8">
                   <span className="relative h-9 w-6 shrink-0 overflow-hidden rounded-[4px] border border-line bg-inner lg:h-8 lg:w-[22px]">
-                    <img
+                    <ShimmerImage
                       src={b.cover}
                       alt=""
                       width={b.width}
                       height={b.height}
                       loading={i === 0 ? "eager" : "lazy"}
-                      decoding="async"
+                      fallback="silent"
                       className="h-full w-full object-cover"
                     />
                   </span>

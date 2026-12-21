@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { photos } from "@/lib/content";
 import { PagerArrows, PagerStatus, usePager } from "./pager";
+import { ShimmerImage } from "./shimmer-image";
 import { cardBase } from "./ui";
 
 const COUNT = photos.length;
@@ -134,7 +135,7 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
         Photo {pager.page + 1} of {COUNT}: {photos[pager.page].tag}
       </PagerStatus>
 
-      <div className="aspect-[4/3] min-h-[112px] flex-1 overflow-hidden rounded-xl lg:aspect-auto">
+      <div className="pan-y relative aspect-[4/3] min-h-[112px] flex-1 overflow-hidden rounded-xl lg:aspect-auto">
         <div className={`photo-track flex h-full ${pager.trackClass}`} style={{ transform: `translateX(-${pager.page * 100}%)` }}>
           {photos.map((photo, i) => (
             <div
@@ -147,19 +148,20 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
             >
               <div className="photo-media absolute inset-0">
                 {ready.has(i) || near(pager.page, i) ? (
-                  <img
+                  <ShimmerImage
                     src={photo.src}
                     alt={photo.alt}
                     width={photo.width}
                     height={photo.height}
                     loading={i === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover"
+                    className="absolute inset-0 z-[1] h-full w-full object-cover"
                     style={{ objectPosition: photo.position }}
                   />
-                ) : null}
+                ) : (
+                  <span className="skeleton-bone absolute inset-0" aria-hidden="true" />
+                )}
               </div>
-              <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] px-2.5 py-1 text-[11px] font-medium text-[#FFFFFF] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md">
+              <span className="pointer-events-none absolute left-2 top-2 z-10 max-w-[calc(100%-1rem)] truncate rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] px-2.5 py-1 text-[11px] font-medium text-[#FFFFFF] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md">
                 {photo.tag}
               </span>
             </div>

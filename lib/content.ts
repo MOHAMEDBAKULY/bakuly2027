@@ -45,7 +45,7 @@ export const works: Work[] = [
   { slug: "synthetic-data", kind: "flagship", title: "Synthetic Data AI Platform", outcome: "Enterprise console for licensed and custom training data", role: "Lead Product Designer", year: "2026" },
   { slug: "fitup", kind: "flagship", title: "FitUp Gym App", outcome: "Adaptive training, Sunday meal prep, and calorie logging", role: "Lead Product Designer", year: "2026" },
   { slug: "aws-pwani-2026", kind: "flagship", title: "AWS Kenya 2026 Pwani Edition", outcome: "Community Day identity, schedule, and campaign", role: "Brand Designer", year: "2026" },
-  { slug: "pycon-africa-2026", kind: "flagship", title: "PyCon Africa 2026 Event Branding", outcome: "Kampala campaign, tickets, badges, and keynotes", role: "Brand Designer", year: "2026" },
+  { slug: "pycon-africa-2026", kind: "flagship", title: "PyCon Africa 2026", outcome: "Kampala campaign, tickets, badges, and keynotes", role: "Brand Designer", year: "2026" },
 ];
 
 const bySlug = (slug: string) => works.find((w) => w.slug === slug)!;

@@ -904,7 +904,14 @@ html.halo-vt::view-transition-image-pair(root) {
     border-radius: 0;
   }
   .cv-section {
-    padding-block: 12px;
+    padding-block: 4px;
+  }
+  .cv-article header {
+    padding-bottom: 8px;
+  }
+  /* Slightly tighter print gaps keep the print CV on two pages with every Design experience entry on page 1. */
+  .cv-section > div {
+    gap: 8px;
   }
   .cv-entry {
     break-inside: avoid;

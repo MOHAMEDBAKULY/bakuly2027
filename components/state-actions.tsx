@@ -1,5 +1,7 @@
 "use client";
 
+import { originFromEvent } from "@/lib/transition-origin";
+
 import Link from "next/link";
 import { useSiteView } from "./view-state";
 
@@ -17,7 +19,7 @@ export function DashboardLink({ className = primary }: { className?: string }) {
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
-        go("dashboard", { x: event.clientX, y: event.clientY });
+        go("dashboard", originFromEvent(event));
       }}
     >
       Back to Dashboard
@@ -34,7 +36,7 @@ export function WorkLink({ className = quiet }: { className?: string }) {
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
-        go("work", { x: event.clientX, y: event.clientY });
+        go("work", originFromEvent(event));
       }}
     >
       View Work

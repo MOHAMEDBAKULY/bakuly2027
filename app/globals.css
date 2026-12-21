@@ -611,11 +611,25 @@ body {
   }
 }
 
-/* Polar Light Veil overlay. Fixed, so mounting it cannot shift page layout. */
-.polar-veil {
+/* Energy Halo Blast overlays. Fixed, so mounting them cannot shift page layout. */
+.halo-blast-old {
   position: fixed;
   inset: 0;
   z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-canvas);
+}
+.halo-blast-clone {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+}
+.halo-blast {
+  position: fixed;
+  inset: 0;
+  z-index: 31;
   width: 100%;
   height: 100dvh;
   pointer-events: none;
@@ -658,20 +672,6 @@ body {
     transform: none;
     transition: opacity 180ms var(--ease-out), visibility 0s linear 180ms;
   }
-}
-
-.polar-veil-fallback {
-  --veil-progress: 0;
-  background:
-    linear-gradient(
-      123deg,
-      rgb(10 10 12 / 0) 0%,
-      rgb(10 10 12 / 0.94) calc(var(--veil-progress) * 140% - 28%),
-      rgb(34 230 240 / 0.55) calc(var(--veil-progress) * 140% - 20%),
-      rgb(139 92 246 / 0.62) calc(var(--veil-progress) * 140% - 12%),
-      rgb(236 72 153 / 0.5) calc(var(--veil-progress) * 140% - 4%),
-      rgb(10 10 12 / 0) calc(var(--veil-progress) * 140% + 10%)
-    );
 }
 
 .skip-link:not(:focus) {

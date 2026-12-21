@@ -2,7 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { playPolarVeil } from "./polar-veil";
+import { flushSync } from "react-dom";
+import { playEnergyHaloBlast } from "./energy-halo-blast";
 
 export type SiteView = "dashboard" | "work" | "playground";
 
@@ -76,38 +77,43 @@ export function ViewProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const runVeil = useCallback((origin: Origin | undefined, swap: () => void) => {
+  const runBlast = useCallback((origin: Origin | undefined, swap: () => void, settled: () => boolean) => {
     if (lockRef.current) return;
     lockRef.current = true;
     setTransitioning(true);
-    void playPolarVeil(origin ?? defaultOrigin(), swap).finally(() => {
-      window.setTimeout(() => {
-        lockRef.current = false;
-        setTransitioning(false);
-      }, 280);
+    // Commit the new view synchronously so it is painted inside the blast as soon as it opens.
+    void playEnergyHaloBlast(origin ?? defaultOrigin(), () => flushSync(swap), settled).finally(() => {
+      lockRef.current = false;
+      setTransitioning(false);
     });
   }, []);
 
   const go = useCallback(
     (next: SiteView, origin?: Origin) => {
       if (pathname !== "/") {
-        runVeil(origin, () => router.push(hashFor(next)));
+        const target = hashFor(next);
+        runBlast(
+          origin,
+          () => router.push(target),
+          () => window.location.pathname === "/" && viewFromHash(window.location.hash) === next,
+        );
         return;
       }
       if (next === viewRef.current) {
         window.scrollTo(0, 0);
         return;
       }
-      runVeil(origin, () => applyView(next, "push"));
+      runBlast(origin, () => applyView(next, "push"), () => viewRef.current === next);
     },
-    [applyView, pathname, router, runVeil],
+    [applyView, pathname, router, runBlast],
   );
 
   const leaveTo = useCallback(
     (href: string, origin?: Origin) => {
-      runVeil(origin, () => router.push(href));
+      const target = href.split("#")[0] || "/";
+      runBlast(origin, () => router.push(href), () => window.location.pathname === target);
     },
-    [router, runVeil],
+    [router, runBlast],
   );
 
   const value = useMemo(() => ({ view, transitioning, go, leaveTo }), [view, transitioning, go, leaveTo]);

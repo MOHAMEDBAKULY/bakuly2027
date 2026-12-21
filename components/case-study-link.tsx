@@ -1,5 +1,7 @@
 "use client";
 
+import { originFromEvent } from "@/lib/transition-origin";
+
 import { useSiteView } from "./view-state";
 
 export function CaseStudyLink({
@@ -22,7 +24,7 @@ export function CaseStudyLink({
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
-        leaveTo(href, { x: event.clientX, y: event.clientY });
+        leaveTo(href, originFromEvent(event));
       }}
     >
       {children}

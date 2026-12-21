@@ -1,6 +1,7 @@
 import { KitabuShot } from "./kitabu-shot";
 import { HistoricalPostersSlot } from "./historical-posters";
 import { LooseCutFlatlay } from "./loose-cut-flatlay";
+import { LooseCutShot } from "./loose-cut-shot";
 import { MediaBox } from "./media-box";
 import { PalplussSketch } from "./palpluss-sketch";
 import { Label, cardBase } from "./ui";
@@ -68,7 +69,12 @@ export function Bento() {
       <PalplussSketch className={`${card} ${spanClass[sketch.span]}`} />
 
       <MediaTile c={shirt} />
-      <MediaTile c={squareUi} />
+      <article className={`${card} ${spanClass[squareUi.span]}`}>
+        <div className="min-h-0 flex-1">
+          <LooseCutShot />
+        </div>
+        <h3 className="min-w-0 truncate px-1 text-xs text-body">Loose Cut stage visual</h3>
+      </article>
 
       <article className={`${widget} ${spanClass.tall}`}>
         <div className="flex items-center justify-between">

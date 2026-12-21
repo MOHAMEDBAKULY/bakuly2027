@@ -34,8 +34,6 @@ export const works: Work[] = [
   { slug: "builderspace-branding", kind: "visual", title: "Builderspace", outcome: "Dummy: identity, posters and event system", role: "Branding", year: "2026" },
   { slug: "fotoally-visuals", kind: "visual", title: "FotoAlly", outcome: "Dummy: launch visuals and app shots", role: "Founding Designer", year: "2026" },
   { slug: "audread-visuals", kind: "visual", title: "Audread", outcome: "Dummy: listening-first reading UI", role: "Design + build", year: "2025" },
-  { slug: "flagship-01", kind: "flagship", title: "Flagship 01 (dummy)", outcome: "Dummy outcome: +00% activation", role: "Lead design", year: "2026" },
-  { slug: "flagship-02", kind: "flagship", title: "Flagship 02 (dummy)", outcome: "Dummy outcome: 0× faster checkout", role: "Design + code", year: "2026" },
   { slug: "flagship-03", kind: "flagship", title: "Flagship 03 (dummy)", outcome: "Dummy outcome: 00k monthly users", role: "Product design", year: "2025" },
   { slug: "flagship-04", kind: "flagship", title: "Flagship 04 (dummy)", outcome: "Dummy outcome: −00% support tickets", role: "Design systems", year: "2025" },
   { slug: "case-study-01", kind: "case-study", title: "Case study 01 (dummy)", outcome: "Dummy one-line outcome", role: "Lead design", year: "2025" },
@@ -46,6 +44,8 @@ export const works: Work[] = [
   { slug: "research-03", kind: "research", title: "Research 03 (dummy)", outcome: "Dummy finding summary", role: "Usability tests", year: "2023" },
   { slug: "loose-cut", kind: "flagship", title: "Loose Cut Podcast Brand", outcome: "Podcast identity, guidelines, and merch", role: "Brand Identity Designer", year: "2026" },
   { slug: "patikana-farm", kind: "flagship", title: "Patikana Farm App", outcome: "Farm-to-shop marketplace with M-Pesa escrow", role: "Lead Product Designer", year: "2026" },
+  { slug: "synthetic-data", kind: "flagship", title: "Synthetic Data AI Platform", outcome: "Enterprise console for licensed and custom training data", role: "Lead Product Designer", year: "2026" },
+  { slug: "fitup", kind: "flagship", title: "FitUp Gym App", outcome: "Adaptive training, Sunday meal prep, and calorie logging", role: "Lead Product Designer", year: "2026" },
 ];
 
 const bySlug = (slug: string) => works.find((w) => w.slug === slug)!;
@@ -118,13 +118,11 @@ export const heroVisuals = {
   fotoally: bySlug("fotoally-visuals"),
   audread: bySlug("audread-visuals"),
 };
-/** Loose Cut leads the Work grid. The dashboard hero bento stays on showcaseOrder. */
+/** Loose Cut, Patikana, Synthetic Data, then FitUp. The dashboard hero bento stays on showcaseOrder. */
+const flagshipLead = ["loose-cut", "patikana-farm", "synthetic-data", "fitup"];
 export const flagships = [
-  bySlug("loose-cut"),
-  bySlug("patikana-farm"),
-  ...works.filter(
-    (w) => w.kind === "flagship" && w !== heroProduct && w.slug !== "loose-cut" && w.slug !== "patikana-farm",
-  ),
+  ...flagshipLead.map(bySlug),
+  ...works.filter((w) => w.kind === "flagship" && w !== heroProduct && !flagshipLead.includes(w.slug)),
 ];
 
 export type FlagshipCover = {
@@ -150,6 +148,20 @@ export const flagshipCovers: Record<string, FlagshipCover> = {
     width: 3200,
     height: 2120,
     background: "#E6E7E3",
+  },
+  "synthetic-data": {
+    src: "/case-studies/synthetic-data/01-onboarding.webp",
+    alt: "Synthetic Data onboarding. An orange dithered CRT beside the step-3 modality picker.",
+    width: 2880,
+    height: 2000,
+    background: "#F6F6F7",
+  },
+  fitup: {
+    src: "/case-studies/fitup/01-cover-overview.webp",
+    alt: "FitUp cover. Training, meals and calories in one plan, across welcome, home, and cooking mode.",
+    width: 3840,
+    height: 2160,
+    background: "#0A0A0A",
   },
 };
 export const studies = works.filter((w) => w.kind === "case-study" || w.kind === "research");

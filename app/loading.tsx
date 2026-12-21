@@ -6,7 +6,7 @@ const card = `${cardBase} min-h-0 min-w-0 overflow-hidden`;
 /** Same grid as the dashboard hero: 4/12 intro column (~395px) and 8/12 previews (~805px) at 1440. */
 export default function Loading() {
   return (
-    <div className="pb-4" aria-busy="true">
+    <div className="min-h-[100dvh] pb-4" aria-busy="true">
       <p className="sr-only">Loading</p>
       <section className="grid gap-3 pt-4 md:pt-6 lg:grid-cols-12 lg:gap-4">
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-4 lg:gap-4">

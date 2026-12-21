@@ -695,4 +695,349 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+  "synthetic-data": {
+    slug: "synthetic-data",
+    eyebrow: "Product",
+    title: "Synthetic Data — Enterprise AI Training Data Console",
+    subtitle:
+      "License curated synthetic datasets or commission custom runs with eval-backed quality gates, human QA, and SHA-256 provenance.",
+    description:
+      "An enterprise console for licensing synthetic training data or commissioning a custom run, with eval gates, human review, and SHA-256 provenance.",
+    meta: [
+      { label: "Role", value: "Lead Product Designer" },
+      { label: "Scope", value: "Enterprise Web Console · Data Viz · Governance · API" },
+      { label: "Surfaces", value: "14 Core Screens · Full Lifecycle" },
+      { label: "Standard", value: "SOC 2 Type II · HIPAA · GDPR" },
+    ],
+    numbers: [
+      { value: "14", detail: "Console surfaces, from onboarding to S3 and GCS shard delivery" },
+      { value: "63", detail: "Public eval benchmarks checked. Overlap on the report is 0.00%" },
+      { value: "96", detail: "Delivery shards, each with its own SHA-256 and SSE-KMS" },
+      { value: "4", detail: "Roles with spend caps: Admin, Buyer, Reviewer, and Legal" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/synthetic-data/01-onboarding.webp",
+      width: 2880,
+      height: 2000,
+      alt: "Synthetic Data onboarding. Orange dithered CRT beside step 3 of 5, choosing modalities.",
+    },
+    heroNote:
+      "Onboarding, step 3 of 5. Training data built to order: 2.1B rows delivered, 99.2% decontaminated, SOC 2 Type II.",
+    sections: [
+      {
+        id: "overview",
+        label: "01 Console Overview",
+        title: "The day, and the row that failed",
+        paragraphs: [
+          "The overview is the operating picture. 1.84M rows today across 23 jobs, each with a live sparkline. A callout sits on the timeline at 11:05: contamination fail, and that job is quarantined.",
+          "Active jobs stay on the same screen. Needs you (3) is the short list of approvals that are waiting on a person, answered inline instead of in a separate inbox.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/02-overview-console.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Overview console. 1.84M rows today across 23 jobs, a contamination-fail quarantine, and three inline approvals.",
+          },
+        ],
+      },
+      {
+        id: "catalog",
+        label: "02 Catalog & Requests",
+        title: "Inspect a dataset, or commission one",
+        paragraphs: [
+          "The catalog opens a set you can read before you license it. Multi-step code reasoning traces v4.2 is 6.2M rows and 41.8 GB, with a table and JSON preview of traces that pass their tests. Beside it: a reasoning-steps histogram, the language split, license tiers, quality at 96.1/100, and the Provenance Passport.",
+          "A custom run is a request, not a form that disappears. REQ-0412 is step 3 of 5, for 250,000 rows, with the scenario mix drawn as a bar. The estimate updates on the dark card, from $7,250 to $6,250, and four quality gates are already on.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/03-dataset-catalog.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Dataset catalog for multi-step code reasoning traces v4.2, with preview, histogram, language split, and a provenance passport.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/04-new-data-request.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Custom data request REQ-0412 for 250,000 rows, a live estimate from $7,250 to $6,250, and four quality gates.",
+          },
+        ],
+      },
+      {
+        id: "generation",
+        label: "03 Generation & QA",
+        title: "GPUs, a score, then a person",
+        paragraphs: [
+          "Generation is a rate, a cost, and a pipeline. 18.2K rows a minute, 1,140 GPU-hours, a 94.6% judge pass rate. Six stages are marked along the job. The schedule is 96 H-class GPUs across 24 hours, and the terminal streams the log as rows land.",
+          "JOB-2290 scores 95.3/100. Judge and clinician agree at κ 0.82. Near-duplicates are 0.4%. PII hits are 0. Overlap with public benchmarks is 0.00% across 63 sets. The report draws that as a five-axis radar, fine-tune lift bars, a specialty heatmap, and the automated checks.",
+          "What the judge cannot close goes to the queue. 2,140 of 5,000 items, moved with J and K, accepted, rejected, or skipped with A, R, and S. The pane is a Spanish clinical dialogue. The judge says pass at 0.94, next to a four-axis rubric.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/05-generation-jobs.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Generation jobs at 18.2K rows per minute on 96 H-class GPUs, with a six-stage pipeline and a live terminal.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/06-quality-report.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Quality report JOB-2290 at 95.3 out of 100, with kappa 0.82, zero PII, and 0.00% benchmark overlap.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/07-review-queue.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Human review queue at 2,140 of 5,000, a Spanish clinical dialogue, and a pass verdict of 0.94.",
+          },
+        ],
+      },
+      {
+        id: "governance",
+        label: "04 Governance & Billing",
+        title: "Who can spend, and what the license covers",
+        paragraphs: [
+          "APR-118 is $31,800. The Q4 bar reads $118,400 of $150,000. The approval chain and the active rule toggles sit on that same screen, so a spend decision and the rule that triggered it are not two tools.",
+          "Compliance is a list you can point at. SOC 2 Type II, a HIPAA BAA, a GDPR DPA, and the EU AI Act. Under them: the permissions matrix, a SHA-256 Provenance Passport, and an audit log kept for 7 years.",
+          "Orders show the annual commitment, $412,600 of $600,000, as monthly bars, a spend breakdown, and the invoices.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/08-approvals.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Approval APR-118 for $31,800 against a Q4 budget of $118,400 of $150,000.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/09-licensing-compliance.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Licensing and compliance: SOC 2 Type II, HIPAA BAA, GDPR DPA, EU AI Act, and a SHA-256 provenance passport.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/10-orders-billing.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Orders and billing. Annual commitment $412,600 of $600,000, monthly spend, and invoices.",
+          },
+        ],
+      },
+      {
+        id: "delivery",
+        label: "05 Delivery & Access",
+        title: "Shards you can hash, keys you can scope",
+        paragraphs: [
+          "DLV-0931 is 96.4 GB across 96 shards, drawn as a matrix. Throughput on the screen is 312 MB/s. Each shard carries SHA-256 and SSE-KMS. An IAM miss is fixed on the page, and a Python loader is there for the handoff.",
+          "The API screen is usage, not a settings afterthought. 3.42M requests this month, a chart of 429s, scoped keys, webhooks, and a quickstart in Python, cURL, and TypeScript.",
+          "Access is 12 of 20 seats. Admin, Buyer, Reviewer, and Legal each have a spend limit. Sign-in is SAML SSO with SCIM, and the screen shows 2FA coverage.",
+          "Residency is a choice of us-east, eu-central, or ap-south, with a block on anything outside the region. Retention rules, Light, Dark, or System appearance, and a danger zone that takes two admins close the workspace.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/11-deliveries.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Delivery DLV-0931, 96.4 GB across 96 shards at 312 MB/s, with SHA-256, SSE-KMS, and a Python loader.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/12-api-keys-usage.webp",
+            width: 2880,
+            height: 2000,
+            alt: "API keys and usage. 3.42M requests this month, a 429 chart, scoped keys, webhooks, and a quickstart.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/13-team-access.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Team access. 12 of 20 seats, role spend limits, SAML SSO, SCIM, and 2FA coverage.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/synthetic-data/14-settings.webp",
+            width: 2880,
+            height: 2000,
+            alt: "Workspace settings. Data residency for us-east, eu-central, and ap-south, retention, appearance, and a dual-admin danger zone.",
+          },
+        ],
+      },
+    ],
+  },
+  fitup: {
+    slug: "fitup",
+    eyebrow: "Product",
+    title: "FitUp — Training, Meals & Calories in One Plan",
+    subtitle:
+      "An adaptive 8-week gym plan built from a two-minute fitness check, paired with Sunday meal prep and one-tap calorie logging.",
+    description:
+      "An 8-week gym plan from a two-minute fitness check, with Sunday meal prep and one-tap calorie logging.",
+    meta: [
+      { label: "Role", value: "Lead Product Designer" },
+      { label: "Scope", value: "iOS & Android Product · Workout Logger · Meal Prep" },
+      { label: "System", value: "20 Screens · 6 Presentation Flows" },
+      { label: "Localization", value: "Nairobi · KES Groceries & Local Dishes" },
+    ],
+    numbers: [
+      { value: "2", unit: "min", detail: "From sign-up and a pain check to a custom 8-week plan" },
+      { value: "8", unit: "wks", detail: "Adaptive strength cycle, with a fitness retest in week 4" },
+      { value: "10", detail: "Weekly meal-prep containers, 3 recipes, cooked in 2h 10m" },
+      { value: "1", unit: "tap", detail: "Logs a Sunday prep portion against a 2,150 kcal day" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/fitup/01-cover-overview.webp",
+      width: 3840,
+      height: 2160,
+      alt: "FitUp slide 01 of 07. Welcome, today’s home, and cooking mode under the line Training, meals and calories in one plan.",
+    },
+    heroNote:
+      "Slide 01 of 07. Welcome, home for the day, and cooking mode. The plan, the meal, and the calories are one product.",
+    sections: [
+      {
+        id: "onboarding",
+        label: "01 Onboarding",
+        title: "Two minutes, including the knees",
+        paragraphs: [
+          "Sign-up ends in a plan. Create the account, choose the goal, and the plan is ready: fitness score 64, with the week already adjusted because the knees hurt.",
+          "The welcome says the training fits the body you have today. The goal screen asks what the plan should focus on. The fitness check is push-ups, a plank, squats, and the places that hurt — knees, on this one. The week that comes back is 4 days, 60 minutes, in a full gym.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/fitup/02-onboarding-flow.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Onboarding from create account and choose goal to a plan with fitness score 64 and knee-friendly adjustments.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/fitup/07-detail-welcome.webp",
+              width: 780,
+              height: 1688,
+              alt: "FitUp welcome. Training that fits the body you have today.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/fitup/08-detail-goal-picker.webp",
+              width: 780,
+              height: 1688,
+              alt: "Goal picker. What should your plan focus on?",
+            },
+          ],
+          [
+            {
+              kind: "image",
+              src: "/case-studies/fitup/09-detail-fitness-check.webp",
+              width: 780,
+              height: 1688,
+              alt: "Fitness check. Push-ups, plank, squats, and pain at the knees.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/fitup/10-detail-body-week.webp",
+              width: 780,
+              height: 1688,
+              alt: "Body and week. 4 days a week, 60 minutes, full gym.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "training",
+        label: "02 Adaptive Training",
+        title: "Week 3 is harder on purpose",
+        paragraphs: [
+          "The cycle is 8 weeks, and week 4 is a fitness retest. Week 3 tells you why the work goes up before you start it.",
+          "The session is lower body hypertrophy, 52 minutes, 6 exercises, marked knee-friendly. Logging is the set in front of you, then the rest timer.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/fitup/03-training-adaptive.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Week 3 of 8. Lower body hypertrophy, the workout detail, and a live set with a rest timer.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/fitup/11-detail-week-plan.webp",
+              width: 780,
+              height: 1688,
+              alt: "Week 3 of 8, with the reason this week is harder.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/fitup/12-detail-workout-detail.webp",
+              width: 780,
+              height: 1688,
+              alt: "Lower body hypertrophy. 52 minutes, 6 exercises, knee-friendly.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "meals",
+        label: "03 Meals & Calories",
+        title: "Sunday’s pots, then one tap",
+        paragraphs: [
+          "Calories for the day read 910 kcal left of 2,150. Logging does not start from a search box. The portions were decided on Sunday, and one tap records one of them.",
+          "Prep is three recipes, 10 containers, 2 hours 10 minutes. A recipe can be swapped. The shopping list is 18 items, KES 4,850. Cooking mode runs more than one pot, each with its own timer — beef and sukuma, rice, chili.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/fitup/04-nutrition-calories.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Calories today, 910 kcal left of 2,150, logging from Sunday prep, and a 10-container meal plan.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/fitup/05-meal-prep-cooking.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Swap a recipe, a shopping list of 18 items at KES 4,850, and cooking mode with several timers.",
+          },
+        ],
+      },
+      {
+        id: "progress",
+        label: "04 Progress",
+        title: "What the session actually moved",
+        paragraphs: [
+          "The summary after training is the weight on the bar: 8,940 kg lifted, and a new best. The trend beside it is body weight, 71.6 kg to 70.4 kg.",
+          "Home is the loop. The workout that is left today, the calories still open, and the prep that is already in the fridge.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/fitup/06-progress-tracking.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Workout complete at 8,940 kg with a new best, weight from 71.6 to 70.4 kg, and home today.",
+          },
+        ],
+      },
+    ],
+  },
 };

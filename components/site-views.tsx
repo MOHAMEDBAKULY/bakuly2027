@@ -12,6 +12,8 @@ let WorkLoaded: ComponentType | null = null;
 let PlaygroundLoaded: ComponentType | null = null;
 const loadWork = () => import("./work-view").then((m) => (WorkLoaded = m.WorkView));
 const loadPlayground = () => import("./playground-view").then((m) => (PlaygroundLoaded = m.PlaygroundView));
+let PostersLoaded: ComponentType | null = null;
+const loadPosters = () => import("./posters-view").then((m) => (PostersLoaded = m.PostersView));
 
 function WorkView() {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
@@ -27,6 +29,14 @@ function PlaygroundView() {
     if (!PlaygroundLoaded) void loadPlayground().then(rerender);
   }, []);
   return PlaygroundLoaded ? <PlaygroundLoaded /> : null;
+}
+
+function PostersView() {
+  const [, rerender] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!PostersLoaded) void loadPosters().then(rerender);
+  }, []);
+  return PostersLoaded ? <PostersLoaded /> : null;
 }
 
 const SWITCH_DELTA = 50;
@@ -52,6 +62,7 @@ export function SiteViews() {
     const warm = () => {
       void loadWork();
       void loadPlayground();
+      void loadPosters();
       for (const s of studies) router.prefetch("/work/" + s.slug);
     };
     const idle = window.requestIdleCallback;
@@ -123,6 +134,7 @@ export function SiteViews() {
 
   if (view === "work") return <WorkView />;
   if (view === "playground") return <PlaygroundView />;
+  if (view === "posters") return <PostersView />;
   return (
     <div className="pb-4">
       <Intro />

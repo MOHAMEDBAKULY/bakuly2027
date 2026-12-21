@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { flushSync } from "react-dom";
 import { playEnergyHaloBlast } from "./energy-halo-blast";
 
-export type SiteView = "dashboard" | "work" | "playground";
+export type SiteView = "dashboard" | "work" | "playground" | "posters";
 
 type Origin = { x: number; y: number };
 
@@ -22,7 +22,13 @@ function viewFromHash(hash: string): SiteView {
   const id = hash.replace(/^#/, "");
   if (id === "work") return "work";
   if (id === "playground" || id === "desk") return "playground";
+  if (id === "posters") return "posters";
   return "dashboard";
+}
+
+/** Views that live in the Playground space, where the dock shows Posters instead of Dashboard and Work. */
+export function isPlaygroundSpace(view: SiteView) {
+  return view === "playground" || view === "posters";
 }
 
 function hashFor(view: SiteView) {

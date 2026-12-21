@@ -8,7 +8,7 @@ import { ShimmerImage } from "@/components/shimmer-image";
 import { StatusCard } from "@/components/status-card";
 import { cardBase, cardHover } from "@/components/ui";
 import { caseStudies } from "@/lib/case-studies";
-import { kindLabel, showcaseOrder, showcases, works } from "@/lib/content";
+import { kindLabel, researchOrder, showcaseOrder, showcases, works } from "@/lib/content";
 
 export const dynamicParams = false;
 
@@ -64,16 +64,26 @@ export default async function WorkPage({ params }: Props) {
   const showcase = showcases[work.slug];
   const title = projectTitle(work.slug, work.title);
   const showcaseIndex = showcaseOrder.indexOf(work.slug);
+  const researchIndex = researchOrder.indexOf(work.slug);
   const nextSlug =
     showcaseIndex >= 0
       ? showcaseOrder[(showcaseIndex + 1) % showcaseOrder.length]
-      : works[(works.findIndex((item) => item.slug === work.slug) + 1) % works.length].slug;
+      : researchIndex >= 0
+        ? researchOrder[(researchIndex + 1) % researchOrder.length]
+        : works[(works.findIndex((item) => item.slug === work.slug) + 1) % works.length].slug;
   const nextWork = works.find((item) => item.slug === nextSlug)!;
   const nextTitle = projectTitle(nextWork.slug, nextWork.title);
   const study = caseStudies[work.slug];
 
   if (study) {
-    return <EditorialStudy study={study} nextHref={`/work/${nextWork.slug}`} nextTitle={nextTitle} />;
+    return (
+      <EditorialStudy
+        study={study}
+        nextHref={`/work/${nextWork.slug}`}
+        nextTitle={nextTitle}
+        nextLabel={researchIndex >= 0 ? "Next research" : "Next project"}
+      />
+    );
   }
 
   return (

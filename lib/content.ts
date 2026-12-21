@@ -37,9 +37,10 @@ export const works: Work[] = [
   { slug: "case-study-01", kind: "case-study", title: "Case study 01 (dummy)", outcome: "Dummy one-line outcome", role: "Lead design", year: "2025" },
   { slug: "case-study-02", kind: "case-study", title: "Case study 02 (dummy)", outcome: "Dummy one-line outcome", role: "UX", year: "2024" },
   { slug: "case-study-03", kind: "case-study", title: "Case study 03 (dummy)", outcome: "Dummy one-line outcome", role: "Design + code", year: "2024" },
-  { slug: "research-01", kind: "research", title: "Research 01 (dummy)", outcome: "Dummy finding summary", role: "Research lead", year: "2025" },
-  { slug: "research-02", kind: "research", title: "Research 02 (dummy)", outcome: "Dummy finding summary", role: "Interviews", year: "2024" },
-  { slug: "research-03", kind: "research", title: "Research 03 (dummy)", outcome: "Dummy finding summary", role: "Usability tests", year: "2023" },
+  { slug: "audread-ux-audit", kind: "research", title: "Audread UX/UI Audit", outcome: "24 issues across 140 phone screenshots · 1.89 GB RAM peak · 13-week redesign roadmap", role: "UX/UI Audit", year: "Nov 2026" },
+  { slug: "ecitizen-ux-audit", kind: "research", title: "eCitizen Login / Notice of Marriage UX/UI Audit", outcome: "16 findings across 6 pre-form screens · redesigned from 6 steps down to 3", role: "UX/UI Audit", year: "Dec 2026" },
+  { slug: "fotoally-ux-audit", kind: "research", title: "Fotoally UX/UI Audit", outcome: "27 findings (4 P0, 15 P1, 8 P2) across 323 frames · M-PESA STK & handoff readiness", role: "UX/UI Audit", year: "Nov 2026" },
+  { slug: "mpesa-ux-audit", kind: "research", title: "MyOneApp (M-PESA) UX/UI Audit", outcome: "18 findings (7 Major, Accessibility grade D) from 52 adb dumps & 42 phone screenshots", role: "UX/UI Audit", year: "Nov 2026" },
   { slug: "loose-cut", kind: "flagship", title: "Loose Cut Podcast Brand", outcome: "Podcast identity, guidelines, and merch", role: "Brand Identity Designer", year: "2026" },
   { slug: "patikana-farm", kind: "flagship", title: "Patikana Farm App", outcome: "Farm-to-shop marketplace with M-Pesa escrow", role: "Lead Product Designer", year: "2026" },
   { slug: "synthetic-data", kind: "flagship", title: "Synthetic Data AI Platform", outcome: "Enterprise console for licensed and custom training data", role: "Lead Product Designer", year: "2026" },
@@ -178,6 +179,44 @@ export const flagshipCovers: Record<string, FlagshipCover> = {
     background: "#EEB573",
   },
 };
+export const researchOrder = [
+  "audread-ux-audit",
+  "ecitizen-ux-audit",
+  "fotoally-ux-audit",
+  "mpesa-ux-audit",
+];
+
+export const studyCovers: Record<string, FlagshipCover> = {
+  "audread-ux-audit": {
+    src: "/research/audread/01-cover.webp",
+    alt: "Audread UX/UI Audit cover slide",
+    width: 1600,
+    height: 900,
+    background: "#0B0E17",
+  },
+  "ecitizen-ux-audit": {
+    src: "/research/ecitizen/01-cover.webp",
+    alt: "eCitizen notice of marriage UX/UI audit cover slide",
+    width: 1600,
+    height: 900,
+    background: "#0B0547",
+  },
+  "fotoally-ux-audit": {
+    src: "/research/fotoally/01-cover.webp",
+    alt: "Fotoally UX/UI Audit cover slide",
+    width: 1600,
+    height: 900,
+    background: "#FFFFFF",
+  },
+  "mpesa-ux-audit": {
+    src: "/research/mpesa/01-cover.webp",
+    alt: "MyOneApp M-PESA UX/UI Audit cover slide",
+    width: 1600,
+    height: 900,
+    background: "#050505",
+  },
+};
+
 export const studies = works.filter((w) => w.kind === "case-study" || w.kind === "research");
 
 export const kindLabel: Record<WorkKind, string> = {

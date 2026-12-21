@@ -4,7 +4,7 @@ import { Band, Label, bento, cardBase, cardHover } from "@/components/ui";
 import { StopwatchWidget, SubmitWidget } from "@/components/widgets";
 import { ShimmerImage } from "@/components/shimmer-image";
 import { FlagshipCard, WorkRow } from "@/components/work-card";
-import { flagshipCovers, flagships, liveProducts, studies } from "@/lib/content";
+import { flagshipCovers, flagships, liveProducts, studies, studyCovers } from "@/lib/content";
 
 const flagshipSpans = [
   "col-span-2 row-span-2 md:col-span-3 lg:col-span-2",
@@ -16,7 +16,7 @@ const flagshipSpans = [
 ];
 
 export function WorkView() {
-  const rows = Object.fromEntries(studies.map((w) => [w.slug, <WorkRow key={w.slug} work={w} />]));
+  const rows = Object.fromEntries(studies.map((w) => [w.slug, <WorkRow key={w.slug} work={w} cover={studyCovers[w.slug]} />]));
 
   return (
     <div className="pb-8">

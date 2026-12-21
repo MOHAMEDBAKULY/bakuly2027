@@ -41,14 +41,16 @@ export type HeroImage = {
 export function PreviewCard({
   work,
   image,
-  chip,
+  tipAction,
+  tipName,
   mediaClass = "",
   fill = false,
   className = "",
 }: {
   work: Work;
   image: HeroImage;
-  chip: string;
+  tipAction: string;
+  tipName: string;
   mediaClass?: string;
   fill?: boolean;
   className?: string;
@@ -57,6 +59,9 @@ export function PreviewCard({
     <Link
       href={`/work/${work.slug}`}
       aria-label={`${work.title.replace(" (dummy)", "")} — view project`}
+      data-hero-tip=""
+      data-tip-action={tipAction}
+      data-tip-name={tipName}
       className={`${cardBase} ${cardHover} group block min-h-0 min-w-0 overflow-hidden ${className}`}
     >
       <span
@@ -73,9 +78,6 @@ export function PreviewCard({
           decoding="async"
           className={`hero-shot absolute inset-0 h-full w-full ${image.fit}`}
         />
-        <span className="hero-chip pointer-events-none absolute bottom-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.78)] px-2.5 py-1 text-xs font-medium tracking-tight text-[#FFFFFF] backdrop-blur-md">
-          {chip}
-        </span>
       </span>
     </Link>
   );

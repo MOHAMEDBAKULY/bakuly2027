@@ -349,24 +349,32 @@ body {
   }
 }
 
-/* Hero chip stays hidden until the card is hovered or focused. Transform and opacity only. */
-.hero-chip {
+/* Cursor-following hero tooltip. Position is set with translate3d; only opacity fades. */
+.hero-cursor-tip {
   opacity: 0;
-  transform: translateY(4px);
-  transition:
-    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.group:hover .hero-chip,
-.group:focus-within .hero-chip {
+.hero-cursor-tip.is-visible {
   opacity: 1;
-  transform: translateY(0);
+}
+.hero-cursor-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  background: rgb(17 17 21 / 0.92);
+  padding: 0.375rem 0.75rem;
+  color: #ffffff;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-chip,
-  .group:hover .hero-chip,
-  .group:focus-within .hero-chip {
-    transform: none;
+  .hero-cursor-tip {
     transition: none;
   }
 }
@@ -380,44 +388,6 @@ body {
     0 10px 28px rgb(0 0 0 / 0.38);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
   backdrop-filter: blur(22px) saturate(165%);
-}
-
-/* Hero artwork: subtle zoom for fine pointers only. The card clips the scale so the border stays crisp. */
-@media (hover: hover) and (pointer: fine) {
-  .hero-shot {
-    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .group:hover .hero-shot {
-    transform: scale(1.02);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-shot,
-  .group:hover .hero-shot {
-    transition: none;
-    transform: none;
-  }
-}
-
-/* Life & Photos: subtle zoom for fine pointers only, transform only. */
-.photo-media {
-  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .photo:hover .photo-media {
-    transform: scale(1.03);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .photo-media {
-    transition: none;
-  }
-  .photo:hover .photo-media {
-    transform: none;
-  }
 }
 
 /* Dock tooltips: same motion as the marquee tips (150ms ease-out, transform/opacity, instant on keyboard focus). */

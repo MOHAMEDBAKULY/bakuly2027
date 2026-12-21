@@ -5,6 +5,7 @@ import { BrandLogos } from "./brand-logos";
 import { ContactLinks } from "./contact-links";
 import { ParticleText } from "./particle-text";
 import { PhotoSlider } from "./photo-slider";
+import { HeroCursorTip } from "./hero-cursor-tip";
 import { Label, cardBase } from "./ui";
 import { PreviewCard } from "./work-card";
 
@@ -16,6 +17,7 @@ import { PreviewCard } from "./work-card";
 export function Intro() {
   return (
     <section aria-labelledby="identity" className="grid gap-3 pt-4 md:pt-6 lg:grid-cols-12 lg:gap-4">
+      <HeroCursorTip />
       <div className="flex min-w-0 flex-col gap-3 lg:col-span-4 lg:gap-4">
         <article className={`${cardBase} flex flex-1 flex-col gap-5 p-5`}>
           <div className="flex flex-col gap-2">
@@ -86,7 +88,8 @@ export function Intro() {
             fit: "object-contain object-center",
             background: "#e9eaee",
           }}
-          chip="Hospital Management System"
+          tipAction="View Project"
+          tipName="Hospital System"
           mediaClass="aspect-[16/10] sm:aspect-[2/1]"
           className="col-span-2 lg:col-span-3"
         />
@@ -100,7 +103,8 @@ export function Intro() {
             fit: "object-cover object-center lg:object-contain",
             background: "#f5c208",
           }}
-          chip="Builderspace Magazine"
+          tipAction="Read"
+          tipName="Magazine"
           fill
           className="row-span-2 lg:row-span-1"
         />
@@ -114,7 +118,8 @@ export function Intro() {
             fit: "object-cover object-top",
             background: "#0a0a0a",
           }}
-          chip="TijaraHub Trading Dashboard"
+          tipAction="View Project"
+          tipName="Tijarah Hub"
           mediaClass="aspect-[4/3] sm:aspect-[16/10]"
           className="lg:col-span-2"
         />
@@ -128,7 +133,8 @@ export function Intro() {
             fit: "object-cover object-center",
             background: "#f4f5f7",
           }}
-          chip="Audread Logo"
+          tipAction="View Project"
+          tipName="Audread"
           mediaClass="aspect-[4/3] sm:aspect-[16/10]"
         />
         <ClockCard className="col-span-2 lg:col-span-1" />

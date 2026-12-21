@@ -71,7 +71,9 @@ export default async function WorkPage({ params }: Props) {
       : researchIndex >= 0
         ? researchOrder[(researchIndex + 1) % researchOrder.length]
         : work.slug === "kahawani"
-          ? researchOrder[0]
+          ? "savannah-pay"
+          : work.slug === "savannah-pay"
+            ? researchOrder[0]
           : works[(works.findIndex((item) => item.slug === work.slug) + 1) % works.length].slug;
   const nextWork = works.find((item) => item.slug === nextSlug)!;
   const nextTitle = projectTitle(nextWork.slug, nextWork.title);

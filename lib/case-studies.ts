@@ -1606,5 +1606,190 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+  "savannah-pay": {
+    slug: "savannah-pay",
+    eyebrow: "Product Design",
+    title: "Savannah Pay — Mobile Money & Credit",
+    subtitle: "A Kenyan mobile wallet for payments, micro-loans, and budgeting, with fees shown before you send.",
+    description:
+      "Product design for Savannah Pay, a Kenyan mobile wallet covering payments, micro-loans, and budgeting. 17 screens across welcome, sign-up, send money, pay, loans, insights, and profile, with upfront fee labels, deferred ID checks, and budget warnings.",
+    meta: [
+      { label: "Role", value: "Product Design" },
+      { label: "Scope", value: "Wallet · Payments · Loans · Budgeting" },
+      { label: "Market", value: "Kenya" },
+      { label: "Screens", value: "17" },
+    ],
+    numbers: [
+      { value: "17", detail: "Screens across six presentation boards, from welcome to profile" },
+      { value: "KES 13", detail: "Fee shown on contacts who use another wallet; Savannah Pay to Savannah Pay reads Free" },
+      { value: "6", unit: "%", detail: "Loan interest stated on the limit screen, with total to repay and due date" },
+      { value: "92", unit: "%", detail: "Bills budget used, flagged in amber with KES 500 left" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/savannah-pay/01-board-welcome.webp",
+      width: 1400,
+      height: 1015,
+      alt: "Savannah Pay welcome board: Send money in one tap, Borrow in 30 seconds, and See where every shilling goes.",
+    },
+    heroPair: [
+      {
+        kind: "image",
+        src: "/case-studies/savannah-pay/07-screen-home.webp",
+        width: 780,
+        height: 1688,
+        alt: "Home screen greeting Habari, Lubnah, with wallet balance KES 48,250.40, Send, Scan, Top up, and Withdraw, a Borrow up to KES 30,000 card, and recent activity.",
+      },
+      {
+        kind: "image",
+        src: "/case-studies/savannah-pay/09-screen-review-pin.webp",
+        width: 780,
+        height: 1688,
+        alt: "Review screen for KES 2,500.00 to Wanjiru Kamau showing Fee: Free, Arrives: Instantly, and Balance after: KES 45,750.40, with an inline Enter your PIN to send sheet.",
+      },
+    ],
+    heroNote: "Welcome screens, the home dashboard, and review with the inline PIN sheet.",
+    sections: [
+      {
+        id: "welcome",
+        label: "01 Welcome",
+        title: "Three promises up front",
+        paragraphs: [
+          "Savannah Pay is a Kenyan mobile wallet for payments, micro-loans, and budgeting. The three welcome screens state what it does: send money in one tap, borrow in 30 seconds, and see where every shilling goes.",
+          "The first screen already sets the fee rule: “Free between Savannah Pay wallets, and every fee is shown before you send.” The last screen offers Create account or I already have an account.",
+        ],
+        media: [],
+      },
+      {
+        id: "signup",
+        label: "02 Sign Up & Home",
+        title: "Send and pay before any ID check",
+        paragraphs: [
+          "Sign-up is two steps. Step 1 of 2 verifies a 6-digit code sent by text. A note on that screen reads: “No ID needed yet. You can send and pay straight away. We only ask for your ID when you apply for a loan.” Step 2 of 2 creates a 4-digit PIN, with an Unlock with fingerprint toggle for faster sign-in.",
+          "Home opens on the wallet balance, KES 48,250.40, with the net change for the day after salary. Send, Scan, Top up, and Withdraw sit in one row, followed by a Borrow up to KES 30,000 card and recent activity. The tab bar holds Home, Pay, Send, Loans, and Insights.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/savannah-pay/02-board-signup-home.webp",
+            width: 1400,
+            height: 1015,
+            alt: "Sign up and home board: phone code verification with the No ID needed yet note, Create a 4-digit PIN with fingerprint unlock, and the home dashboard.",
+          },
+        ],
+      },
+      {
+        id: "send",
+        label: "03 Send Money",
+        title: "The fee is on the contact",
+        paragraphs: [
+          "The recipient picker splits Person, Bank, and Abroad, with recent contacts and shortcuts for Bank account, Request money, and Split a bill. Each contact carries its cost on the right: Free for Savannah Pay users, KES 13 fee for people on another wallet. The cost is visible before a recipient is chosen.",
+          "The amount screen shows the balance, quick chips for 500, 1,000, 2,500, and 5,000, an optional note, and the fee line again above Review. Review lists From, Fee, Arrives, Note, and Balance after: KES 45,750.40, so the sender sees what is left before approving. The PIN sheet slides up inline, with fingerprint as an alternative.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/savannah-pay/03-board-send-money.webp",
+            width: 1400,
+            height: 1015,
+            alt: "Send money board: pick recipient with Free and KES 13 fee tags, enter amount with quick chips, and review with the inline PIN sheet.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/savannah-pay/08-screen-send-money.webp",
+              width: 390,
+              height: 844,
+              alt: "Send money recipient picker with Person, Bank, and Abroad tabs, recent contacts, and Free or KES 13 fee labels on each contact.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/savannah-pay/09-screen-review-pin.webp",
+              width: 780,
+              height: 1688,
+              alt: "Review of KES 2,500.00 to Wanjiru Kamau with Balance after: KES 45,750.40 above the Enter your PIN to send sheet.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "pay",
+        label: "04 Pay & History",
+        title: "Receipts, saved bills, and a clear ledger",
+        paragraphs: [
+          "After sending, the receipt confirms Sent to Wanjiru, KES 2,500.00, with the fee, reference SP-7Q4K2X, and Completed status. It offers to add Wanjiru to favourites so she can be sent to in one tap next time, plus Share receipt and Done.",
+          "Pay leads with Scan to pay, labelled “Free for the buyer”, then Till number, Paybill, and Airtime. Saved bills keep Power tokens, City Water, and Baraka Junior School with their meter, due date, or term details, each with its own Pay button.",
+          "Transactions adds search by name, till, or amount, filters for All, Money in, Money out, Bills, and Loans, and In and Out totals for the last 4 days. Activity is grouped by day.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/savannah-pay/04-board-pay-history.webp",
+            width: 1400,
+            height: 1015,
+            alt: "Pay and history board: money sent receipt, Pay bills and shops with Scan to pay and saved bills, and the transactions ledger.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/savannah-pay/10-screen-pay.webp",
+              width: 780,
+              height: 1688,
+              alt: "Pay hub with Scan to pay, Free for the buyer, Till number, Paybill, Airtime, and saved bills for Power tokens, City Water, and Baraka Junior School.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/savannah-pay/11-screen-transactions.webp",
+              width: 780,
+              height: 1688,
+              alt: "Transactions ledger with search, filter pills, In and Out totals for the last 4 days, and activity grouped by day.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "loans",
+        label: "05 Loans",
+        title: "Full loan cost before the selfie",
+        paragraphs: [
+          "The Loans screen opens on the available limit, KES 30,000.00, and progress toward a higher one: “4 of 6 on-time repayments to reach a KES 45,000 limit.” A slider sets the amount between KES 500 and KES 30,000, with 1, 2, or 3 month terms. Interest (6%), total to repay, and due date update below, and the button repeats the amount: Borrow KES 10,000.",
+          "The ID check comes only before the first loan: “A quick selfie, then your money. We only do this once, before your first loan.” It lists three steps: National ID scanned, Selfie matched to the ID, and Confirm with PIN, then the money lands in the wallet.",
+          "Approval confirms KES 10,000.00 is in the wallet with the new balance, the repay amount of KES 10,600.00, the due date, and a Repay automatically toggle from the wallet on the due date.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/savannah-pay/05-board-loans.webp",
+            width: 1400,
+            height: 1015,
+            alt: "Loans board: credit limit with amount slider and 6% interest breakdown, one-time National ID and selfie check, and loan approved with auto-repay toggle.",
+          },
+        ],
+      },
+      {
+        id: "insights",
+        label: "06 Insights & Profile",
+        title: "Warnings before you overspend",
+        paragraphs: [
+          "Insights shows spending for the month, KES 31,840.00, compared with the previous month, and weekly bars with the biggest week explained: it included the KES 12,500.00 rent share.",
+          "Budgets track Food and groceries, Transport, and Bills with amount left and percentage used. Bills at 92% used is highlighted in amber with KES 500 left, matching the welcome promise of budgets that warn before you overspend.",
+          "Profile shows ID verified and Loan level 2 badges, then account settings, linked bank accounts, language, support, and log out.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/savannah-pay/06-board-insights-profile.webp",
+            width: 1400,
+            height: 1015,
+            alt: "Insights and profile board: October 2026 spending with weekly bars and budgets, Bills at 92% used in amber, and profile with ID verified and Loan level 2.",
+          },
+        ],
+      },
+    ],
+  },
   ...researchStudies,
 };

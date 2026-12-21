@@ -38,7 +38,7 @@ export const works: Work[] = [
   { slug: "fotoally-visuals", kind: "visual", title: "FotoAlly", outcome: "Dummy: launch visuals and app shots", role: "Founding Designer", year: "2026" },
   { slug: "audread-visuals", kind: "visual", title: "Audread", outcome: "Dummy: listening-first reading UI", role: "Design + build", year: "2025" },
   { slug: "kahawani", kind: "case-study", title: "Kahawani — Mombasa Coffee Brand", outcome: "Coastal coffee identity: emblems, packaging, signage, menu, and merch", role: "Brand Identity", year: "Mombasa" },
-  { slug: "case-study-02", kind: "case-study", title: "Case study 02 (dummy)", outcome: "Dummy one-line outcome", role: "UX", year: "2024" },
+  { slug: "savannah-pay", kind: "case-study", title: "Savannah Pay — Mobile Money & Credit", outcome: "Kenyan mobile wallet for payments, micro-loans, and budgeting", role: "Product Design", year: "Kenya" },
   { slug: "case-study-03", kind: "case-study", title: "Case study 03 (dummy)", outcome: "Dummy one-line outcome", role: "Design + code", year: "2024" },
   { slug: "audread-ux-audit", kind: "research", title: "Audread UX/UI Audit", outcome: "24 issues across 140 phone screenshots · 1.89 GB RAM peak · 13-week redesign roadmap", role: "UX/UI Audit", year: "Nov 2026" },
   { slug: "ecitizen-ux-audit", kind: "research", title: "eCitizen Login / Notice of Marriage UX/UI Audit", outcome: "16 findings across 6 pre-form screens · redesigned from 6 steps down to 3", role: "UX/UI Audit", year: "Dec 2026" },
@@ -190,6 +190,13 @@ export const researchOrder = [
 ];
 
 export const studyCovers: Record<string, FlagshipCover> = {
+  "savannah-pay": {
+    src: "/case-studies/savannah-pay/00-thumbnail-signup-home-16x9.webp",
+    alt: "Savannah Pay sign-up and home board: phone code verification with deferred ID check, 4-digit PIN, and home dashboard",
+    width: 1280,
+    height: 720,
+    background: "#EDEDF0",
+  },
   kahawani: {
     src: "/case-studies/kahawani/03-storefront-signage.webp",
     alt: "Kahawani storefront sign with the K rosette medallion, wordmark, and tagline above a terracotta awning",

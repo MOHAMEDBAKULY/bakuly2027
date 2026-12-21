@@ -14,8 +14,32 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bakuly2027.vercel.app"),
   title: "Mohamed Bakuly",
   description: "Mohamed Bakuly, Brand & Product Designer in Nairobi (wireframe).",
+  icons: {
+    icon: [
+      { url: "https://bakuly2027.vercel.app/favicon.ico", sizes: "48x48" },
+      { url: "https://bakuly2027.vercel.app/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [
+      { url: "https://bakuly2027.vercel.app/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  openGraph: {
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Mohamed Bakuly — Brand & Product Designer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export const viewport: Viewport = {

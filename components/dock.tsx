@@ -47,12 +47,12 @@ export function Dock() {
       {/* The slot always measures Dashboard + Work, so swapping in the narrower Posters pill never moves the right pill. */}
       <div className="pointer-events-none relative flex items-center justify-end">
         <ul className={`${pill} invisible !pointer-events-none`} aria-hidden="true">
-        <li>
-          <span className={textLink}>Dashboard</span>
-        </li>
-        <li>
-          <span className={textLink}>Work</span>
-        </li>
+          <li>
+            <span className={textLink}>Dashboard</span>
+          </li>
+          <li>
+            <span className={textLink}>Work</span>
+          </li>
       </ul>
       <ul className={`${pill} absolute top-0 right-0`}>
         {playgroundSpace ? (

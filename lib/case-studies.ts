@@ -1411,5 +1411,200 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+  kahawani: {
+    slug: "kahawani",
+    eyebrow: "Brand Identity",
+    title: "Kahawani — Mombasa Coffee Brand",
+    subtitle: "Coastal coffee identity built on “Hot Coffee. Coastal Soul.”",
+    description:
+      "Brand identity for Kahawani, a Mombasa coffee brand. Illustrated Swahili character emblems, a calligraphic wordmark, a rosette medallion, and coastal palm and coffee-cherry artwork across packaging, signage, menu, and merch.",
+    meta: [
+      { label: "Role", value: "Brand Identity" },
+      { label: "Scope", value: "Identity · Packaging · Signage · Merch" },
+      { label: "Location", value: "Mombasa, Kenya" },
+      { label: "Category", value: "Coffee Brand" },
+    ],
+    numbers: [
+      { value: "2", detail: "Illustrated character emblems: a bearded man in a patterned kofia and a woman in a patterned hijab" },
+      { value: "5", detail: "Drinks on the cream menu board: Black, Milk, Cold, Mocha, and Extra" },
+      { value: "2", detail: "Core colors: terracotta red #A81C03 and warm cream #FFF1D6" },
+      { value: "15", detail: "Brand applications across packaging, signage, posters, menu, seals, and merch" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/kahawani/03-storefront-signage.webp",
+      width: 1400,
+      height: 933,
+      alt: "Kahawani storefront fascia sign with the K rosette medallion, the Kahawani wordmark, and “Hot Coffee. Coastal Soul” above a scalloped terracotta awning.",
+    },
+    heroPair: [
+      {
+        kind: "image",
+        src: "/case-studies/kahawani/10-hero-poster-terracotta.webp",
+        width: 1400,
+        height: 1066,
+        alt: "Terracotta brand poster with the male emblem, the Kahawani wordmark, “Hot Coffee. Coastal Soul”, a coffee-cherry line-art pattern, and palm trees in the bottom corners.",
+      },
+      {
+        kind: "image",
+        src: "/case-studies/kahawani/01-cup-carrier-packaging.webp",
+        width: 1400,
+        height: 1400,
+        alt: "Terracotta two-cup takeaway carrier holding two white Kahawani cups on a pink chair against pink tiles.",
+      },
+    ],
+    heroNote: "Storefront sign, terracotta brand poster, and two-cup carrier.",
+    sections: [
+      {
+        id: "identity",
+        label: "01 Identity",
+        title: "A coastal coffee voice",
+        paragraphs: [
+          "Kahawani is a coffee brand based in Mombasa. Its line, “Hot Coffee. Coastal Soul,” sets the tone: warm and rooted in the Swahili coast.",
+          "The primary lockup pairs the bearded male emblem with the calligraphic Kahawani wordmark and the tagline on warm cream.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/kahawani/14-primary-horizontal-lockup.webp",
+            width: 1400,
+            height: 746,
+            alt: "Primary horizontal lockup on warm cream: the male emblem, the Kahawani wordmark, and “Hot Coffee. Coastal Soul”.",
+          },
+        ],
+      },
+      {
+        id: "marks",
+        label: "02 Emblems & Marks",
+        title: "Two characters, one rosette",
+        paragraphs: [
+          "Two illustrated characters carry the brand. One is a bearded man in a patterned kofia and sunglasses; the other is a woman in a patterned hijab and sunglasses. Both are drawn in terracotta line-art filled with Swahili lattice patterns.",
+          "The wordmark is a custom calligraphic display face, with a diamond-accented swash on the K. An ornate radial rosette medallion frames the male emblem, the female emblem, or a custom K monogram, turning the marks into seals for packaging and badges.",
+        ],
+        media: [],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/kahawani/08-emblem-male-white.webp",
+              width: 1400,
+              height: 1455,
+              alt: "Male character emblem with patterned kofia and sunglasses above the Kahawani wordmark on white, with coffee bean corner accents.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/kahawani/07-emblem-female-white.webp",
+              width: 1400,
+              height: 1455,
+              alt: "Female character emblem with patterned hijab and sunglasses above the Kahawani wordmark on white, with coffee bean corner accents.",
+            },
+          ],
+          [
+            {
+              kind: "image",
+              src: "/case-studies/kahawani/09-rosette-medallion-lockup.webp",
+              width: 1400,
+              height: 1455,
+              alt: "Ornate radial rosette medallion framing the male emblem above the Kahawani wordmark on white.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/kahawani/15-k-monogram-seal.webp",
+              width: 1400,
+              height: 1499,
+              alt: "Terracotta seal with the ornate cream rosette medallion framing the custom K monogram, with palm trees in the bottom corners.",
+            },
+          ],
+          [
+            {
+              kind: "image",
+              src: "/case-studies/kahawani/13-badge-female-terracotta.webp",
+              width: 1400,
+              height: 1499,
+              alt: "Terracotta badge with the female emblem inside the cream rosette medallion and palm trees in opposite corners.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/kahawani/11-poster-alt-terracotta.webp",
+              width: 1400,
+              height: 1066,
+              alt: "Alternate terracotta poster with palm trees in the top corners, the wordmark and tagline centered, and the male emblem at the bottom.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "packaging",
+        label: "03 Packaging",
+        title: "From the counter to the water",
+        paragraphs: [
+          "The two-cup takeaway carrier is terracotta, printed with the Kahawani wordmark, the tagline, and small palm motifs. The cups inside carry the rosette female emblem and the K monogram seal.",
+          "The waterside takeaway cup uses the horizontal lockup with the male emblem under a deep red lid.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/kahawani/02-coastal-takeaway-cup.webp",
+            width: 1400,
+            height: 933,
+            alt: "White takeaway cup with a deep red lid, printed with the male emblem, the Kahawani wordmark, and the tagline, held by the water.",
+          },
+        ],
+      },
+      {
+        id: "signage",
+        label: "04 Signage & Menu",
+        title: "The shopfront, outside and in",
+        paragraphs: [
+          "Outside, the fascia sign sets the K rosette medallion beside the wordmark and tagline over a scalloped terracotta awning. Two circular wooden blade signs hang from the wall, one with each character, so the pair reads from the street.",
+          "Inside, the cream menu board lists five drinks — Kahawani Black, Milk, Cold, Mocha, and Extra — around the central lockup, with a coastal palm, the male emblem, and a Swahili minaret drawn in terracotta line-art.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/kahawani/12-menu-board-cream.webp",
+            width: 1400,
+            height: 529,
+            alt: "Cream menu board listing Kahawani Black 90, Milk 80, Cold 99, Mocha 95, and Extra 89, with the Kahawani lockup, a palm, the male emblem, and a minaret.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/kahawani/04-wooden-blade-sign-mascot-a.webp",
+              width: 1400,
+              height: 933,
+              alt: "Circular wooden blade sign with the male emblem and the Kahawani wordmark against a blue sky.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/kahawani/05-wooden-blade-sign-mascot-b.webp",
+              width: 1400,
+              height: 933,
+              alt: "Circular wooden blade sign with the female emblem and the Kahawani wordmark against a blue sky.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "merch",
+        label: "05 Merchandise",
+        title: "What customers carry out",
+        paragraphs: [
+          "A cream T-shirt carries the horizontal lockup on the chest. The terracotta canvas tote carries the rosette female emblem in the center, with palm motifs in the corners.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/kahawani/06-tee-and-tote-merch.webp",
+            width: 1400,
+            height: 933,
+            alt: "Cream T-shirt with the Kahawani horizontal lockup and a terracotta canvas tote with the rosette female emblem and palm corner motifs.",
+          },
+        ],
+      },
+    ],
+  },
   ...researchStudies,
 };

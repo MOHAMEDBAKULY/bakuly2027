@@ -1040,4 +1040,379 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+  "aws-pwani-2026": {
+    slug: "aws-pwani-2026",
+    eyebrow: "Event",
+    title: "AWS Kenya 2026 — Pwani Edition",
+    subtitle: "Community Day Kenya at Swahili Pot Hub. A stage welcome, a full-day schedule, keynotes, and the countdown to 4 July 2026.",
+    description:
+      "Event graphics for AWS Community Day Kenya, Pwani Edition, at Swahili Pot Hub on 4 July 2026.",
+    meta: [
+      { label: "Role", value: "Brand Designer" },
+      { label: "Scope", value: "Event Identity · Stage · Schedule · Social" },
+      { label: "Pieces", value: "14 Campaign Pieces" },
+      { label: "Place", value: "Swahili Pot Hub · 4 July 2026" },
+    ],
+    numbers: [
+      { value: "14", detail: "Pieces in this Pwani set, from the stage welcome to the December card" },
+      { value: "3", detail: "Keynote sessions on the schedule, opening at 9:30am" },
+      { value: "5", detail: "Days to go on the first closing notice. Tickets close 3 July 2026" },
+      { value: "4", detail: "July 2026. Saturday at Swahili Pot Hub, 8 am – 6 pm" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/aws-pwani-2026/01-karibu-pwani-stage.webp",
+      width: 4000,
+      height: 2000,
+      alt: "Karibu Pwani welcome. AWS Community Day Kenya, Pwani Edition, Saturday 4th July 2026, Swahili Pot.",
+    },
+    heroNote: "Stage welcome. Karibu Pwani. Saturday 4th July 2026, Swahili Pot.",
+    sections: [
+      {
+        id: "stage",
+        label: "01 Stage & Wall",
+        title: "The room before the first talk",
+        paragraphs: [
+          "The stage card is the welcome. Karibu Pwani, with the date and the venue under it: Saturday 4th July 2026, Swahili Pot.",
+          "The media wall repeats the lockup, AWS Community Day Kenya 2026, Pwani Edition, with SwahiliPot, Codex, and Moringa. The community photograph is the same hall: the group under the AWS Community Day banner, on the red mats at SwahiliPot.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/aws-pwani-2026/02-media-wall-backdrop.webp",
+            width: 8000,
+            height: 4000,
+            alt: "Media wall for AWS Community Day Kenya 2026, Pwani Edition, with SwahiliPot, Codex, and Moringa.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/aws-pwani-2026/03-swahilipot-community-photo.webp",
+            width: 3600,
+            height: 2400,
+            alt: "Community photograph at SwahiliPot, under the AWS Community Day banner.",
+          },
+        ],
+      },
+      {
+        id: "program",
+        label: "02 Schedule & Speakers",
+        title: "One day, from registration to the close",
+        paragraphs: [
+          "The schedule runs 8 am to 6 pm on 4th July 2026 at Swahili Pot Hub. Registration opens at 7:00am. Three keynotes follow the welcoming remarks: Mahmoud Noor Mohamed, Zayyad Alawy said, and Kadima Samuel. The afternoon holds the Women in Tech panel, then sessions, a Q&A, and the close at 4:55pm, with networking until 5:35pm.",
+          "Mahmoud Noor Mohamed is Chief Mentor at Swahilipot Hub Foundation, Advisor to the Governor of Mombasa County, and a board member of the Kenya Green Building Society. Zayyad Alawy Said is Chief Group Executive Officer at Hazina Group. Both cards carry the theme: The Builder’s Blueprint, Architecting for Tomorrow.",
+          "The panel is Women in Tech: Building Careers, Breaking Patterns And Shaping The Next Generation. Shamayel Karani hosts. Daniel Clement, Pauline Ntinyari, Belinda Ntinyari, and Wendy Karanja are on the card.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/aws-pwani-2026/04-event-schedule.webp",
+            width: 2196,
+            height: 2928,
+            alt: "Event schedule for 4th July 2026 at Swahili Pot Hub, 8 am to 6 pm.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/aws-pwani-2026/07-panel-women-in-tech.webp",
+            width: 2160,
+            height: 2700,
+            alt: "Women in Tech panel. Host Shamayel Karani, with Daniel Clement, Pauline Ntinyari, Belinda Ntinyari, and Wendy Karanja.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/aws-pwani-2026/05-keynote-mahmoud-noor.webp",
+              width: 2160,
+              height: 2700,
+              alt: "Keynote speaker Mahmoud Noor Mohamed.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/aws-pwani-2026/06-keynote-zayyad-said.webp",
+              width: 2160,
+              height: 2700,
+              alt: "Keynote speaker Zayyad Alawy Said.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "tickets",
+        label: "03 Sponsors & Tickets",
+        title: "Who is in the room, then the door closes",
+        paragraphs: [
+          "Two sponsor cards welcome SwahiliPot and Codex, each with the same line: Building the community together.",
+          "The countdown cards say tickets are closing. Five days to go, then three. The deadline on both is 3rd July 2026. After that, the sale card says tickets are officially closed. Online tickets are closed. Only gate tickets are available on event day, 4th July 2026.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/aws-pwani-2026/12-tickets-closed.webp",
+            width: 2160,
+            height: 2880,
+            alt: "Tickets sale now officially closed. Online tickets closed. Event day 4th July 2026.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/aws-pwani-2026/08-sponsor-swahilipot.webp",
+              width: 2160,
+              height: 2700,
+              alt: "Sponsor card welcoming SwahiliPot.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/aws-pwani-2026/09-sponsor-codex.webp",
+              width: 2160,
+              height: 2700,
+              alt: "Sponsor card welcoming Codex.",
+            },
+          ],
+          [
+            {
+              kind: "image",
+              src: "/case-studies/aws-pwani-2026/10-countdown-5-days.webp",
+              width: 2160,
+              height: 2880,
+              alt: "Five days to go. Ticket deadline 3rd July 2026.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/aws-pwani-2026/11-countdown-3-days.webp",
+              width: 2160,
+              height: 2880,
+              alt: "Three days to go. Ticket deadline 3rd July 2026.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "community",
+        label: "04 Community",
+        title: "The months after the day",
+        paragraphs: [
+          "The community cards keep the group in the feed. November is a new month to learn, build, connect, and create impact, with AWS Pwani Happy Halloween and an 11.",
+          "December is a season of joy, gratitude, and new possibilities. Happy holidays, AWS Pwani.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/aws-pwani-2026/13-community-november.webp",
+            width: 2160,
+            height: 2880,
+            alt: "Welcome November card for AWS User Groups Pwani, with Happy Halloween.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/aws-pwani-2026/14-community-december.webp",
+            width: 2160,
+            height: 2880,
+            alt: "Happy December card. Happy holidays, AWS Pwani.",
+          },
+        ],
+      },
+    ],
+  },
+  "pycon-africa-2026": {
+    slug: "pycon-africa-2026",
+    eyebrow: "Event",
+    title: "PyCon Africa 2026 — Event Branding",
+    subtitle: "Kampala, 7–11 October 2026, at Speke Resort Munyonyo. Countdown, tickets, badges, keynotes, and the workshop.",
+    description:
+      "Campaign graphics for PyCon Africa 2026 in Kampala, 7–11 October 2026, at Speke Resort Munyonyo.",
+    meta: [
+      { label: "Role", value: "Brand Designer" },
+      { label: "Scope", value: "Campaign · Tickets · Badges · Keynotes" },
+      { label: "Pieces", value: "17 Campaign Deliverables" },
+      { label: "Place", value: "Kampala · Speke Resort Munyonyo" },
+    ],
+    numbers: [
+      { value: "17", detail: "Campaign deliverables, from the countdown to the Django Girls workshop" },
+      { value: "5", detail: "Conference days, 7–11 October 2026, at Speke Resort Munyonyo" },
+      { value: "$54", detail: "Bulk ticket when a group brings 5 or more. The card starts from $79" },
+      { value: "$55", detail: "Student ticket, starting price, open to everyone on the campaign card" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/pycon-africa-2026/15-coming-to-kampala-poster.webp",
+      width: 2160,
+      height: 2880,
+      alt: "PyCon Africa is coming to Kampala. Speke Resort Munyonyo, October 7–11, 2026.",
+    },
+    heroNote: "Poster. PyCon Africa is coming to Kampala. Speke Resort Munyonyo, October 7–11, 2026.",
+    sections: [
+      {
+        id: "arrival",
+        label: "01 Countdown & Arrival",
+        title: "The city, the dates, the ticket",
+        paragraphs: [
+          "The countdown cards share one frame. Kampala, October 7th–11th, 2026, Speke Resort Munyonyo. Fourteen days to go, then twelve, until Africa’s Python community comes together. Tickets are at africa.pycon.org.",
+          "The square arrival card says the same thing with a QR code: scan to buy a ticket. The poster adds the enquiry line, africa.pycon.org.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/pycon-africa-2026/13-coming-to-kampala-qr.webp",
+            width: 1024,
+            height: 1024,
+            alt: "PyCon Africa is coming to Kampala. Scan to buy a ticket.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/pycon-africa-2026/02-countdown-14-days.webp",
+              width: 1024,
+              height: 1024,
+              alt: "14 days to go until PyCon Africa 2026 in Kampala.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/pycon-africa-2026/01-countdown-12-days.webp",
+              width: 1024,
+              height: 1024,
+              alt: "12 days to go until PyCon Africa 2026 in Kampala.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "tickets",
+        label: "02 Tickets",
+        title: "A group rate, a student rate, a perk",
+        paragraphs: [
+          "Bulk tickets are for a team, a company, friends, or a community. Bring 5 or more people and every ticket drops to $54, from $79. The card says that is $25 back per person.",
+          "Student tickets are now open to absolutely everyone, starting at $55. A later card says student tickets close this Wednesday. The date and venue stay on the card: October 7–11, 2026, Speke Resort Munyonyo, Kampala.",
+          "A ticket also comes with a free 30-day O’Reilly membership. The card lists 60,000+ books, live events, and courses, unlocked with the ticket code.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/pycon-africa-2026/03-bulk-tickets.webp",
+            width: 1024,
+            height: 1024,
+            alt: "Bulk tickets. Five or more people, every ticket drops to $54 from $79.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/pycon-africa-2026/04-student-tickets-open.webp",
+            width: 1024,
+            height: 1024,
+            alt: "Student tickets now open, starting at $55.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/pycon-africa-2026/05-student-tickets-last-chance.webp",
+            width: 1024,
+            height: 1024,
+            alt: "Last chance. Student tickets close this Wednesday.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/pycon-africa-2026/12-oreilly-perk.webp",
+            width: 1024,
+            height: 1024,
+            alt: "A PyCon Africa 2026 ticket includes a free 30-day O’Reilly membership.",
+          },
+        ],
+      },
+      {
+        id: "stage",
+        label: "03 Badges & Keynotes",
+        title: "What you wear, and who closes the week",
+        paragraphs: [
+          "The attendee badge is for Felix Jumason from Kenya, marked Attendee, for PyCon Africa 2026 Kampala, 7th–11th October. The back carries a QR code for the event schedule and the sponsors: Google for Developers, JetBrains, Posit, O’Reilly, Black Python Devs, and Django.",
+          "Chris Orwa and Jade Abbott speak on 7th October 2026. John Kimani’s keynote is Building the agentic future with Google Antigravity, on 9th October 2026, 4–5PM EAT. Guido van Rossum closes on 11th October 2026, 4–5PM EAT, with The Evolution of Python: Lessons from Its Creator.",
+        ],
+        media: [],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/pycon-africa-2026/07-lanyard-badge-front.webp",
+              width: 1744,
+              height: 2180,
+              alt: "Attendee badge for Felix Jumason, Kenya, PyCon Africa 2026 Kampala.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/pycon-africa-2026/06-lanyard-badge-back.webp",
+              width: 1744,
+              height: 2180,
+              alt: "Badge back. Scan for the event schedule, with the sponsor row.",
+            },
+          ],
+          [
+            {
+              kind: "image",
+              src: "/case-studies/pycon-africa-2026/10-keynote-chris-orwa.webp",
+              width: 1024,
+              height: 1024,
+              alt: "Keynote speaker Chris Orwa, 7th October 2026.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/pycon-africa-2026/11-keynote-jade-abbott.webp",
+              width: 1024,
+              height: 1024,
+              alt: "Keynote speaker Jade Abbott, 7th October 2026.",
+            },
+          ],
+          [
+            {
+              kind: "image",
+              src: "/case-studies/pycon-africa-2026/08-keynote-john-kimani.webp",
+              width: 1024,
+              height: 1024,
+              alt: "Keynote speaker John Kimani, 9th October 2026, 4–5PM EAT.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/pycon-africa-2026/09-keynote-guido-van-rossum.webp",
+              width: 1024,
+              height: 1024,
+              alt: "Closing keynote with Guido van Rossum, 11th October 2026, 4–5PM EAT.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "beyond",
+        label: "04 Merch, Grant & Workshop",
+        title: "The hoodie, the road, the workshop",
+        paragraphs: [
+          "The merch card is the 2026 hoodie. Wear the movement. Build what’s next. The line on the card is pip install hoodie.",
+          "The regional travel grant is for participants from Kenya, Rwanda, Tanzania, South Sudan, and other East African countries. Applications are open.",
+          "Django Girls at PyCon Africa 2026 is a free one-day workshop for women who want to learn to build websites with Python and Django, with no prior experience required. The workshop date is 10th October 2026.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/pycon-africa-2026/14-hoodie-merch.webp",
+            width: 1024,
+            height: 1024,
+            alt: "PyCon Africa 2026 hoodie collection. Wear the movement.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/pycon-africa-2026/16-regional-travel-grant.webp",
+            width: 1024,
+            height: 1024,
+            alt: "Regional travel grant for Kenya, Rwanda, Tanzania, South Sudan, and other East African countries.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/pycon-africa-2026/17-django-girls-workshop.webp",
+            width: 1024,
+            height: 1024,
+            alt: "Django Girls at PyCon Africa 2026. Free one-day workshop on 10th October 2026.",
+          },
+        ],
+      },
+    ],
+  },
 };

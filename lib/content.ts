@@ -34,8 +34,6 @@ export const works: Work[] = [
   { slug: "builderspace-branding", kind: "visual", title: "Builderspace", outcome: "Dummy: identity, posters and event system", role: "Branding", year: "2026" },
   { slug: "fotoally-visuals", kind: "visual", title: "FotoAlly", outcome: "Dummy: launch visuals and app shots", role: "Founding Designer", year: "2026" },
   { slug: "audread-visuals", kind: "visual", title: "Audread", outcome: "Dummy: listening-first reading UI", role: "Design + build", year: "2025" },
-  { slug: "flagship-03", kind: "flagship", title: "Flagship 03 (dummy)", outcome: "Dummy outcome: 00k monthly users", role: "Product design", year: "2025" },
-  { slug: "flagship-04", kind: "flagship", title: "Flagship 04 (dummy)", outcome: "Dummy outcome: −00% support tickets", role: "Design systems", year: "2025" },
   { slug: "case-study-01", kind: "case-study", title: "Case study 01 (dummy)", outcome: "Dummy one-line outcome", role: "Lead design", year: "2025" },
   { slug: "case-study-02", kind: "case-study", title: "Case study 02 (dummy)", outcome: "Dummy one-line outcome", role: "UX", year: "2024" },
   { slug: "case-study-03", kind: "case-study", title: "Case study 03 (dummy)", outcome: "Dummy one-line outcome", role: "Design + code", year: "2024" },
@@ -46,6 +44,8 @@ export const works: Work[] = [
   { slug: "patikana-farm", kind: "flagship", title: "Patikana Farm App", outcome: "Farm-to-shop marketplace with M-Pesa escrow", role: "Lead Product Designer", year: "2026" },
   { slug: "synthetic-data", kind: "flagship", title: "Synthetic Data AI Platform", outcome: "Enterprise console for licensed and custom training data", role: "Lead Product Designer", year: "2026" },
   { slug: "fitup", kind: "flagship", title: "FitUp Gym App", outcome: "Adaptive training, Sunday meal prep, and calorie logging", role: "Lead Product Designer", year: "2026" },
+  { slug: "aws-pwani-2026", kind: "flagship", title: "AWS Kenya 2026 Pwani Edition", outcome: "Community Day identity, schedule, and campaign", role: "Brand Designer", year: "2026" },
+  { slug: "pycon-africa-2026", kind: "flagship", title: "PyCon Africa 2026 Event Branding", outcome: "Kampala campaign, tickets, badges, and keynotes", role: "Brand Designer", year: "2026" },
 ];
 
 const bySlug = (slug: string) => works.find((w) => w.slug === slug)!;
@@ -118,8 +118,8 @@ export const heroVisuals = {
   fotoally: bySlug("fotoally-visuals"),
   audread: bySlug("audread-visuals"),
 };
-/** Loose Cut, Patikana, Synthetic Data, then FitUp. The dashboard hero bento stays on showcaseOrder. */
-const flagshipLead = ["loose-cut", "patikana-farm", "synthetic-data", "fitup"];
+/** Flagship order on the Work grid. The dashboard hero bento stays on showcaseOrder. */
+const flagshipLead = ["loose-cut", "patikana-farm", "synthetic-data", "fitup", "aws-pwani-2026", "pycon-africa-2026"];
 export const flagships = [
   ...flagshipLead.map(bySlug),
   ...works.filter((w) => w.kind === "flagship" && w !== heroProduct && !flagshipLead.includes(w.slug)),
@@ -162,6 +162,20 @@ export const flagshipCovers: Record<string, FlagshipCover> = {
     width: 3840,
     height: 2160,
     background: "#0A0A0A",
+  },
+  "aws-pwani-2026": {
+    src: "/case-studies/aws-pwani-2026/01-karibu-pwani-stage.webp",
+    alt: "Karibu Pwani welcome stage. AWS Community Day Kenya, Pwani Edition, Saturday 4th July 2026.",
+    width: 4000,
+    height: 2000,
+    background: "#09051C",
+  },
+  "pycon-africa-2026": {
+    src: "/case-studies/pycon-africa-2026/01-countdown-12-days.webp",
+    alt: "PyCon Africa 2026 countdown. 12 days to go, Kampala, 7–11 October, Speke Resort Munyonyo.",
+    width: 1024,
+    height: 1024,
+    background: "#EEB573",
   },
 };
 export const studies = works.filter((w) => w.kind === "case-study" || w.kind === "research");
@@ -242,4 +256,23 @@ export const books: {
   { title: "Book of Ideas", author: "Radim Malinic", status: "Finished", cover: "/books/06-book-of-ideas.webp", width: 122, height: 160 },
 ];
 
-export const liveProducts = ["FotoAlly (placeholder)", "Live product 02 (placeholder)", "Live product 03 (placeholder)"];
+export const liveProducts = [
+  {
+    name: "FotoAlly",
+    href: "https://fotoally.com/",
+    caption: "Beta marketplace. Clients post a gig and get bids from vetted photographers and videographers across Kenya.",
+    image: { src: "/built-interactive/01-fotoally.webp", alt: "FotoAlly homepage. Hire top-tier photographers and videographers.", width: 2880, height: 1800 },
+  },
+  {
+    name: "Tropical Heat",
+    href: "https://tropical-heat-website-mocha.vercel.app/",
+    caption: "Product site and shop for Tropical Heat Pure Ground Garam Masala, in a 100g shaker can.",
+    image: { src: "/built-interactive/02-tropical-heat.webp", alt: "Tropical Heat homepage. Feel the heat, Pure Ground Garam Masala.", width: 2880, height: 1800 },
+  },
+  {
+    name: "Sahani",
+    href: "https://sahani-ke.vercel.app/en",
+    caption: "Digital travel atlas of East Africa and beyond, by Maryam Rashid.",
+    image: { src: "/built-interactive/03-sahani.webp", alt: "Sahani homepage. A digital atlas of East Africa and beyond.", width: 2880, height: 1800 },
+  },
+] as const;

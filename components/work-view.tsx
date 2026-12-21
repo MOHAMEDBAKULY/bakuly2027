@@ -1,8 +1,8 @@
 import { Bento } from "@/components/bento";
-import { MediaBox } from "@/components/media-box";
 import { StudyFilter } from "@/components/study-filter";
-import { Band, Label, bento, cardBase } from "@/components/ui";
+import { Band, Label, bento, cardBase, cardHover } from "@/components/ui";
 import { StopwatchWidget, SubmitWidget } from "@/components/widgets";
+import { ShimmerImage } from "@/components/shimmer-image";
 import { FlagshipCard, WorkRow } from "@/components/work-card";
 import { flagshipCovers, flagships, liveProducts, studies } from "@/lib/content";
 
@@ -32,11 +32,32 @@ export function WorkView() {
 
       <Band id="built" index="02" title="Built & Interactive">
         <div className={bento}>
-          {liveProducts.map((p, i) => (
-            <article key={p} className={`${cardBase} flex flex-col gap-2.5 p-2.5 lg:h-[212px] ${productSpans[i]}`}>
-              <MediaBox label="Live product" ratio="16/10" className="lg:aspect-auto lg:h-auto lg:min-h-0 lg:flex-1" />
-              <h3 className="min-w-0 truncate px-1.5 pb-1 text-base font-semibold text-fg">{p}</h3>
-            </article>
+          {liveProducts.map((product, i) => (
+            <a
+              key={product.name}
+              href={product.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${cardBase} ${cardHover} pressable flex min-w-0 flex-col gap-2.5 self-start p-2.5 ${productSpans[i]}`}
+            >
+              <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-line bg-inner">
+                <ShimmerImage
+                  src={product.image.src}
+                  alt={product.image.alt}
+                  width={product.image.width}
+                  height={product.image.height}
+                  className="absolute inset-0 z-[1] h-full w-full object-cover object-top"
+                />
+              </span>
+              <span className="flex min-w-0 items-center justify-between gap-2 px-1.5">
+                <h3 className="min-w-0 truncate text-base font-semibold text-fg">{product.name}</h3>
+                <span aria-hidden="true" className="shrink-0 text-sm text-label">
+                  ↗
+                </span>
+              </span>
+              <p className="px-1.5 pb-1 text-sm text-label">{product.caption}</p>
+              <span className="sr-only">Opens in a new tab</span>
+            </a>
           ))}
           <div className="col-span-2 h-[168px] md:col-span-2 lg:col-span-2">
             <StopwatchWidget />

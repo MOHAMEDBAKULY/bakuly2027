@@ -1,22 +1,7 @@
 import { ShimmerImage } from "./shimmer-image";
-import { cardBase } from "./ui";
 
 /** Real poster artwork already published in the case studies; alt text reused from those pages. */
 const posters = [
-  {
-    src: "/case-studies/kahawani/10-hero-poster-terracotta.webp",
-    width: 1400,
-    height: 1066,
-    title: "Kahawani",
-    alt: "Terracotta brand poster with the male emblem, the Kahawani wordmark, “Hot Coffee. Coastal Soul”, a coffee-cherry line-art pattern, and palm trees in the bottom corners.",
-  },
-  {
-    src: "/case-studies/loose-cut/02-key-visual-poster.webp",
-    width: 1600,
-    height: 1600,
-    title: "Loose Cut",
-    alt: "Halftone portrait cutting through a giant red LC mark, with the line Where the unfinished becomes the story.",
-  },
   {
     src: "/case-studies/pycon-africa-2026/15-coming-to-kampala-poster.webp",
     width: 1200,
@@ -24,16 +9,9 @@ const posters = [
     title: "PyCon Africa 2026",
     alt: "PyCon Africa is coming to Kampala. Speke Resort Munyonyo, October 7–11, 2026.",
   },
-  {
-    src: "/case-studies/kahawani/11-poster-alt-terracotta.webp",
-    width: 1400,
-    height: 1066,
-    title: "Kahawani",
-    alt: "Alternate terracotta poster with palm trees in the top corners, the wordmark and tagline centered, and the male emblem at the bottom.",
-  },
 ];
 
-/** Posters tab inside the Playground space: a grid gallery in reading order that keeps every poster at its own ratio. */
+/** Posters tab inside the Playground space: a responsive grid that keeps every poster borderless at its own ratio. */
 export function PostersView() {
   return (
     <section aria-labelledby="posters-title" className="pb-8 pt-4 md:pt-6">
@@ -46,21 +24,22 @@ export function PostersView() {
       <ul className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
         {posters.map((poster) => (
           <li key={poster.src} className="min-w-0">
-            <figure className={`${cardBase} flex flex-col gap-2.5 p-2.5`}>
-              <div
-                className="relative w-full overflow-hidden rounded-xl border border-line"
-                style={{ aspectRatio: `${poster.width} / ${poster.height}` }}
-              >
-                <ShimmerImage
-                  src={poster.src}
-                  alt={poster.alt}
-                  width={poster.width}
-                  height={poster.height}
-                  decoding="async"
-                  className="absolute inset-0 z-[1] h-full w-full object-cover"
-                />
-              </div>
-              <figcaption className="px-1 pb-0.5 text-sm font-normal text-fg">{poster.title}</figcaption>
+            <figure
+              className="relative w-full overflow-hidden rounded-xl"
+              style={{ aspectRatio: `${poster.width} / ${poster.height}` }}
+            >
+              <ShimmerImage
+                src={poster.src}
+                alt={poster.alt}
+                width={poster.width}
+                height={poster.height}
+                decoding="async"
+                className="absolute inset-0 z-[1] h-full w-full object-cover"
+              />
+              {/* Centred in the empty band between the poster's top-left logo and top-right badges. */}
+              <figcaption className="pointer-events-none absolute left-1/2 top-[6.9%] z-10 max-w-[58%] -translate-x-1/2 -translate-y-1/2 truncate rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] px-2.5 py-1 text-[11px] font-medium leading-4 text-[#FFFFFF] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md">
+                {poster.title}
+              </figcaption>
             </figure>
           </li>
         ))}

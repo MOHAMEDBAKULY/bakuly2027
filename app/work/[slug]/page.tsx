@@ -55,7 +55,7 @@ function Section({
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-8 border-t border-line pt-8">
       <p className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{eyebrow}</p>
-      <h2 id={`${id}-title`} className="mt-2 text-xl font-semibold tracking-[-0.02em] text-fg">
+      <h2 id={`${id}-title`} className="mt-2 text-xl font-medium tracking-[-0.02em] text-fg">
         {title}
       </h2>
       <div className="mt-4 flex flex-col gap-4 text-sm text-body">{children}</div>
@@ -101,7 +101,7 @@ export default async function WorkPage({ params }: Props) {
         <p className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">
           {showcase?.category ?? kindLabel[work.kind]}
         </p>
-        <h1 className="mt-3 max-w-full text-3xl font-semibold tracking-[-0.02em] break-anywhere text-fg md:text-4xl">{title}</h1>
+        <h1 className="mt-3 max-w-full text-3xl font-medium tracking-[-0.02em] break-anywhere text-fg md:text-4xl">{title}</h1>
         <dl className="mt-5 grid w-full grid-cols-3 gap-3 border-y border-line py-3 text-left">
           <div className="min-w-0">
             <dt className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">Role</dt>
@@ -174,7 +174,7 @@ export default async function WorkPage({ params }: Props) {
           >
             <span className="flex min-w-0 flex-col">
               <span className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">Next project</span>
-              <span className="truncate text-base font-semibold text-fg">{nextTitle}</span>
+              <span className="truncate text-base font-normal text-fg">{nextTitle}</span>
             </span>
             <span aria-hidden="true" className="shrink-0 text-fg">
               →

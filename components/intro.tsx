@@ -16,7 +16,7 @@ export function Intro() {
       <div className="flex min-w-0 flex-col gap-3 lg:col-span-4 lg:gap-4">
         <article className={`${cardBase} flex flex-1 flex-col gap-5 p-5`}>
           <div className="flex flex-col gap-2">
-            <h1 id="identity" className="text-3xl font-semibold tracking-[-0.02em] text-fg md:text-4xl">
+            <h1 id="identity" className="text-3xl font-medium tracking-[-0.02em] text-fg md:text-4xl">
               {profile.name}
             </h1>
             <ParticleText text={profile.positioning} />

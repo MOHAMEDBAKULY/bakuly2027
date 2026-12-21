@@ -5,7 +5,7 @@ export function PlaygroundView() {
   return (
     <section aria-labelledby="playground-title" className="pb-8 pt-4 md:pt-6">
       <div className="mb-3 flex items-center gap-3 lg:mb-4">
-        <h1 id="playground-title" className="text-lg font-semibold text-fg md:text-xl">
+        <h1 id="playground-title" className="text-lg font-medium text-fg md:text-xl">
           Playground
         </h1>
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
@@ -20,7 +20,7 @@ export function PlaygroundView() {
               className={`${cardBase} ${cardHover} pressable flex min-h-[148px] min-w-0 flex-col justify-between gap-6 p-4`}
             >
               <span className="flex min-w-0 items-center justify-between gap-3">
-                <span className="min-w-0 truncate text-base font-semibold text-fg">{experiment.name}</span>
+                <span className="min-w-0 truncate text-base font-normal text-fg">{experiment.name}</span>
                 <span aria-hidden="true" className="shrink-0 text-micro">
                   ↗
                 </span>

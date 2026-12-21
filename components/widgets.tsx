@@ -137,7 +137,7 @@ export function StopwatchWidget() {
       }}
     >
       <div className="flex min-w-0 items-center justify-between gap-3">
-        <h3 className="min-w-0 truncate text-base font-semibold text-fg">Stopwatch</h3>
+        <h3 className="min-w-0 truncate text-base font-normal text-fg">Stopwatch</h3>
         <span className="shrink-0 font-mono text-2xs text-micro" aria-live="polite">
           state: <span className="inline-block w-[7ch]">{state.status}</span>
         </span>
@@ -152,7 +152,7 @@ export function StopwatchWidget() {
                   <WeatherGlyph icon={data.icon} className="h-4 w-4 shrink-0" />
                   <p className="min-w-0 truncate text-xs font-medium tracking-tight">{data.condition}</p>
                 </div>
-                <p className="text-[36px] leading-none font-semibold tracking-tight tabular-nums md:text-[40px]">
+                <p className="text-[36px] leading-none font-medium tracking-tight tabular-nums md:text-[40px]">
                   {data.tempC}°
                 </p>
                 <button
@@ -349,7 +349,7 @@ export function SubmitWidget() {
   return (
     <div className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-card p-4">
       <div className="flex min-w-0 items-center justify-between gap-3">
-        <h3 className="min-w-0 truncate text-base font-semibold text-fg">Submit state machine</h3>
+        <h3 className="min-w-0 truncate text-base font-normal text-fg">Submit state machine</h3>
         <span className="shrink-0 font-mono text-2xs text-micro" aria-live="polite">
           state: <span className="inline-block w-[8ch]">{state.status}</span>
         </span>
@@ -357,7 +357,7 @@ export function SubmitWidget() {
 
       <div className="flex h-[160px] w-full shrink-0 flex-col justify-between rounded-[26px] bg-black px-4 py-4">
         <div className="flex min-w-0 items-center justify-between gap-3">
-          <p className="text-base font-semibold text-white">Recruiter</p>
+          <p className="text-base font-normal text-white">Recruiter</p>
           <span className="flex items-center -space-x-1.5" aria-hidden="true">
             <MailMark />
             <GlobeMark />

@@ -24,6 +24,10 @@ export type CaseStudy = {
   numbers: { value: string; unit?: string; detail: string }[];
   hero: StudyMedia;
   heroNote: string;
+  /** Optional line under the title. */
+  subtitle?: string;
+  /** Square companions shown beside the hero, two-up. */
+  heroPair?: StudyMedia[];
   sections: StudySection[];
 };
 
@@ -351,6 +355,183 @@ export const caseStudies: Record<string, CaseStudy> = {
             width: 2880,
             height: 3242,
             alt: "Settings with two-factor authentication, a withdrawal allow-list, and active sessions in Nairobi and Mombasa.",
+          },
+        ],
+      },
+    ],
+  },
+  "loose-cut": {
+    slug: "loose-cut",
+    eyebrow: "Brand Identity",
+    title: "Loose Cut — Podcast Brand Identity",
+    subtitle: "Unfiltered. Uncut. Unmuted. Where the unfinished becomes the story.",
+    description:
+      "A brand system for a Nairobi podcast. A 42-page guidelines book, four color pillars, and the LC mark across merch, social, and print.",
+    meta: [
+      { label: "Role", value: "Brand Identity Designer" },
+      { label: "Scope", value: "Identity System · Guidelines · Merch · Social" },
+      { label: "System", value: "42-Page Brand Book · Nairobi Podcast" },
+      { label: "Category", value: "Brand Identity" },
+    ],
+    numbers: [
+      { value: "42", unit: "+", detail: "Pages in the Brand Guidelines, through the business-card board" },
+      { value: "4", detail: "Palette pillars: Splice Red, Black Leader, Jump Cut, Raw Stock" },
+      { value: "6", detail: "Print and merch applications: caps, cups, jackets, totes, letterheads, cards" },
+      { value: "1", detail: "LC mark, from a stamp to a repeating grid and the halftone key visual" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/loose-cut/03-brand-guidelines-cover.webp",
+      width: 3840,
+      height: 2160,
+      alt: "Loose Cut Brand Guidelines cover on Splice Red. White wordmark, the LC monogram, and the line Unfiltered Uncut Unmuted.",
+    },
+    heroPair: [
+      {
+        kind: "image",
+        src: "/case-studies/loose-cut/01-hero-mic.webp",
+        width: 5336,
+        height: 5336,
+        alt: "Square lockup. A black condenser microphone between Loose and Cut on Splice Red.",
+      },
+      {
+        kind: "image",
+        src: "/case-studies/loose-cut/02-key-visual-poster.webp",
+        width: 6004,
+        height: 6004,
+        alt: "Halftone portrait cutting through a giant red LC mark, with the line Where the unfinished becomes the story.",
+      },
+    ],
+    heroNote:
+      "Guidelines cover, then the mic lockup and the halftone key visual. The poster line is “Where the unfinished becomes the story.”",
+    sections: [
+      {
+        id: "voice",
+        label: "01 Positioning & Voice",
+        title: "Built from the editing room out",
+        paragraphs: [
+          "Loose Cut is a Nairobi podcast. The conversations are with musicians, creatives, and street voices, and the identity keeps the rough edge instead of sanding it down after the record.",
+          "The guidelines cover runs three words down the margin: Unfiltered, Uncut, Unmuted. The key visual finishes the sentence. Where the unfinished becomes the story.",
+        ],
+        media: [],
+      },
+      {
+        id: "system",
+        label: "02 Color & Pattern",
+        title: "One cut-frame mark, four locks",
+        paragraphs: [
+          "The mark is an LC monogram in a cut frame, the C sliced the way a jump cut slices a take. Logo on color locks it for contrast: red on Black Leader, red on Raw Stock, black on Jump Cut, and white on Splice Red. The board’s rule is maximum contrast against the ground.",
+          "Secondary colors are tonal ramps of those four pillars. The pattern tiles the monogram into grids. The guidelines call the tiles a rhythm taken from conversation and from audio production: supporting graphics that carry the mark past the logo.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/04-logo-on-color.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Logo on color. The LC mark in red on black, red on white, black on Jump Cut pink, and white on Splice Red.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/05-secondary-colors.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Secondary color ramps for Splice Red, Black Leader, Jump Cut, and Raw Stock.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/06-brand-patterns.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Brand patterns. Modular grids of the LC monogram in Splice Red and Jump Cut.",
+          },
+        ],
+      },
+      {
+        id: "presence",
+        label: "03 Photo & Social",
+        title: "The recording room, then the feed",
+        paragraphs: [
+          "Image style is high-contrast studio portraiture and the Nairobi recording room, shot like the session rather than a campaign still.",
+          "Social is a feed system. Posts share the type, the four colors, and the mark, so a grid reads as Loose Cut before the caption does.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/07-image-style.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Image style. Studio portraits and the Nairobi podcast recording room.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/08-social-media-posts.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Social media posts. An Instagram feed system built from the Loose Cut mark and palette.",
+          },
+        ],
+      },
+      {
+        id: "merch",
+        label: "04 Apparel & Merch",
+        title: "What leaves the studio",
+        paragraphs: [
+          "Six physical applications carry the same mark. Caps are white and Splice Red, embroidered. Cups use the LC pattern for the studio and for events. Jackets are puffers in Splice Red, Raw Stock white, and Black Leader. Totes are red and canvas.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/09-baseball-cap.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Baseball caps in white and Splice Red with an embroidered Loose Cut mark.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/10-cups.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Studio and event cups printed with the LC pattern.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/11-jackets.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Puffer jackets in Splice Red, Raw Stock white, and Black Leader.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/12-tote-bags.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Red and canvas tote bags with the Loose Cut mark.",
+          },
+        ],
+      },
+      {
+        id: "print",
+        label: "05 Print Collateral",
+        title: "The page you hand someone",
+        paragraphs: [
+          "The letterhead is the official page for formal communication: partnership proposals, sponsorship requests, contracts, press releases, and internal documents. The folder on the board carries “Where the unfinished becomes the story,” set for Sauti Soul Studio and Loose Cut Nairobi.",
+          "Business cards run the four pillars: Jump Cut pink, Black Leader, Splice Red, and Raw Stock. Same mark, small enough to leave on a table.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/13-letterheads.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Letterhead and folder for Sauti Soul Studio and Loose Cut Nairobi, with the line Where the unfinished becomes the story.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/loose-cut/14-business-cards.webp",
+            width: 3840,
+            height: 2160,
+            alt: "Business cards in Jump Cut pink, Black Leader, Splice Red, and Raw Stock.",
           },
         ],
       },

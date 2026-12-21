@@ -4,13 +4,14 @@ import { StudyFilter } from "@/components/study-filter";
 import { Band, Label, bento, cardBase } from "@/components/ui";
 import { StopwatchWidget, SubmitWidget } from "@/components/widgets";
 import { FlagshipCard, WorkRow } from "@/components/work-card";
-import { flagships, liveProducts, studies } from "@/lib/content";
+import { flagshipCovers, flagships, liveProducts, studies } from "@/lib/content";
 
 const flagshipSpans = [
   "col-span-2 row-span-2",
   "col-span-2 md:col-span-1 md:row-span-2 lg:col-span-2 lg:row-span-1",
   "col-span-1",
   "col-span-1 md:col-span-2 lg:col-span-1",
+  "col-span-2 md:col-span-3 lg:col-span-4",
 ];
 
 const productSpans = ["col-span-1", "col-span-1", "col-span-2 md:col-span-1 lg:col-span-2"];
@@ -23,7 +24,7 @@ export function WorkView() {
       <Band id="work" index="01" title="Flagship Work" className="pt-4 md:pt-6">
         <div className={`${bento} auto-rows-[184px] md:auto-rows-[204px] lg:auto-rows-[224px]`}>
           {flagships.map((w, i) => (
-            <FlagshipCard key={w.slug} work={w} className={flagshipSpans[i]} />
+            <FlagshipCard key={w.slug} work={w} cover={flagshipCovers[w.slug]} className={flagshipSpans[i] ?? "col-span-2"} />
           ))}
         </div>
       </Band>

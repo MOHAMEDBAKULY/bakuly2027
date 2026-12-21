@@ -44,6 +44,7 @@ export const works: Work[] = [
   { slug: "research-01", kind: "research", title: "Research 01 (dummy)", outcome: "Dummy finding summary", role: "Research lead", year: "2025" },
   { slug: "research-02", kind: "research", title: "Research 02 (dummy)", outcome: "Dummy finding summary", role: "Interviews", year: "2024" },
   { slug: "research-03", kind: "research", title: "Research 03 (dummy)", outcome: "Dummy finding summary", role: "Usability tests", year: "2023" },
+  { slug: "loose-cut", kind: "flagship", title: "Loose Cut Podcast Brand", outcome: "Podcast identity, guidelines, and merch", role: "Brand Identity Designer", year: "2026" },
 ];
 
 const bySlug = (slug: string) => works.find((w) => w.slug === slug)!;
@@ -116,7 +117,30 @@ export const heroVisuals = {
   fotoally: bySlug("fotoally-visuals"),
   audread: bySlug("audread-visuals"),
 };
-export const flagships = works.filter((w) => w.kind === "flagship" && w !== heroProduct);
+/** Loose Cut leads the Work grid. The dashboard hero bento stays on showcaseOrder. */
+export const flagships = [
+  bySlug("loose-cut"),
+  ...works.filter((w) => w.kind === "flagship" && w !== heroProduct && w.slug !== "loose-cut"),
+];
+
+export type FlagshipCover = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  background: string;
+};
+
+/** Square lockup. The flagship cell is square on a phone and near 4:3 on desktop, so the image is contained on its own red. */
+export const flagshipCovers: Record<string, FlagshipCover> = {
+  "loose-cut": {
+    src: "/case-studies/loose-cut/01-hero-mic.webp",
+    alt: "Loose Cut mic lockup. A black condenser microphone between the words Loose and Cut on Splice Red.",
+    width: 5336,
+    height: 5336,
+    background: "#F0212B",
+  },
+};
 export const studies = works.filter((w) => w.kind === "case-study" || w.kind === "research");
 
 export const kindLabel: Record<WorkKind, string> = {

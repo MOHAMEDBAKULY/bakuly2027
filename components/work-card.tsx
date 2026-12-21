@@ -1,4 +1,4 @@
-import { kindLabel, type Work } from "@/lib/content";
+import { kindLabel, type FlagshipCover, type Work } from "@/lib/content";
 import { CaseStudyLink } from "./case-study-link";
 import { MediaBox } from "./media-box";
 import { ShimmerImage } from "./shimmer-image";
@@ -12,11 +12,34 @@ export function Tag({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function FlagshipCard({ work, className = "" }: { work: Work; className?: string }) {
+export function FlagshipCard({
+  work,
+  cover,
+  className = "",
+}: {
+  work: Work;
+  cover?: FlagshipCover;
+  className?: string;
+}) {
   return (
     <CaseStudyLink href={`/work/${work.slug}`} className={`${cardBase} ${cardHover} pressable group flex min-h-0 min-w-0 flex-col gap-3 p-2.5 ${className}`}>
-      <div className="min-h-0 flex-1">
-        <MediaBox label={`Hero · ${work.title}`} ratio="fill" />
+      <div
+        className={`relative h-full min-h-0 flex-1 overflow-hidden rounded-xl ${cover ? "border border-line" : ""}`}
+        style={cover ? { background: cover.background } : undefined}
+      >
+        {cover ? (
+          <ShimmerImage
+            src={cover.src}
+            alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 z-[1] h-full w-full object-contain"
+          />
+        ) : (
+          <MediaBox label={`Hero · ${work.title}`} ratio="fill" />
+        )}
       </div>
       <div className="flex min-w-0 items-center justify-between gap-2 px-1.5 pb-1">
         <h3 className="min-w-0 truncate text-base font-semibold text-fg">{work.title}</h3>

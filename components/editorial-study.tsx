@@ -52,6 +52,7 @@ export function EditorialStudy({
         <h1 className="mt-3 max-w-full text-3xl font-semibold tracking-[-0.02em] break-anywhere text-fg md:text-4xl">
           {study.title}
         </h1>
+        {study.subtitle ? <p className="mt-3 max-w-full text-sm text-body">{study.subtitle}</p> : null}
         <dl className="mt-5 grid w-full grid-cols-2 gap-3 border-y border-line py-3 text-left sm:grid-cols-4">
           {study.meta.map((item) => (
             <div key={item.label} className="min-w-0">
@@ -77,6 +78,13 @@ export function EditorialStudy({
 
       <div className="mx-auto mt-6 max-w-[740px] min-w-0">
         <Frame media={study.hero} priority={study.hero.kind === "image"} />
+        {study.heroPair ? (
+          <div className="mt-3 grid min-w-0 grid-cols-2 gap-3">
+            {study.heroPair.map((media) => (
+              <Frame key={media.src} media={media} />
+            ))}
+          </div>
+        ) : null}
         <p className="mt-3 text-left text-sm text-body">{study.heroNote}</p>
       </div>
 

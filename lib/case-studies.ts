@@ -1631,31 +1631,6 @@ export const caseStudies: Record<string, CaseStudy> = {
       width: 1400,
       height: 1015,
       alt: "Savannah Pay welcome board: Send money in one tap, Borrow in 30 seconds, and See where every shilling goes.",
-  "myoneapp-redesign": {
-    slug: "myoneapp-redesign",
-    eyebrow: "Product Redesign",
-    title: "MyOneApp (M-PESA) — Redesign",
-    subtitle: "A calmer home that puts the people you pay most right under your balance.",
-    description:
-      "Product redesign of the MyOneApp (M-PESA) home, activity, and discover screens. A 22-pin audit of the Home screen led to swipeable M-PESA, Airtime, and Bonga wallet cards, Frequents moved under the balance, a 1-tap Do it again list, and a 4-tab bar.",
-    meta: [
-      { label: "Role", value: "Product Redesign" },
-      { label: "Scope", value: "Home · Activity · Discover · Send" },
-      { label: "Product", value: "MyOneApp (M-PESA)" },
-      { label: "Audit", value: "22 pins on Home" },
-    ],
-    numbers: [
-      { value: "22", detail: "Issues pinned on the Home screen audit: 7 High, 10 Medium, 5 Low" },
-      { value: "12", detail: "Break-UI findings, alongside 6 Journey and 4 Craft/Emil findings" },
-      { value: "2.7:1", detail: "Contrast of the #2CB34A “M-PESA balance” label on white; AA needs 4.5:1" },
-      { value: "4", detail: "Tabs in the redesigned bar: Home, Activity, Discover, Zuri" },
-    ],
-    hero: {
-      kind: "image",
-      src: "/case-studies/myoneapp-redesign/07-redesigned-home-mpesa-airtime.webp",
-      width: 1400,
-      height: 1400,
-      alt: "Redesigned MyOneApp home with dark swipeable M-PESA and Airtime wallet cards, Frequents directly below, and a Do it again list with Repeat buttons.",
     },
     heroPair: [
       {
@@ -1692,28 +1667,6 @@ export const caseStudies: Record<string, CaseStudy> = {
         paragraphs: [
           "Sign-up is two steps. Step 1 of 2 verifies a 6-digit code sent by text. A note on that screen reads: “No ID needed yet. You can send and pay straight away. We only ask for your ID when you apply for a loan.” Step 2 of 2 creates a 4-digit PIN, with an Unlock with fingerprint toggle for faster sign-in.",
           "Home opens on the wallet balance, KES 48,250.40, with the net change for the day after salary. Send, Scan, Top up, and Withdraw sit in one row, followed by a Borrow up to KES 30,000 card and recent activity. The tab bar holds Home, Pay, Send, Loans, and Insights.",
-        src: "/case-studies/myoneapp-redesign/08-redesigned-home-bonga-hidden.webp",
-        width: 1400,
-        height: 1400,
-        alt: "Redesigned home showing the Bonga points card and the masked balance state, Ksh ••••••, with a Show toggle.",
-      },
-      {
-        kind: "image",
-        src: "/case-studies/myoneapp-redesign/09-redesigned-activity-discover-light.webp",
-        width: 1400,
-        height: 1400,
-        alt: "Redesigned Activity with All / M-PESA / Airtime / Bonga filters and November 2026 money in and out, beside Discover with the Lipa na M-PESA banner.",
-      },
-    ],
-    heroNote: "Redesigned home with the M-PESA and Airtime cards, the Bonga card and hidden balance, and Activity and Discover.",
-    sections: [
-      {
-        id: "exploration",
-        label: "01 First Exploration",
-        title: "Home as a hub for everything",
-        paragraphs: [
-          "The first pass opened with two onboarding screens: “Tills, bills and Paybills in one search”, with a Paid Mama Mboga · Till · Ksh 640.00 receipt, and “Send money in seconds”, with Ksh 1,000.00 sent to Mum and the fee shown before you confirm.",
-          "Home put a white balance card (Ksh 12,480, Fuliza available · Ksh 2,150) above an Explore rail and an 8-tile grid. Frequents sat underneath, and a 5-tab bar ran Home, Activity, Discover, Search, Zuri. Finance opened a sheet of 9 services, from Fuliza and Ziidi Trader to M-Shwari and Ziidi Sharia, and both light and dark modes were drawn.",
         ],
         media: [
           {
@@ -1722,24 +1675,6 @@ export const caseStudies: Record<string, CaseStudy> = {
             width: 1400,
             height: 1015,
             alt: "Sign up and home board: phone code verification with the No ID needed yet note, Create a 4-digit PIN with fingerprint unlock, and the home dashboard.",
-            src: "/case-studies/myoneapp-redesign/01-onboarding-screens.webp",
-            width: 1400,
-            height: 1400,
-            alt: "Two onboarding screens: Tills, bills and Paybills in one search, and Send money in seconds.",
-          },
-          {
-            kind: "image",
-            src: "/case-studies/myoneapp-redesign/02-home-explore-light.webp",
-            width: 1400,
-            height: 1400,
-            alt: "First exploration home in light mode with the Explore grid, Frequents at the bottom, and the Finance bottom sheet with 9 services.",
-          },
-          {
-            kind: "image",
-            src: "/case-studies/myoneapp-redesign/03-home-explore-dark.webp",
-            width: 1400,
-            height: 1400,
-            alt: "First exploration home and Finance sheet in dark mode.",
           },
         ],
       },
@@ -1750,12 +1685,6 @@ export const caseStudies: Record<string, CaseStudy> = {
         paragraphs: [
           "The recipient picker splits Person, Bank, and Abroad, with recent contacts and shortcuts for Bank account, Request money, and Split a bill. Each contact carries its cost on the right: Free for Savannah Pay users, KES 13 fee for people on another wallet. The cost is visible before a recipient is chosen.",
           "The amount screen shows the balance, quick chips for 500, 1,000, 2,500, and 5,000, an optional note, and the fee line again above Review. Review lists From, Fee, Arrives, Note, and Balance after: KES 45,750.40, so the sender sees what is left before approving. The PIN sheet slides up inline, with fingerprint as an alternative.",
-        id: "states",
-        label: "02 States & Flows",
-        title: "Overdue, checkout, and statements",
-        paragraphs: [
-          "An overdue Fuliza balance turned the line under the balance red: “Fuliza overdue · Ksh 1,050 · repay by 8 Dec”, with a red-tinted Repay pill on the card.",
-          "Buy airtime offered a Pay with choice of M-PESA Ksh 12,480, Bonga Points Ksh 248, or Fuliza Ksh 2,150. Statement & activity added a Download statement row (PDF or Excel), December money out of −Ksh 18,240 and money in of +Ksh 24,500, and transactions grouped by day. Discover listed services by category.",
         ],
         media: [
           {
@@ -1838,6 +1767,117 @@ export const caseStudies: Record<string, CaseStudy> = {
             width: 1400,
             height: 1015,
             alt: "Loans board: credit limit with amount slider and 6% interest breakdown, one-time National ID and selfie check, and loan approved with auto-repay toggle.",
+          },
+        ],
+      },
+      {
+        id: "insights",
+        label: "06 Insights & Profile",
+        title: "Warnings before you overspend",
+        paragraphs: [
+          "Insights shows spending for the month, KES 31,840.00, compared with the previous month, and weekly bars with the biggest week explained: it included the KES 12,500.00 rent share.",
+          "Budgets track Food and groceries, Transport, and Bills with amount left and percentage used. Bills at 92% used is highlighted in amber with KES 500 left, matching the welcome promise of budgets that warn before you overspend.",
+          "Profile shows ID verified and Loan level 2 badges, then account settings, linked bank accounts, language, support, and log out.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/savannah-pay/06-board-insights-profile.webp",
+            width: 1400,
+            height: 1015,
+            alt: "Insights and profile board: October 2026 spending with weekly bars and budgets, Bills at 92% used in amber, and profile with ID verified and Loan level 2.",
+          },
+        ],
+      },
+    ],
+  },
+  "myoneapp-redesign": {
+    slug: "myoneapp-redesign",
+    eyebrow: "Product Redesign",
+    title: "MyOneApp (M-PESA) — Redesign",
+    subtitle: "A calmer home that puts the people you pay most right under your balance.",
+    description:
+      "Product redesign of the MyOneApp (M-PESA) home, activity, and discover screens. A 22-pin audit of the Home screen led to swipeable M-PESA, Airtime, and Bonga wallet cards, Frequents moved under the balance, a 1-tap Do it again list, and a 4-tab bar.",
+    meta: [
+      { label: "Role", value: "Product Redesign" },
+      { label: "Scope", value: "Home · Activity · Discover · Send" },
+      { label: "Product", value: "MyOneApp (M-PESA)" },
+      { label: "Audit", value: "22 pins on Home" },
+    ],
+    numbers: [
+      { value: "22", detail: "Issues pinned on the Home screen audit: 7 High, 10 Medium, 5 Low" },
+      { value: "12", detail: "Break-UI findings, alongside 6 Journey and 4 Craft/Emil findings" },
+      { value: "2.7:1", detail: "Contrast of the #2CB34A “M-PESA balance” label on white; AA needs 4.5:1" },
+      { value: "4", detail: "Tabs in the redesigned bar: Home, Activity, Discover, Zuri" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/myoneapp-redesign/07-redesigned-home-mpesa-airtime.webp",
+      width: 1400,
+      height: 1400,
+      alt: "Redesigned MyOneApp home with dark swipeable M-PESA and Airtime wallet cards, Frequents directly below, and a Do it again list with Repeat buttons.",
+    },
+    heroPair: [
+      {
+        kind: "image",
+        src: "/case-studies/myoneapp-redesign/08-redesigned-home-bonga-hidden.webp",
+        width: 1400,
+        height: 1400,
+        alt: "Redesigned home showing the Bonga points card and the masked balance state, Ksh ••••••, with a Show toggle.",
+      },
+      {
+        kind: "image",
+        src: "/case-studies/myoneapp-redesign/09-redesigned-activity-discover-light.webp",
+        width: 1400,
+        height: 1400,
+        alt: "Redesigned Activity with All / M-PESA / Airtime / Bonga filters and November 2026 money in and out, beside Discover with the Lipa na M-PESA banner.",
+      },
+    ],
+    heroNote: "Redesigned home with the M-PESA and Airtime cards, the Bonga card and hidden balance, and Activity and Discover.",
+    sections: [
+      {
+        id: "exploration",
+        label: "01 First Exploration",
+        title: "Home as a hub for everything",
+        paragraphs: [
+          "The first pass opened with two onboarding screens: “Tills, bills and Paybills in one search”, with a Paid Mama Mboga · Till · Ksh 640.00 receipt, and “Send money in seconds”, with Ksh 1,000.00 sent to Mum and the fee shown before you confirm.",
+          "Home put a white balance card (Ksh 12,480, Fuliza available · Ksh 2,150) above an Explore rail and an 8-tile grid. Frequents sat underneath, and a 5-tab bar ran Home, Activity, Discover, Search, Zuri. Finance opened a sheet of 9 services, from Fuliza and Ziidi Trader to M-Shwari and Ziidi Sharia, and both light and dark modes were drawn.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/01-onboarding-screens.webp",
+            width: 1400,
+            height: 1400,
+            alt: "Two onboarding screens: Tills, bills and Paybills in one search, and Send money in seconds.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/02-home-explore-light.webp",
+            width: 1400,
+            height: 1400,
+            alt: "First exploration home in light mode with the Explore grid, Frequents at the bottom, and the Finance bottom sheet with 9 services.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/myoneapp-redesign/03-home-explore-dark.webp",
+            width: 1400,
+            height: 1400,
+            alt: "First exploration home and Finance sheet in dark mode.",
+          },
+        ],
+      },
+      {
+        id: "states",
+        label: "02 States & Flows",
+        title: "Overdue, checkout, and statements",
+        paragraphs: [
+          "An overdue Fuliza balance turned the line under the balance red: “Fuliza overdue · Ksh 1,050 · repay by 8 Dec”, with a red-tinted Repay pill on the card.",
+          "Buy airtime offered a Pay with choice of M-PESA Ksh 12,480, Bonga Points Ksh 248, or Fuliza Ksh 2,150. Statement & activity added a Download statement row (PDF or Excel), December money out of −Ksh 18,240 and money in of +Ksh 24,500, and transactions grouped by day. Discover listed services by category.",
+        ],
+        media: [
+          {
+            kind: "image",
             src: "/case-studies/myoneapp-redesign/04-fuliza-overdue-airtime.webp",
             width: 1400,
             height: 1400,
@@ -1853,13 +1893,6 @@ export const caseStudies: Record<string, CaseStudy> = {
         ],
       },
       {
-        id: "insights",
-        label: "06 Insights & Profile",
-        title: "Warnings before you overspend",
-        paragraphs: [
-          "Insights shows spending for the month, KES 31,840.00, compared with the previous month, and weekly bars with the biggest week explained: it included the KES 12,500.00 rent share.",
-          "Budgets track Food and groceries, Transport, and Bills with amount left and percentage used. Bills at 92% used is highlighted in amber with KES 500 left, matching the welcome promise of budgets that warn before you overspend.",
-          "Profile shows ID verified and Loan level 2 badges, then account settings, linked bank accounts, language, support, and log out.",
         id: "audit",
         label: "03 22-Pin Audit",
         title: "The loop that matters was last",
@@ -1871,10 +1904,6 @@ export const caseStudies: Record<string, CaseStudy> = {
         media: [
           {
             kind: "image",
-            src: "/case-studies/savannah-pay/06-board-insights-profile.webp",
-            width: 1400,
-            height: 1015,
-            alt: "Insights and profile board: October 2026 spending with weekly bars and budgets, Bills at 92% used in amber, and profile with ID verified and Loan level 2.",
             src: "/case-studies/myoneapp-redesign/06-screen-audit-22-pins.webp",
             width: 1600,
             height: 1839,
@@ -1963,4 +1992,3 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   ...researchStudies,
 };
-

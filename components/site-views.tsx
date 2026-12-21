@@ -1,7 +1,9 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useReducer, useRef, type ComponentType } from "react";
 import { Intro } from "./intro";
+import { studies } from "@/lib/content";
 import { useSiteView } from "./view-state";
 // Code-split views, but cached once loaded so they render synchronously on first mount.
 // next/dynamic always shows its (empty) fallback for a frame or more on first mount, which
@@ -35,6 +37,7 @@ function atDocumentBottom() {
 }
 
 export function SiteViews() {
+  const router = useRouter();
   const { view, transitioning, go } = useSiteView();
   const viewRef = useRef(view);
   const transitioningRef = useRef(transitioning);
@@ -42,11 +45,14 @@ export function SiteViews() {
   transitioningRef.current = transitioning;
 
   // Warm the lazily loaded views while the browser is idle, so the first blast into
-  // Work or Playground reveals real content instead of an empty canvas.
+  // Work or Playground reveals real content instead of an empty canvas. Also prefetch the
+  // case study / research routes: their rows are plain anchors (no next/link prefetch), so
+  // without this the route blast waited on a network round trip before revealing.
   useEffect(() => {
     const warm = () => {
       void loadWork();
       void loadPlayground();
+      for (const s of studies) router.prefetch("/work/" + s.slug);
     };
     const idle = window.requestIdleCallback;
     if (idle) {
@@ -55,7 +61,7 @@ export function SiteViews() {
     }
     const id = window.setTimeout(warm, 1200);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     let wheelDelta = 0;

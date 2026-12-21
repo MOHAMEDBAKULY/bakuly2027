@@ -1,6 +1,7 @@
 import { KitabuShot } from "./kitabu-shot";
 import { HistoricalPostersSlot } from "./historical-posters";
 import { LooseCutShot } from "./loose-cut-shot";
+import { MerchandiseShot } from "./merchandise-shot";
 import { MediaBox } from "./media-box";
 import { PalplussSketch } from "./palpluss-sketch";
 import { Label, cardBase } from "./ui";
@@ -21,7 +22,7 @@ const mediaCards: MediaCard[] = [
   { span: "feature", category: "UI shot", title: "Kitabu Project" },
   { span: "tall", category: "Editorial / print", title: "Builders Space Magazine (placeholder)" },
   { span: "square", category: "Process", title: "Process sketch (dummy)" },
-  { span: "square", category: "Merch", title: "RenderCon Kenya shirt (placeholder)" },
+  { span: "square", category: "Merch", title: "Merchandise" },
   { span: "square", category: "UI shot", title: "Square UI shot (dummy)" },
   { span: "wide", category: "Motion", title: "Motion study (dummy)" },
   { span: "tall", category: "Poster", title: "Event poster (dummy)" },
@@ -67,7 +68,9 @@ export function Bento() {
 
       <PalplussSketch className={`${card} ${spanClass[sketch.span]}`} />
 
-      <MediaTile c={shirt} />
+      <article className={`${card} ${spanClass[shirt.span]} @container`}>
+        <MerchandiseShot />
+      </article>
       <article className={`${card} ${spanClass[squareUi.span]}`}>
         <div className="min-h-0 flex-1">
           <LooseCutShot />

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyChrome } from "@/components/case-study-chrome";
 import { CaseStudyLink } from "@/components/case-study-link";
+import { EditorialStudy } from "@/components/editorial-study";
 import { MediaBox } from "@/components/media-box";
 import { ShimmerImage } from "@/components/shimmer-image";
 import { StatusCard } from "@/components/status-card";
 import { cardBase, cardHover } from "@/components/ui";
+import { caseStudies } from "@/lib/case-studies";
 import { kindLabel, showcaseOrder, showcases, works } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -22,6 +24,8 @@ function projectTitle(slug: string, fallback: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const study = caseStudies[slug];
+  if (study) return { title: `${study.title} · Mohamed Bakuly`, description: study.description };
   const work = works.find((w) => w.slug === slug);
   return { title: work ? `${projectTitle(work.slug, work.title)} · Mohamed Bakuly` : "Work" };
 }
@@ -66,6 +70,11 @@ export default async function WorkPage({ params }: Props) {
       : works[(works.findIndex((item) => item.slug === work.slug) + 1) % works.length].slug;
   const nextWork = works.find((item) => item.slug === nextSlug)!;
   const nextTitle = projectTitle(nextWork.slug, nextWork.title);
+  const study = caseStudies[work.slug];
+
+  if (study) {
+    return <EditorialStudy study={study} nextHref={`/work/${nextWork.slug}`} nextTitle={nextTitle} />;
+  }
 
   return (
     <article className="pb-16 pt-6 md:pt-10">

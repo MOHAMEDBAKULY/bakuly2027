@@ -1,0 +1,127 @@
+import { CaseStudyChrome } from "@/components/case-study-chrome";
+import { CaseStudyLink } from "@/components/case-study-link";
+import { ShimmerImage } from "@/components/shimmer-image";
+import { StudyVideo } from "@/components/study-video";
+import { cardBase, cardHover } from "@/components/ui";
+import type { CaseStudy, StudyMedia } from "@/lib/case-studies";
+
+function Frame({ media, priority = false }: { media: StudyMedia; priority?: boolean }) {
+  return (
+    <div
+      className="relative min-w-0 overflow-hidden rounded-2xl border border-line bg-[#141416]"
+      style={{ aspectRatio: `${media.width} / ${media.height}` }}
+    >
+      {media.kind === "video" ? (
+        <StudyVideo
+          src={media.src}
+          poster={media.poster}
+          width={media.width}
+          height={media.height}
+          label={media.alt}
+        />
+      ) : (
+        <ShimmerImage
+          src={media.src}
+          alt={media.alt}
+          width={media.width}
+          height={media.height}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          className="absolute inset-0 z-[1] h-full w-full object-contain"
+        />
+      )}
+    </div>
+  );
+}
+
+export function EditorialStudy({
+  study,
+  nextHref,
+  nextTitle,
+}: {
+  study: CaseStudy;
+  nextHref: string;
+  nextTitle: string;
+}) {
+  const toc = study.sections.map((section) => ({ id: section.id, label: section.label }));
+
+  return (
+    <article className="pb-16 pt-6 md:pt-10">
+      <header className="mx-auto flex max-w-[740px] flex-col items-center text-center">
+        <p className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{study.eyebrow}</p>
+        <h1 className="mt-3 max-w-full text-3xl font-semibold tracking-[-0.02em] break-anywhere text-fg md:text-4xl">
+          {study.title}
+        </h1>
+        <dl className="mt-5 grid w-full grid-cols-2 gap-3 border-y border-line py-3 text-left sm:grid-cols-4">
+          {study.meta.map((item) => (
+            <div key={item.label} className="min-w-0">
+              <dt className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{item.label}</dt>
+              <dd className="mt-1 text-sm break-anywhere text-fg tabular-nums">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <dl className="mt-4 grid w-full grid-cols-2 gap-3 text-left">
+          {study.numbers.map((item) => (
+            <div key={item.detail} className="min-w-0 rounded-2xl border border-line bg-card px-3 py-3">
+              <dt className="flex items-baseline gap-1.5 text-fg">
+                <span className="shrink-0 text-2xl font-semibold tracking-[-0.02em] tabular-nums">{item.value}</span>
+                {item.unit ? (
+                  <span className="shrink-0 text-sm font-medium tabular-nums text-body">{item.unit}</span>
+                ) : null}
+              </dt>
+              <dd className="mt-1 text-xs leading-snug break-anywhere text-body tabular-nums">{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      <div className="mx-auto mt-6 max-w-[740px] min-w-0">
+        <Frame media={study.hero} priority={study.hero.kind === "image"} />
+        <p className="mt-3 text-left text-sm text-body">{study.heroNote}</p>
+      </div>
+
+      <div className="mx-auto mt-10 flex max-w-[740px] min-w-0 flex-col gap-10">
+        {study.sections.map((section) => (
+          <section
+            key={section.id}
+            id={section.id}
+            aria-labelledby={`${section.id}-title`}
+            className="scroll-mt-8 border-t border-line pt-8"
+          >
+            <p className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{section.label}</p>
+            <h2 id={`${section.id}-title`} className="mt-2 text-xl font-semibold tracking-[-0.02em] text-fg">
+              {section.title}
+            </h2>
+            <div className="mt-4 flex min-w-0 flex-col gap-4 text-sm text-body">
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="min-w-0">
+                  {paragraph}
+                </p>
+              ))}
+              {section.media.map((media) => (
+                <Frame key={media.src} media={media} />
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <nav aria-label="Next project">
+          <CaseStudyLink
+            href={nextHref}
+            className={`${cardBase} ${cardHover} pressable flex min-w-0 items-center justify-between gap-3 p-4 md:p-5`}
+          >
+            <span className="flex min-w-0 flex-col">
+              <span className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">Next project</span>
+              <span className="truncate text-base font-semibold text-fg">{nextTitle}</span>
+            </span>
+            <span aria-hidden="true" className="shrink-0 text-fg">
+              →
+            </span>
+          </CaseStudyLink>
+        </nav>
+
+        <CaseStudyChrome sections={toc} />
+      </div>
+    </article>
+  );
+}

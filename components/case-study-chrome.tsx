@@ -3,14 +3,18 @@
 import { useEffect, useState } from "react";
 import { CaseStudyLink } from "./case-study-link";
 
-const sections = [
+const defaultSections = [
   { id: "context", label: "01 Context" },
   { id: "direction", label: "02 Direction & System" },
   { id: "craft", label: "03 Key Screens & Craft" },
   { id: "outcome", label: "04 Outcome" },
 ] as const;
 
-export function CaseStudyChrome() {
+export function CaseStudyChrome({
+  sections = defaultSections,
+}: {
+  sections?: readonly { id: string; label: string }[];
+}) {
   const [active, setActive] = useState<string>(sections[0].id);
   const [progress, setProgress] = useState(0);
 
@@ -40,7 +44,7 @@ export function CaseStudyChrome() {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [sections]);
 
   return (
     <>

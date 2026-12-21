@@ -53,44 +53,44 @@ export function Dock() {
           <li>
             <span className={textLink}>Work</span>
           </li>
-      </ul>
-      <ul className={`${pill} absolute top-0 right-0`}>
-        {playgroundSpace ? (
-          <li>
-            <Link
-              href="/#posters"
-              aria-current={view === "posters" ? "page" : undefined}
-              className={`${textLink} ${state(view === "posters")}`}
-              onClick={activate("posters")}
-            >
-              Posters
-            </Link>
-          </li>
-        ) : (
-          <>
+        </ul>
+        <ul className={`${pill} absolute top-0 right-0`}>
+          {playgroundSpace ? (
             <li>
               <Link
-                href="/"
-                aria-current={onHome && view === "dashboard" ? "page" : undefined}
-                className={`${textLink} ${state(onHome && view === "dashboard")}`}
-                onClick={activate("dashboard")}
+                href="/#posters"
+                aria-current={view === "posters" ? "page" : undefined}
+                className={`${textLink} ${state(view === "posters")}`}
+                onClick={activate("posters")}
               >
-                Dashboard
+                Posters
               </Link>
             </li>
-            <li>
-              <Link
-                href="/#work"
-                aria-current={(onHome && view === "work") || onWorkRoute ? "page" : undefined}
-                className={`${textLink} ${state((onHome && view === "work") || onWorkRoute)}`}
-                onClick={activate("work")}
-              >
-                Work
-              </Link>
-            </li>
-          </>
-        )}
-      </ul>
+          ) : (
+            <>
+              <li>
+                <Link
+                  href="/"
+                  aria-current={onHome && view === "dashboard" ? "page" : undefined}
+                  className={`${textLink} ${state(onHome && view === "dashboard")}`}
+                  onClick={activate("dashboard")}
+                >
+                  Dashboard
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#work"
+                  aria-current={(onHome && view === "work") || onWorkRoute ? "page" : undefined}
+                  className={`${textLink} ${state((onHome && view === "work") || onWorkRoute)}`}
+                  onClick={activate("work")}
+                >
+                  Work
+                </Link>
+              </li>
+            </>
+          )}
+        </ul>
       </div>
       <ul className={pill}>
         <li>

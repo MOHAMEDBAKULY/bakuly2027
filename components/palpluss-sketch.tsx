@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ShimmerImage } from "./shimmer-image";
+import { TileOverlay } from "./tile-chrome";
 
 type View = "grid" | "final";
 
@@ -30,8 +31,7 @@ const other = (v: View): View => (v === "grid" ? "final" : "grid");
 
 /**
  * Process sketch tile: Palpluss construction grid and final lockup.
- * Both frames are ~2:1 and sit inside the existing media box with object-contain,
- * so the tile keeps the exact size of the placeholder it replaces.
+ * Both frames are ~2:1 and cover the square card; title and view toggle sit on the image.
  */
 export function PalplussSketch({ className = "" }: { className?: string }) {
   const [view, setView] = useState<View>("grid");
@@ -69,8 +69,10 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label="Palpluss view"
-      className={`inline-flex items-center rounded-full border border-line bg-card/90 p-0.5 backdrop-blur-sm ${
-        size === "sm" ? "" : "gap-0.5"
+      className={`inline-flex items-center ${
+        size === "sm"
+          ? "rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.88)] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md"
+          : "gap-0.5 rounded-full border border-line bg-card/90 p-0.5 backdrop-blur-sm"
       }`}
     >
       {views.map((v) => {
@@ -82,9 +84,17 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
             aria-pressed={selected}
             aria-controls={groupId}
             onClick={() => setView(v.id)}
-            className={`rounded-full font-normal transition-colors motion-reduce:transition-none ${
-              size === "sm" ? "relative h-4 px-1 text-2xs leading-4 before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-['']" : "h-7 px-3 text-xs"
-            } ${selected ? "bg-fg text-canvas" : "text-label hover:text-fg"}`}
+            className={`pressable rounded-full font-normal transition-colors motion-reduce:transition-none focus-visible:[outline-offset:-2px] ${
+              size === "sm" ? "h-10 min-w-10 px-2 text-2xs leading-4" : "h-7 px-3 text-xs"
+            } ${
+              size === "sm"
+                ? selected
+                  ? "bg-[#F2F2F2] text-[#0A0A0B]"
+                  : "text-[#F2F2F2] hover:bg-[rgba(255,255,255,0.12)]"
+                : selected
+                  ? "bg-fg text-canvas"
+                  : "text-label hover:text-fg"
+            }`}
           >
             {v.label}
           </button>
@@ -95,11 +105,7 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
 
   return (
     <article data-sketch-slot className={className} onKeyDown={onKeyDown}>
-      <div
-        id={groupId}
-        className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-line"
-        style={{ backgroundColor: active.bg }}
-      >
+      <div id={groupId} className="absolute inset-0 overflow-hidden" style={{ backgroundColor: active.bg }}>
         <button
           ref={triggerRef}
           type="button"
@@ -116,17 +122,14 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
               width={v.width}
               height={v.height}
               loading="lazy"
-              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 motion-reduce:transition-none ${
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200 motion-reduce:transition-none ${
                 v.id === view ? "opacity-100" : "opacity-0"
               }`}
             />
           ))}
         </button>
       </div>
-      <div className="flex h-4 min-w-0 items-center justify-between gap-1 pl-1 max-[339px]:[&_button]:px-[3px]">
-        <h3 className="min-w-0 truncate text-xs text-body">Palpluss</h3>
-        {toggle("sm")}
-      </div>
+      <TileOverlay title="Palpluss">{toggle("sm")}</TileOverlay>
 
       <dialog
         ref={dialogRef}

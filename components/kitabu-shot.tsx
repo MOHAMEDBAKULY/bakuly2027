@@ -5,6 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ShimmerImage } from "./shimmer-image";
+import { TileOverlay, TilePager, tileHit } from "./tile-chrome";
 
 type Shot = { src: string; title: string; width: number; height: number };
 
@@ -31,8 +32,6 @@ const COUNT = kitabuShots.length;
 const wrap = (i: number) => (i + COUNT) % COUNT;
 const alt = (i: number) => `Kitabu Project: ${kitabuShots[i].title} (${i + 1} of ${COUNT})`;
 
-const ctl =
-  "pressable inline-flex h-[18px] w-5 items-center justify-center rounded-full text-[#E6E6E6] hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 const lbCtl =
   "pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] text-[#E6E6E6] backdrop-blur-md hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 
@@ -103,31 +102,30 @@ export function KitabuShot() {
   const shot = kitabuShots[index];
 
   const controls = (
-        <div className="flex shrink-0 items-center gap-0.5 rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] px-0.5 shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md">
-          <button type="button" aria-label="Previous Kitabu screen" className={ctl} onClick={() => go(-1)}>
-            <HugeiconsIcon icon={ArrowLeft01Icon} size={14} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <span className="min-w-[2.75rem] text-center font-mono text-2xs font-normal tabular-nums text-[#E6E6E6]" aria-hidden="true">
-            {index + 1} / {COUNT}
-          </span>
-          <button type="button" aria-label="Next Kitabu screen" className={ctl} onClick={() => go(1)}>
-            <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <span aria-hidden="true" className="mx-0.5 h-3 w-px bg-[rgba(255,255,255,0.15)]" />
-          <button type="button" aria-label="Open Kitabu screens full screen" aria-haspopup="dialog" className={ctl} onClick={openLightbox}>
-            <HugeiconsIcon icon={ArrowExpand01Icon} size={13} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-        </div>
+    <TilePager>
+      <button type="button" aria-label="Previous Kitabu screen" className={tileHit} onClick={() => go(-1)}>
+        <HugeiconsIcon icon={ArrowLeft01Icon} size={14} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+      <span className="min-w-[2.75rem] text-center font-mono text-2xs font-normal tabular-nums text-[#F2F2F2]" aria-hidden="true">
+        {index + 1} / {COUNT}
+      </span>
+      <button type="button" aria-label="Next Kitabu screen" className={tileHit} onClick={() => go(1)}>
+        <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+      <span aria-hidden="true" className="mx-0.5 h-3 w-px bg-[rgba(255,255,255,0.15)]" />
+      <button type="button" aria-label="Open Kitabu screens full screen" aria-haspopup="dialog" className={tileHit} onClick={openLightbox}>
+        <HugeiconsIcon icon={ArrowExpand01Icon} size={13} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+    </TilePager>
   );
 
   return (
     <>
-    <div className="flex h-full min-h-0 flex-col gap-2">
       <div
         role="group"
         aria-roledescription="carousel"
         aria-label="Kitabu Project screens"
-        className="relative min-h-0 w-full flex-1 overflow-hidden rounded-xl border border-line bg-[#101010] print-plain"
+        className="absolute inset-0 overflow-hidden bg-[#101010] print-plain"
         onKeyDown={(e) => {
           if (open) return;
           if (e.key === "ArrowLeft") go(-1);
@@ -142,7 +140,7 @@ export function KitabuShot() {
           onClick={openLightbox}
           aria-label={`Expand ${alt(index)}`}
           aria-haspopup="dialog"
-          className="absolute inset-0 z-[1] block h-full w-full cursor-zoom-in"
+          className="absolute inset-0 z-[1] block h-full w-full cursor-zoom-in focus-visible:[outline-offset:-3px]"
         >
           {kitabuShots.map((s, i) =>
             seen.has(i) ? (
@@ -154,7 +152,7 @@ export function KitabuShot() {
                 height={s.height}
                 loading={i === 0 ? "lazy" : "eager"}
                 defer={i === 0}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-200 ease-out motion-reduce:transition-none ${
                   i === index ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -166,12 +164,7 @@ export function KitabuShot() {
           {alt(index)}
         </p>
       </div>
-
-      <div className="flex h-5 min-w-0 items-center justify-between gap-2 px-1">
-        <h3 className="min-w-0 truncate text-xs text-body">Kitabu Project</h3>
-        {controls}
-      </div>
-    </div>
+      <TileOverlay title="Kitabu Project">{controls}</TileOverlay>
 
       {open
         ? createPortal(

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ShimmerImage } from "./shimmer-image";
+import { mediaCard, TileOverlay, TilePager, tileHit } from "./tile-chrome";
 
 export const historicalPosters = [
   {
@@ -25,13 +26,10 @@ const W = 1600;
 const H = 2000;
 const count = historicalPosters.length;
 
-const captionBtn =
-  "pressable grid h-5 w-5 shrink-0 place-items-center rounded-md text-[14px] leading-none text-label hover:bg-inner hover:text-fg";
-
 /**
- * Creative Desk slot that replaced Builderspace Magazine. Same article, media frame and caption
- * structure as the placeholder tile, so the slot keeps its exact grid size. One poster shows at a
- * time, fitted with object-contain; arrows, dots-free counter and a click-to-expand dialog show all three.
+ * Creative Desk poster slot. The poster fills the tall card edge to edge; title and pager
+ * sit on the image. One poster shows at a time; arrows, counter and a click-to-expand dialog
+ * show all three.
  */
 export function HistoricalPostersSlot() {
   const [index, setIndex] = useState(0);
@@ -68,50 +66,49 @@ export function HistoricalPostersSlot() {
   return (
     <article
       data-posters-slot=""
-      className="rounded-2xl border border-line bg-card flex min-h-0 flex-col gap-2 overflow-hidden p-2.5 col-span-1 row-span-2"
+      className={`${mediaCard} col-span-1 row-span-2`}
       onKeyDown={onKey}
     >
-      <div className="min-h-0 flex-1">
-        <div className="relative h-full w-full overflow-hidden rounded-xl border border-line bg-inner print-plain">
-          <button
-            ref={expandRef}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-haspopup="dialog"
-            aria-label={`Expand poster: ${poster.title}, ${index + 1} of ${count}`}
-            className="absolute inset-0 z-[2] cursor-zoom-in"
+      <div className="absolute inset-0 overflow-hidden bg-inner print-plain">
+        <button
+          ref={expandRef}
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          aria-label={`Expand poster: ${poster.title}, ${index + 1} of ${count}`}
+          className="absolute inset-0 z-[2] cursor-zoom-in focus-visible:[outline-offset:-3px]"
+        />
+        {historicalPosters.map((p, i) => (
+          <ShimmerImage
+            key={p.src}
+            src={p.src}
+            alt={i === index ? p.alt : ""}
+            width={W}
+            height={H}
+            loading="lazy"
+            decoding="async"
+            className={`absolute inset-0 z-[1] h-full w-full object-cover object-center transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+              i === index ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
           />
-          {historicalPosters.map((p, i) => (
-            <ShimmerImage
-              key={p.src}
-              src={p.src}
-              alt={i === index ? p.alt : ""}
-              width={W}
-              height={H}
-              loading="lazy"
-              decoding="async"
-              className={`absolute inset-0 z-[1] h-full w-full object-contain transition-opacity duration-200 ease-out motion-reduce:transition-none ${
-                i === index ? "opacity-100" : "pointer-events-none opacity-0"
-              }`}
-            />
-          ))}
-          <span className="sr-only" aria-live="polite">
-            {poster.title}, poster {index + 1} of {count}
-          </span>
-        </div>
-      </div>
-      <div className="flex h-5 min-w-0 items-center gap-0.5 pl-1">
-        <h3 className="min-w-0 flex-1 truncate text-xs text-body">Kabaka Mutesa II &amp; Menelik II</h3>
-        <button type="button" onClick={() => step(-1)} aria-label="Previous poster" className={captionBtn}>
-          <span aria-hidden="true">‹</span>
-        </button>
-        <span aria-hidden="true" className="hidden font-mono text-[10px] leading-4 tabular-nums text-label min-[360px]:inline">
-          {index + 1}/{count}
+        ))}
+        <span className="sr-only" aria-live="polite">
+          {poster.title}, poster {index + 1} of {count}
         </span>
-        <button type="button" onClick={() => step(1)} aria-label="Next poster" className={captionBtn}>
-          <span aria-hidden="true">›</span>
-        </button>
       </div>
+      <TileOverlay title="Kabaka Mutesa II & Menelik II">
+        <TilePager>
+          <button type="button" onClick={() => step(-1)} aria-label="Previous poster" className={tileHit}>
+            <span aria-hidden="true">‹</span>
+          </button>
+          <span aria-hidden="true" className="min-w-[1.75rem] text-center font-mono text-2xs tabular-nums text-[#F2F2F2]">
+            {index + 1}/{count}
+          </span>
+          <button type="button" onClick={() => step(1)} aria-label="Next poster" className={tileHit}>
+            <span aria-hidden="true">›</span>
+          </button>
+        </TilePager>
+      </TileOverlay>
 
       <dialog
         ref={dialogRef}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ShimmerImage } from "./shimmer-image";
+import { TileOverlay } from "./tile-chrome";
 
 const SRC = "/creative-desk/loose-cut-shufa-aliku.webp";
 const WIDTH = 1600;
@@ -9,13 +10,12 @@ const HEIGHT = 1067;
 const TITLE = "Loose Cut · Shufa Aliku";
 const ALT =
   "Loose Cut · Shufa Aliku flat-lay. A phone showing the Shufa Aliku lockup rests on a light desk beside the purple Loose Cut notebook, keys, and AirPods.";
-/** Desk gray sampled from the photograph so contain letterboxing stays continuous with the shot. */
+/** Desk gray sampled from the photograph so the card backdrop matches the shot. */
 const DESK = "#d4d4d4";
 
 /**
- * Sticker sheet (Artifact) tile. Same article, media frame and caption structure as the
- * placeholder, so the slot keeps its exact grid size. The 3:2 flat-lay is contained and
- * centered on the phone and Loose Cut notebook; click opens a full-screen dialog.
+ * Sticker sheet (Artifact) tile. The 3:2 flat-lay covers the square card, centered on the
+ * phone and Loose Cut notebook; the title sits on the image. Click opens a full-screen dialog.
  */
 export function LooseCutFlatlay({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
@@ -41,31 +41,26 @@ export function LooseCutFlatlay({ className = "" }: { className?: string }) {
 
   return (
     <article data-sticker-slot="" className={className}>
-      <div className="min-h-0 flex-1">
-        <div
-          className="relative h-full w-full overflow-hidden rounded-xl border border-line print-plain"
-          style={{ backgroundColor: DESK }}
+      <div className="absolute inset-0 overflow-hidden print-plain" style={{ backgroundColor: DESK }}>
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          aria-label={`Expand ${TITLE} flat-lay`}
+          className="absolute inset-0 z-[1] block h-full w-full cursor-zoom-in focus-visible:[outline-offset:-3px]"
         >
-          <button
-            ref={triggerRef}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-haspopup="dialog"
-            aria-label={`Expand ${TITLE} flat-lay`}
-            className="absolute inset-0 z-[1] block h-full w-full cursor-zoom-in focus-visible:[outline-offset:-3px]"
-          >
-            <ShimmerImage
-              src={SRC}
-              alt={ALT}
-              width={WIDTH}
-              height={HEIGHT}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-contain object-center"
-            />
-          </button>
-        </div>
+          <ShimmerImage
+            src={SRC}
+            alt={ALT}
+            width={WIDTH}
+            height={HEIGHT}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        </button>
       </div>
-      <h3 className="min-w-0 truncate px-1 text-xs font-normal text-body">{TITLE}</h3>
+      <TileOverlay title={TITLE} />
 
       <dialog
         ref={dialogRef}

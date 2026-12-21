@@ -120,6 +120,15 @@ button,
   }
 }
 
+.recruiter-fill {
+  transition: width 700ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .recruiter-fill {
+    transition: none;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .card-hover:hover {
     border-color: var(--color-line-strong);

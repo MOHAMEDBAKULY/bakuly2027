@@ -59,10 +59,10 @@ export function WorkView() {
           ))}
         </div>
         <div className={`${bento} mt-3 lg:mt-4`}>
-          <div className="col-span-2 h-[244px] md:col-span-2 lg:col-span-2">
+          <div className="col-span-2 h-[280px] md:col-span-3 lg:col-span-2">
             <StopwatchWidget />
           </div>
-          <div className="col-span-2 h-[244px] md:col-span-1 lg:col-span-2">
+          <div className="col-span-2 h-[280px] md:col-span-3 lg:col-span-2">
             <SubmitWidget />
           </div>
           <article className={`${cardBase} col-span-full flex flex-col gap-3 p-4`}>

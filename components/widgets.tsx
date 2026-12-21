@@ -53,7 +53,7 @@ function formatMs(ms: number) {
 const btn =
   "pressable h-10 min-w-20 rounded-lg border border-line bg-inner px-3 text-xs text-fg hover:border-line-strong hover:bg-hover-2 disabled:text-label disabled:hover:border-line disabled:hover:bg-inner";
 
-const darkTile = "rounded-[16px] border border-white/[0.14] bg-[#070708]";
+const darkTile = "rounded-[16px] border border-white/[0.16] bg-[#070708]";
 
 type WeatherView =
   | { status: "loading" }
@@ -126,7 +126,7 @@ export function StopwatchWidget() {
   return (
     <div
       ref={cardRef}
-      className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-card p-3"
+      className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-card p-4"
       onKeyDown={(event) => {
         if (event.key !== " " && event.code !== "Space") return;
         const target = event.target as HTMLElement;
@@ -143,7 +143,7 @@ export function StopwatchWidget() {
         </span>
       </div>
 
-      <div className="h-[160px] w-full shrink-0 rounded-[24px] border border-white/10 bg-[#050505] p-1.5">
+      <div className="h-[160px] w-full shrink-0 rounded-[24px] bg-black p-1.5">
         <div className="grid h-full grid-cols-[1.05fr_1fr] gap-1.5">
           <div className="flex min-w-0 flex-col justify-between rounded-[16px] bg-[#5CB8FF] px-2.5 py-2 text-[#09090B]">
             {data ? (
@@ -219,7 +219,7 @@ export function StopwatchWidget() {
         </div>
       </div>
 
-      <div className="flex gap-2">
+      <div className="mt-auto flex gap-2">
         <button type="button" className={btn} onClick={toggle}>
           {primaryLabel}
         </button>
@@ -231,64 +231,172 @@ export function StopwatchWidget() {
   );
 }
 
-type SubmitState = "idle" | "submitting" | "success" | "error";
-type SubmitEvent = "submit" | "resolve" | "reject" | "reset";
+const RECRUITER_STEPS = [
+  "Reading inbox...",
+  "Reviewing profile...",
+  "Writing summary...",
+  "Syncing to Notion...",
+  "Summary finalized",
+] as const;
 
-const submitMachine: Record<SubmitState, Partial<Record<SubmitEvent, SubmitState>>> = {
-  idle: { submit: "submitting" },
-  submitting: { resolve: "success", reject: "error" },
-  success: { reset: "idle" },
-  error: { submit: "submitting", reset: "idle" },
-};
+const STEP_MS = 700;
 
-function submitReducer(state: SubmitState, event: SubmitEvent): SubmitState {
-  return submitMachine[state][event] ?? state;
+type RecruiterState =
+  | { status: "idle"; done: 0 }
+  | { status: "running"; done: 1 | 2 | 3 | 4 }
+  | { status: "complete"; done: 5 };
+
+function recruiterCopy(state: RecruiterState) {
+  if (state.status === "idle") return "Ready to run";
+  return RECRUITER_STEPS[state.done - 1];
 }
 
-const submitCopy: Record<SubmitState, string> = {
-  idle: "Ready",
-  submitting: "Sending…",
-  success: "Sent",
-  error: "Failed (simulated)",
-};
+function MailMark() {
+  return (
+    <span className="relative z-[3] grid h-7 w-7 place-items-center rounded-full bg-[#1B8EFF] ring-2 ring-black">
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <rect x="1.6" y="3.4" width="12.8" height="9.2" rx="1.6" fill="none" stroke="#fff" strokeWidth="1.4" />
+        <path d="M2.2 4.4 8 8.6l5.8-4.2" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+function GlobeMark() {
+  return (
+    <span className="relative z-[2] grid h-7 w-7 place-items-center rounded-full bg-[#38BDF8] ring-2 ring-black">
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+        <circle cx="8" cy="8" r="5.2" fill="none" stroke="#fff" strokeWidth="1.3" />
+        <path d="M2.8 8h10.4M8 2.8c1.6 1.7 2.4 3.4 2.4 5.2S9.6 11.5 8 13.2C6.4 11.5 5.6 9.8 5.6 8S6.4 4.5 8 2.8Z" fill="none" stroke="#fff" strokeWidth="1.2" />
+      </svg>
+    </span>
+  );
+}
+
+function NotionMark() {
+  return (
+    <span className="relative z-[1] grid h-7 w-7 place-items-center rounded-full bg-white ring-2 ring-black">
+      <span className="text-[13px] leading-none font-semibold text-black">N</span>
+    </span>
+  );
+}
+
+function StepNode({ done }: { done: boolean }) {
+  if (done) {
+    return (
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1B8EFF]">
+        <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true">
+          <path d="M3.4 8.2 6.5 11.2 12.6 4.8" fill="none" stroke="#000" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    );
+  }
+  return <span className="h-7 w-7 shrink-0 rounded-full border-2 border-[#24568F] bg-black" />;
+}
 
 export function SubmitWidget() {
-  const [state, send] = useReducer(submitReducer, "idle");
-  const [attempt, bump] = useReducer((n: number) => n + 1, 0);
+  const [state, setState] = useState<RecruiterState>({ status: "idle", done: 0 });
+  const [fill, setFill] = useState(0);
+  const timerRef = useRef<number | null>(null);
+
+  function clearTimer() {
+    if (timerRef.current != null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }
+
+  useEffect(() => () => clearTimer(), []);
 
   useEffect(() => {
-    if (state !== "submitting") return;
-    const id = window.setTimeout(() => send(attempt % 2 === 0 ? "resolve" : "reject"), 900);
-    return () => window.clearTimeout(id);
-  }, [state, attempt]);
+    if (state.status !== "running") return;
+    setFill(0);
+    let frame2 = 0;
+    const frame1 = window.requestAnimationFrame(() => {
+      frame2 = window.requestAnimationFrame(() => setFill(100));
+    });
+    timerRef.current = window.setTimeout(() => {
+      setFill(0);
+      setState((current) => {
+        if (current.status !== "running") return current;
+        const next = (current.done + 1) as 2 | 3 | 4 | 5;
+        if (next === 5) return { status: "complete", done: 5 };
+        return { status: "running", done: next };
+      });
+    }, STEP_MS);
+    return () => {
+      window.cancelAnimationFrame(frame1);
+      window.cancelAnimationFrame(frame2);
+      clearTimer();
+    };
+  }, [state]);
+
+  function start() {
+    clearTimer();
+    setFill(0);
+    setState({ status: "running", done: 1 });
+  }
+
+  function reset() {
+    clearTimer();
+    setFill(0);
+    setState({ status: "idle", done: 0 });
+  }
+
+  const primaryLabel = state.status === "complete" ? "Run again" : state.status === "running" ? "Running" : "Start";
+  const done = state.done;
 
   return (
-    <div className="flex h-full flex-col justify-between gap-2 rounded-2xl border border-line bg-card p-3">
+    <div className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-card p-4">
       <div className="flex min-w-0 items-center justify-between gap-3">
         <h3 className="min-w-0 truncate text-base font-semibold text-fg">Submit state machine</h3>
-        <span className="shrink-0 font-mono text-2xs text-micro">alternates success / error</span>
+        <span className="shrink-0 font-mono text-2xs text-micro" aria-live="polite">
+          state: <span className="inline-block w-[8ch]">{state.status}</span>
+        </span>
       </div>
-      <p className="font-mono text-lg text-fg" role="status">
-        {submitCopy[state]}
-      </p>
-      <div className="flex gap-2">
-        <button
-          type="button"
-          className={btn}
-          disabled={state === "submitting" || state === "success"}
-          onClick={() => {
-            bump();
-            send("submit");
-          }}
-        >
-          {state === "error" ? "Retry" : "Submit"}
+
+      <div className="flex h-[160px] w-full shrink-0 flex-col justify-between rounded-[26px] bg-black px-4 py-4">
+        <div className="flex min-w-0 items-center justify-between gap-3">
+          <p className="text-base font-semibold text-white">Recruiter</p>
+          <span className="flex items-center -space-x-1.5" aria-hidden="true">
+            <MailMark />
+            <GlobeMark />
+            <NotionMark />
+          </span>
+        </div>
+
+        <div className="flex items-center" aria-hidden="true">
+          {[1, 2, 3, 4, 5].map((step) => (
+            <div key={step} className={`flex items-center ${step < 5 ? "min-w-0 flex-1" : ""}`}>
+              <StepNode done={step <= done} />
+              {step < 5 ? (
+                <span className="relative mx-1.5 h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#1C3D66]">
+                  <span
+                    className="recruiter-fill absolute inset-y-0 left-0 rounded-full bg-[#1B8EFF]"
+                    style={{
+                      width:
+                        step < done ? "100%" : step === done && state.status === "running" ? `${fill}%` : "0%",
+                    }}
+                  />
+                </span>
+              ) : null}
+            </div>
+          ))}
+        </div>
+
+        <div className="flex min-w-0 items-center justify-between gap-3">
+          <p className="min-w-0 truncate text-sm text-[#8E8E93]" role="status">
+            {recruiterCopy(state)}
+          </p>
+          <p className="shrink-0 text-sm text-[#8E8E93] tabular-nums">{done} of 5</p>
+        </div>
+      </div>
+
+      <div className="mt-auto flex gap-2">
+        <button type="button" className={btn} disabled={state.status === "running"} onClick={start}>
+          {primaryLabel}
         </button>
-        <button
-          type="button"
-          className={btn}
-          disabled={state === "idle" || state === "submitting"}
-          onClick={() => send("reset")}
-        >
+        <button type="button" className={btn} disabled={state.status === "idle"} onClick={reset}>
           Reset
         </button>
       </div>

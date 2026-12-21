@@ -21,6 +21,15 @@ const experience: { role: string; org: string; period?: string; points: string[]
     points: ["Lead creative direction across Builderspace's visual output.", "Own the Builderspace brand and design its posters."],
   },
   {
+    role: "Founding Designer",
+    org: "FotoAlly",
+    period: "2023 – Present",
+    points: [
+      "Founding designer of FotoAlly, a marketplace where clients post a gig and get bids from photographers and videographers across Kenya.",
+      "Design the product's web and mobile UX/UI, and audited its journeys, wallet flows and build readiness.",
+    ],
+  },
+  {
     role: "Communications & Design Team Lead",
     org: "PyCon Africa 2026, Kampala, Uganda",
     period: "2026",

@@ -53,7 +53,7 @@ function formatMs(ms: number) {
 const btn =
   "pressable h-10 min-w-20 rounded-lg border border-line bg-inner px-3 text-xs text-fg hover:border-line-strong hover:bg-hover-2 disabled:text-label disabled:hover:border-line disabled:hover:bg-inner";
 
-const darkTile = "rounded-[22px] border border-white/[0.14] bg-[#070708]";
+const darkTile = "rounded-[16px] border border-white/[0.14] bg-[#070708]";
 
 type WeatherView =
   | { status: "loading" }
@@ -126,7 +126,7 @@ export function StopwatchWidget() {
   return (
     <div
       ref={cardRef}
-      className="flex h-full flex-col gap-3 rounded-2xl border border-line bg-card p-4"
+      className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-card p-3"
       onKeyDown={(event) => {
         if (event.key !== " " && event.code !== "Space") return;
         const target = event.target as HTMLElement;
@@ -143,16 +143,16 @@ export function StopwatchWidget() {
         </span>
       </div>
 
-      <div className="min-h-0 w-full flex-1 rounded-[28px] border border-white/10 bg-[#050505] p-2 sm:p-2.5">
-        <div className="grid h-full min-h-[208px] grid-cols-[1.05fr_1fr] gap-2">
-          <div className="flex min-w-0 flex-col justify-between rounded-[22px] bg-[#5CB8FF] px-3 py-3 text-[#09090B]">
+      <div className="h-[160px] w-full shrink-0 rounded-[24px] border border-white/10 bg-[#050505] p-1.5">
+        <div className="grid h-full grid-cols-[1.05fr_1fr] gap-1.5">
+          <div className="flex min-w-0 flex-col justify-between rounded-[16px] bg-[#5CB8FF] px-2.5 py-2 text-[#09090B]">
             {data ? (
               <>
                 <div className="flex min-w-0 items-center gap-1.5">
-                  <WeatherGlyph icon={data.icon} className="h-5 w-5 shrink-0" />
+                  <WeatherGlyph icon={data.icon} className="h-4 w-4 shrink-0" />
                   <p className="min-w-0 truncate text-xs font-medium tracking-tight">{data.condition}</p>
                 </div>
-                <p className="text-[44px] leading-none font-semibold tracking-tight tabular-nums md:text-[56px]">
+                <p className="text-[36px] leading-none font-semibold tracking-tight tabular-nums md:text-[40px]">
                   {data.tempC}°
                 </p>
                 <button
@@ -167,41 +167,41 @@ export function StopwatchWidget() {
             ) : (
               <>
                 <div className="flex items-center gap-1.5">
-                  <Bone className="h-5 w-5 rounded-full bg-black/15" />
+                  <Bone className="h-4 w-4 rounded-full bg-black/15" />
                   <Bone className="h-3.5 w-16 rounded-sm bg-black/15" />
                 </div>
-                <Bone className="h-11 w-[3.2ch] rounded-md bg-black/15 md:h-12" />
+                <Bone className="h-9 w-[3.2ch] rounded-md bg-black/15 md:h-10" />
                 <Bone className="h-4 w-20 rounded-sm bg-black/15" />
               </>
             )}
           </div>
 
-          <div className="grid min-w-0 grid-rows-[1fr_1fr] gap-2">
-            <div className="grid min-h-0 grid-cols-2 gap-2">
-              <div className={`${darkTile} flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-1.5`}>
+          <div className="grid min-w-0 grid-rows-[1fr_1fr] gap-1.5">
+            <div className="grid min-h-0 grid-cols-2 gap-1.5">
+              <div className={`${darkTile} flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-1`}>
                 {data ? (
                   <>
-                    <CompassGlyph deg={data.windDeg} className="h-8 w-8 sm:h-9 sm:w-9" />
-                    <p className="whitespace-nowrap text-[10px] leading-3 text-[#F4F4F5] tabular-nums sm:text-[11px] sm:leading-4">
+                    <CompassGlyph deg={data.windDeg} className="h-7 w-7" />
+                    <p className="whitespace-nowrap text-[10px] leading-3 text-[#F4F4F5] tabular-nums">
                       {data.windKmh} km/h
                     </p>
                   </>
                 ) : (
                   <>
-                    <Bone className="h-8 w-8 rounded-full" />
+                    <Bone className="h-7 w-7 rounded-full" />
                     <Bone className="h-3 w-12 rounded-sm" />
                   </>
                 )}
               </div>
-              <div className={`${darkTile} flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-1.5`}>
+              <div className={`${darkTile} flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-1`}>
                 {data ? (
                   <>
-                    <SunsetGlyph className="h-8 w-8" />
+                    <SunsetGlyph className="h-6 w-6" />
                     <p className="text-[11px] leading-4 text-[#F4F4F5] tabular-nums">{data.sunset}</p>
                   </>
                 ) : (
                   <>
-                    <Bone className="h-7 w-7 rounded-full" />
+                    <Bone className="h-6 w-6 rounded-full" />
                     <Bone className="h-3 w-10 rounded-sm" />
                   </>
                 )}
@@ -209,7 +209,7 @@ export function StopwatchWidget() {
             </div>
             <div className={`${darkTile} flex min-w-0 items-center justify-center px-2`}>
               <p
-                className="w-[9ch] text-center text-[28px] leading-none font-medium tracking-tight text-[#F4F4F5] tabular-nums md:text-[32px]"
+                className="w-[9ch] text-center text-[24px] leading-none font-medium tracking-tight text-[#F4F4F5] tabular-nums md:text-[26px]"
                 aria-live="off"
               >
                 {readout}
@@ -263,7 +263,7 @@ export function SubmitWidget() {
   }, [state, attempt]);
 
   return (
-    <div className="flex h-full flex-col justify-between gap-3 rounded-2xl border border-line bg-card p-4">
+    <div className="flex h-full flex-col justify-between gap-2 rounded-2xl border border-line bg-card p-3">
       <div className="flex min-w-0 items-center justify-between gap-3">
         <h3 className="min-w-0 truncate text-base font-semibold text-fg">Submit state machine</h3>
         <span className="shrink-0 font-mono text-2xs text-micro">alternates success / error</span>

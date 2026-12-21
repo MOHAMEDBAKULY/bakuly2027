@@ -15,8 +15,6 @@ const flagshipSpans = [
   "col-span-1 md:col-span-3 lg:col-span-1",
 ];
 
-const productSpans = ["col-span-1", "col-span-1", "col-span-2 md:col-span-1 lg:col-span-2"];
-
 export function WorkView() {
   const rows = Object.fromEntries(studies.map((w) => [w.slug, <WorkRow key={w.slug} work={w} />]));
 
@@ -31,14 +29,14 @@ export function WorkView() {
       </Band>
 
       <Band id="built" index="02" title="Built & Interactive">
-        <div className={bento}>
-          {liveProducts.map((product, i) => (
+        <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-3 lg:gap-4">
+          {liveProducts.map((product) => (
             <a
               key={product.name}
               href={product.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${cardBase} ${cardHover} pressable flex min-w-0 flex-col gap-2.5 self-start p-2.5 ${productSpans[i]}`}
+              className={`${cardBase} ${cardHover} pressable flex h-full min-w-0 flex-col gap-2.5 p-2.5`}
             >
               <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-line bg-inner">
                 <ShimmerImage
@@ -55,14 +53,16 @@ export function WorkView() {
                   ↗
                 </span>
               </span>
-              <p className="px-1.5 pb-1 text-sm text-label">{product.caption}</p>
+              <p className="min-h-[3.75rem] px-1.5 pb-1 text-sm text-label">{product.caption}</p>
               <span className="sr-only">Opens in a new tab</span>
             </a>
           ))}
-          <div className="col-span-2 h-[352px] md:col-span-2 lg:col-span-2">
+        </div>
+        <div className={`${bento} mt-3 lg:mt-4`}>
+          <div className="col-span-2 h-[244px] md:col-span-2 lg:col-span-2">
             <StopwatchWidget />
           </div>
-          <div className="col-span-2 h-[352px] md:col-span-1 lg:col-span-2">
+          <div className="col-span-2 h-[244px] md:col-span-1 lg:col-span-2">
             <SubmitWidget />
           </div>
           <article className={`${cardBase} col-span-full flex flex-col gap-3 p-4`}>

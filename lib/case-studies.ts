@@ -13,6 +13,8 @@ export type StudySection = {
   title: string;
   paragraphs: string[];
   media: StudyMedia[];
+  /** Portrait closeups shown two-up after the wide boards. */
+  pairs?: StudyMedia[][];
 };
 
 export type CaseStudy = {
@@ -532,6 +534,162 @@ export const caseStudies: Record<string, CaseStudy> = {
             width: 3840,
             height: 2160,
             alt: "Business cards in Jump Cut pink, Black Leader, Splice Red, and Raw Stock.",
+          },
+        ],
+      },
+    ],
+  },
+  "patikana-farm": {
+    slug: "patikana-farm",
+    eyebrow: "Product",
+    title: "Patikana Farm — Direct Farm-to-Shop Marketplace",
+    subtitle: "Farm to shop, direct. Made in Kenya for Kenyan farmers — zero brokers, M-Pesa escrow, and dawn-harvested delivery tracking.",
+    description:
+      "A farm-to-shop app for Kenya. Shops order from verified farmers, pay by M-Pesa into escrow, and release the payment on delivery.",
+    meta: [
+      { label: "Role", value: "Lead Product Designer" },
+      { label: "Scope", value: "iOS & Android Product · Escrow Checkout · Live Logistics" },
+      { label: "Flows", value: "18 Screens · 6 End-to-End Flows" },
+      { label: "Market", value: "Kenya (+254 · M-Pesa)" },
+    ],
+    numbers: [
+      { value: "6", detail: "Flows, from onboarding through the escrow payout" },
+      { value: "0", detail: "Brokers between a verified farmer and a neighborhood shop" },
+      { value: "1", unit: "%", detail: "Service fee, shown on the ticket. M-Pesa holds the payment until delivery" },
+      { value: "2", detail: "Roles in one app: Farmer and Shop. Either can be switched later" },
+    ],
+    hero: {
+      kind: "image",
+      src: "/case-studies/patikana-farm/01-onboarding-story.webp",
+      width: 3200,
+      height: 2120,
+      alt: "Patikana Farm onboarding. Splash, a Limuru harvest, and Mama Zawadi with plantain in Kakamega.",
+    },
+    heroNote:
+      "Onboarding. Farm to shop, direct. The splash says it was made in Kenya for Kenyan farmers, and the story puts a verified face on the harvest.",
+    sections: [
+      {
+        id: "context",
+        label: "01 Context & Problem",
+        title: "The crate changes hands too many times",
+        paragraphs: [
+          "A neighborhood shop buying fresh produce in Kenya still sits at the end of a chain. Brokers sit between the farm and the counter. Prices move, and the harvest date is something you are told, not something you can see.",
+          "The farmer waits on the other side of that chain. Patikana Farm is the direct line: a shop orders from a named farm, pays into escrow, and the payment moves only when the delivery is confirmed.",
+        ],
+        media: [],
+      },
+      {
+        id: "onboarding",
+        label: "02 Onboarding & Roles",
+        title: "A face, a county, then a role",
+        paragraphs: [
+          "The story opens on the people. Wanjiru in Limuru has 40 kg of carrots ready. Mama Zawadi grows plantain in Kakamega, and the screen says every farmer is verified. The shop sees the hands and the county before it sees a catalog.",
+          "Then the app asks who you are. I’m a farmer, or I run a shop. A shop is set up on a +254 M-Pesa number, confirmed with a 4-digit SMS code. The same app holds both roles, and the choice can be changed later.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/patikana-farm/02-role-verification.webp",
+            width: 3200,
+            height: 2120,
+            alt: "Role picker for farmer or shop, shop setup on a +254 M-Pesa number, and a 4-digit SMS code.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/patikana-farm/07-detail-farmer-trust.webp",
+              width: 780,
+              height: 1688,
+              alt: "Mama Zawadi, plantain in Kakamega, on the screen Know the hands that grow your stock.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/patikana-farm/08-detail-role-picker.webp",
+              width: 780,
+              height: 1688,
+              alt: "Fair prices, paid on delivery. Choose I’m a farmer or I run a shop.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "discovery",
+        label: "03 Discovery & Profiles",
+        title: "Farms near the shop, with a harvest date",
+        paragraphs: [
+          "Home opens with distance. 32 farms near you have fresh stock, within 30 km in Kiambu. Produce is listed by crop, and each farm shows how far it is. Wanjiru’s Farm is 12 km away in Limuru. Amina’s Greenhouse is 8 km.",
+          "A profile is the trust screen. Wanjiru Kamau is verified: 4.9 from 86 shop orders, 6 years farming, deliveries on Tue · Fri. This week’s harvest is priced in the unit you buy: carrots at KES 60/kg, tomatoes at KES 3,200 a crate, eggs at KES 420 a tray. The order starts from what is actually ready.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/patikana-farm/03-discovery-profile.webp",
+            width: 3200,
+            height: 2120,
+            alt: "Home with 32 farms nearby, find-farmers search, and Wanjiru Kamau’s profile in Limuru, Kiambu.",
+          },
+        ],
+        pairs: [
+          [
+            {
+              kind: "image",
+              src: "/case-studies/patikana-farm/09-detail-farmer-profile.webp",
+              width: 780,
+              height: 1688,
+              alt: "Wanjiru Kamau’s profile. 4.9 rating, 86 shop orders, 6 years farming, deliveries Tue · Fri.",
+            },
+            {
+              kind: "image",
+              src: "/case-studies/patikana-farm/10-detail-connection-order.webp",
+              width: 780,
+              height: 1688,
+              alt: "You’re connected. Order builder for carrots, tomatoes, eggs, and avocados.",
+            },
+          ],
+        ],
+      },
+      {
+        id: "checkout",
+        label: "04 Chat & Escrow",
+        title: "Agree the dawn harvest, then hold the money",
+        paragraphs: [
+          "Once a shop connects, the order is built from this week’s harvest: 40 kg of carrots, 2 crates of tomatoes, 10 trays of eggs. The chat is the negotiation. The shop asks if Tuesday works. Wanjiru answers that she will harvest at dawn and deliver before 10 AM. The same thread carries an order draft for 3 items, KES 13,000, delivery Tue, Oct 20.",
+          "Checkout totals KES 13,580.00. The lines are on the ticket: produce, KES 450 for 12 km, and a service fee of 1% (KES 130). Pay with an M-Pesa STK push, a debit card, or pay on delivery. The app holds the payment and releases it to Wanjiru only after the shop confirms. The prompt says check your phone: PATIKANAFARM, KES 13,580, to +254 712 345 480. When the PIN is in, the receipt is Payment secured, order #PF-2041, M-Pesa ref SJK7Q2M4XP.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/patikana-farm/04-connect-chat-checkout.webp",
+            width: 3200,
+            height: 2120,
+            alt: "Connected order builder, farmer chat with an inline order draft, and checkout at KES 13,580.00.",
+          },
+          {
+            kind: "image",
+            src: "/case-studies/patikana-farm/05-mpesa-escrow-tracking.webp",
+            width: 3200,
+            height: 2120,
+            alt: "M-Pesa prompt for KES 13,580, payment secured receipt #PF-2041, and a live map arriving 9:55 AM.",
+          },
+        ],
+      },
+      {
+        id: "delivery",
+        label: "05 Delivery & Release",
+        title: "Five stages, then the split",
+        paragraphs: [
+          "The map runs from Wanjiru’s Farm to Anzar Fresh Mart. Order #PF-2041 is 4 km out, arriving 9:55 AM, with driver David Mwangi in pickup KDA 482Q. The timeline has five stages: payment secured, Wanjiru confirmed, harvested and packed, out for delivery, delivered.",
+          "When the shop confirms, one button releases the escrow. KES 13,000 goes to Wanjiru. KES 450 goes to David for the delivery. The rating stays on the harvest — fresh produce, on time, well packed, fair price — and home returns to the farms that still have stock this week.",
+        ],
+        media: [
+          {
+            kind: "image",
+            src: "/case-studies/patikana-farm/06-delivery-release.webp",
+            width: 3200,
+            height: 2120,
+            alt: "Live delivery timeline, a rating that releases KES 13,000 to the farmer and KES 450 to the driver, and the home loop.",
           },
         ],
       },

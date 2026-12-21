@@ -109,6 +109,13 @@ export function EditorialStudy({
               {section.media.map((media) => (
                 <Frame key={media.src} media={media} />
               ))}
+              {section.pairs?.map((pair) => (
+                <div key={pair[0].src} className="grid min-w-0 grid-cols-2 gap-3">
+                  {pair.map((media) => (
+                    <Frame key={media.src} media={media} />
+                  ))}
+                </div>
+              ))}
             </div>
           </section>
         ))}

@@ -492,10 +492,7 @@ body {
   }
 }
 
-/* Cursor-following hero tooltip. Position is set with translate3d; only opacity fades. */
-.hero-cursor-tip {
-  opacity: 0;
-}
+/* Cursor-following hero tooltip. The shell only positions; the pills fade. */
 .hero-cursor-tip-inner {
   display: flex;
   gap: 0.375rem;

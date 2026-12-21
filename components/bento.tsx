@@ -1,3 +1,4 @@
+import { KitabuShot } from "./kitabu-shot";
 import { MediaBox } from "./media-box";
 import { Label, cardBase } from "./ui";
 
@@ -14,7 +15,7 @@ const spanClass: Record<Span, string> = {
 type MediaCard = { span: Span; category: string; title: string };
 
 const mediaCards: MediaCard[] = [
-  { span: "feature", category: "UI shot", title: "Feature UI shot (dummy)" },
+  { span: "feature", category: "UI shot", title: "Kitabu Project" },
   { span: "tall", category: "Editorial / print", title: "Builders Space Magazine (placeholder)" },
   { span: "square", category: "Process", title: "Process sketch (dummy)" },
   { span: "square", category: "Merch", title: "RenderCon Kenya shirt (placeholder)" },
@@ -56,7 +57,9 @@ export function Bento() {
 
   return (
     <div className="grid grid-flow-dense auto-rows-[124px] grid-cols-2 gap-3 md:auto-rows-[140px] md:grid-cols-3 lg:auto-rows-[156px] lg:grid-cols-4 lg:gap-4">
-      <MediaTile c={feature} />
+      <article className={`${card} ${spanClass[feature.span]}`}>
+        <KitabuShot />
+      </article>
       <MediaTile c={magazine} />
 
       <MediaTile c={sketch} />

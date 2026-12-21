@@ -1,3 +1,5 @@
+import { researchStudies } from "./research-studies";
+
 export type StudyMedia = {
   kind: "image" | "video";
   src: string;
@@ -30,6 +32,8 @@ export type CaseStudy = {
   subtitle?: string;
   /** Square companions shown beside the hero, two-up. */
   heroPair?: StudyMedia[];
+  /** Optional external reference link (e.g. companion Figma file). */
+  externalLink?: { label: string; href: string };
   sections: StudySection[];
 };
 
@@ -1415,4 +1419,5 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+  ...researchStudies,
 };

@@ -38,10 +38,12 @@ export function EditorialStudy({
   study,
   nextHref,
   nextTitle,
+  nextLabel = "Next project",
 }: {
   study: CaseStudy;
   nextHref: string;
   nextTitle: string;
+  nextLabel?: string;
 }) {
   const toc = study.sections.map((section) => ({ id: section.id, label: section.label }));
 
@@ -120,13 +122,31 @@ export function EditorialStudy({
           </section>
         ))}
 
-        <nav aria-label="Next project">
+        {study.externalLink ? (
+          <a
+            href={study.externalLink.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${cardBase} ${cardHover} pressable flex min-w-0 items-center justify-between gap-3 p-4 md:p-5`}
+          >
+            <span className="flex min-w-0 flex-col">
+              <span className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">Companion file</span>
+              <span className="truncate text-base font-semibold text-fg">{study.externalLink.label}</span>
+            </span>
+            <span aria-hidden="true" className="shrink-0 text-fg">
+              ↗
+            </span>
+            <span className="sr-only">Opens in a new tab</span>
+          </a>
+        ) : null}
+
+        <nav aria-label={nextLabel}>
           <CaseStudyLink
             href={nextHref}
             className={`${cardBase} ${cardHover} pressable flex min-w-0 items-center justify-between gap-3 p-4 md:p-5`}
           >
             <span className="flex min-w-0 flex-col">
-              <span className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">Next project</span>
+              <span className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{nextLabel}</span>
               <span className="truncate text-base font-semibold text-fg">{nextTitle}</span>
             </span>
             <span aria-hidden="true" className="shrink-0 text-fg">

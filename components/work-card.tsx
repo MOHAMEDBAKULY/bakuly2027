@@ -106,20 +106,36 @@ export function PreviewCard({
   );
 }
 
-export function WorkRow({ work }: { work: Work }) {
+export function WorkRow({ work, cover }: { work: Work; cover?: FlagshipCover }) {
   return (
-    <li>
+    <li className="min-w-0">
       <CaseStudyLink
         href={`/work/${work.slug}`}
-        className="card-hover pressable grid min-w-0 grid-cols-[72px_minmax(0,1fr)] items-center gap-3 rounded-xl p-2 sm:grid-cols-[96px_minmax(0,1fr)_auto]"
+        className="card-hover pressable grid min-w-0 grid-cols-[96px_minmax(0,1fr)] items-center gap-3 rounded-xl p-2 sm:grid-cols-[120px_minmax(0,1fr)_auto]"
       >
-        <MediaBox label="Thumb" ratio="4/3" className="rounded-lg shrink-0" />
+        {cover ? (
+          <div
+            className="relative aspect-video w-full shrink-0 overflow-hidden rounded-lg border border-line"
+            style={{ background: cover.background }}
+          >
+            <ShimmerImage
+              src={cover.src}
+              alt={cover.alt}
+              width={cover.width}
+              height={cover.height}
+              loading="lazy"
+              className="absolute inset-0 z-[1] h-full w-full object-cover"
+            />
+          </div>
+        ) : (
+          <MediaBox label="Thumb" ratio="16/9" className="rounded-lg shrink-0" />
+        )}
         <div className="min-w-0">
           <p className="font-mono text-2xs text-micro">{kindLabel[work.kind]}</p>
           <h3 className="truncate text-base font-semibold text-fg">{work.title}</h3>
           <p className="truncate text-sm text-label">{work.outcome}</p>
         </div>
-        <div className="col-span-2 flex min-w-0 flex-wrap gap-1.5 sm:col-span-1 sm:shrink-0">
+        <div className="col-span-2 flex min-w-0 flex-nowrap gap-1.5 sm:col-span-1 sm:shrink-0">
           <Tag>{work.role}</Tag>
           <Tag>{work.year}</Tag>
         </div>

@@ -443,6 +443,29 @@ body {
   }
 }
 
+/* Polar Light Veil overlay. Fixed, so mounting it cannot shift page layout. */
+.polar-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.polar-veil-fallback {
+  --veil-progress: 0;
+  background:
+    linear-gradient(
+      123deg,
+      rgb(8 12 16 / 0) 0%,
+      rgb(8 12 16 / 0.92) calc(var(--veil-progress) * 140% - 28%),
+      rgb(18 62 70 / 0.88) calc(var(--veil-progress) * 140% - 16%),
+      rgb(8 12 16 / 0.94) calc(var(--veil-progress) * 140% - 4%),
+      rgb(8 12 16 / 0) calc(var(--veil-progress) * 140% + 10%)
+    );
+}
+
 .skip-link:not(:focus) {
   position: absolute;
   width: 1px;

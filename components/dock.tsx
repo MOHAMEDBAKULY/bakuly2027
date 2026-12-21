@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSiteView, type SiteView } from "./view-state";
 
 const pill = "dock-pill pointer-events-auto flex items-center gap-1 rounded-full p-0.5";
 const textLink = "inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium";
@@ -20,32 +21,59 @@ const icon = {
   "aria-hidden": true,
 } as const;
 
-/** Floating primary nav. Dashboard is current on /, Work on /work/*; /cv marks neither. */
+function originFrom(event: React.MouseEvent<HTMLElement>) {
+  return { x: event.clientX, y: event.clientY };
+}
+
+/** Floating primary nav. Dashboard, Work, Playground, and Home share the Polar Light Veil. */
 export function Dock() {
   const path = usePathname();
+  const { view, go } = useSiteView();
   const onHome = path === "/";
-  const onWork = path.startsWith("/work/");
+  const onWorkRoute = path.startsWith("/work/");
+
+  const activate = (next: SiteView) => (event: React.MouseEvent<HTMLElement>) => {
+    if (!onHome) return;
+    event.preventDefault();
+    go(next, originFrom(event));
+  };
 
   return (
     <nav
       aria-label="Primary"
-      className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center gap-2 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+      className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
     >
       <ul className={pill}>
         <li>
-          <Link href="/#top" aria-current={onHome ? "page" : undefined} className={`${textLink} ${state(onHome)}`}>
+          <Link
+            href="/"
+            aria-current={onHome && view === "dashboard" ? "page" : undefined}
+            className={`${textLink} ${state(onHome && view === "dashboard")}`}
+            onClick={activate("dashboard")}
+          >
             Dashboard
           </Link>
         </li>
         <li>
-          <Link href="/#work" aria-current={onWork ? "page" : undefined} className={`${textLink} ${state(onWork)}`}>
+          <Link
+            href="/#work"
+            aria-current={(onHome && view === "work") || onWorkRoute ? "page" : undefined}
+            className={`${textLink} ${state((onHome && view === "work") || onWorkRoute)}`}
+            onClick={activate("work")}
+          >
             Work
           </Link>
         </li>
       </ul>
       <ul className={pill}>
         <li>
-          <Link href="/#desk" aria-label="Playground" className={`${iconLink} ${state(false)}`}>
+          <Link
+            href="/#playground"
+            aria-label="Playground"
+            aria-current={onHome && view === "playground" ? "page" : undefined}
+            className={`${iconLink} ${state(onHome && view === "playground")}`}
+            onClick={activate("playground")}
+          >
             <svg {...icon}>
               <rect x="3" y="3" width="7" height="7" rx="1.5" />
               <rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -58,7 +86,12 @@ export function Dock() {
           </Link>
         </li>
         <li>
-          <Link href="/" aria-label="Home" className={`${iconLink} ${state(false)}`}>
+          <Link
+            href="/"
+            aria-label="Home"
+            className={`${iconLink} ${state(false)}`}
+            onClick={activate("dashboard")}
+          >
             <svg {...icon}>
               <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
             </svg>

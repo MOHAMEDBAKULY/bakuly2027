@@ -1,0 +1,36 @@
+import { experiments } from "@/lib/content";
+import { cardBase, cardHover } from "./ui";
+
+export function PlaygroundView() {
+  return (
+    <section aria-labelledby="playground-title" className="pb-8 pt-4 md:pt-6">
+      <div className="mb-3 flex items-center gap-3 lg:mb-4">
+        <h1 id="playground-title" className="text-lg font-semibold text-fg md:text-xl">
+          Playground
+        </h1>
+        <span className="h-px flex-1 bg-line" aria-hidden="true" />
+      </div>
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 lg:gap-4">
+        {experiments.map((experiment) => (
+          <li key={experiment.name}>
+            <a
+              href={experiment.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${cardBase} ${cardHover} flex min-h-[148px] flex-col justify-between gap-6 p-4`}
+            >
+              <span className="flex items-center justify-between gap-3">
+                <span className="text-base font-semibold text-fg">{experiment.name}</span>
+                <span aria-hidden="true" className="text-micro">
+                  ↗
+                </span>
+              </span>
+              <span className="font-mono text-2xs text-label">{experiment.status}</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

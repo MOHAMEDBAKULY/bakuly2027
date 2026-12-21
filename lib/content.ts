@@ -39,7 +39,7 @@ export const works: Work[] = [
   { slug: "audread-visuals", kind: "visual", title: "Audread", outcome: "Dummy: listening-first reading UI", role: "Design + build", year: "2025" },
   { slug: "kahawani", kind: "case-study", title: "Kahawani — Mombasa Coffee Brand", outcome: "Coastal coffee identity: emblems, packaging, signage, menu, and merch", role: "Brand Identity", year: "Mombasa" },
   { slug: "savannah-pay", kind: "case-study", title: "Savannah Pay — Mobile Money & Credit", outcome: "Kenyan mobile wallet for payments, micro-loans, and budgeting", role: "Product Design", year: "Kenya" },
-  { slug: "case-study-03", kind: "case-study", title: "Case study 03 (dummy)", outcome: "Dummy one-line outcome", role: "Design + code", year: "2024" },
+  { slug: "myoneapp-redesign", kind: "case-study", title: "MyOneApp (M-PESA) Redesign", outcome: "Home redesigned after a 22-pin audit: swipeable wallet cards, Frequents under the balance, 1-tap Repeat", role: "Product Redesign", year: "M-PESA" },
   { slug: "audread-ux-audit", kind: "research", title: "Audread UX/UI Audit", outcome: "24 issues across 140 phone screenshots · 1.89 GB RAM peak · 13-week redesign roadmap", role: "UX/UI Audit", year: "Nov 2026" },
   { slug: "ecitizen-ux-audit", kind: "research", title: "eCitizen Login / Notice of Marriage UX/UI Audit", outcome: "16 findings across 6 pre-form screens · redesigned from 6 steps down to 3", role: "UX/UI Audit", year: "Dec 2026" },
   { slug: "fotoally-ux-audit", kind: "research", title: "Fotoally UX/UI Audit", outcome: "27 findings (4 P0, 15 P1, 8 P2) across 323 frames · M-PESA STK & handoff readiness", role: "UX/UI Audit", year: "Nov 2026" },
@@ -203,6 +203,13 @@ export const studyCovers: Record<string, FlagshipCover> = {
     width: 1400,
     height: 933,
     background: "#FFF1D6",
+  },
+  "myoneapp-redesign": {
+    src: "/case-studies/myoneapp-redesign/00-cover.webp",
+    alt: "Redesigned MyOneApp home with dark M-PESA and Airtime wallet cards above Frequents and Do it again",
+    width: 1600,
+    height: 900,
+    background: "#EBEBEB",
   },
   "audread-ux-audit": {
     src: "/research/audread/01-cover.webp",

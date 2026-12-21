@@ -1,12 +1,31 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useRef } from "react";
+import { useEffect, useReducer, useRef, type ComponentType } from "react";
 import { Intro } from "./intro";
 import { useSiteView } from "./view-state";
+// Code-split views, but cached once loaded so they render synchronously on first mount.
+// next/dynamic always shows its (empty) fallback for a frame or more on first mount, which
+// left the first blast into Work revealing a blank canvas for ~300ms.
+let WorkLoaded: ComponentType | null = null;
+let PlaygroundLoaded: ComponentType | null = null;
+const loadWork = () => import("./work-view").then((m) => (WorkLoaded = m.WorkView));
+const loadPlayground = () => import("./playground-view").then((m) => (PlaygroundLoaded = m.PlaygroundView));
 
-const WorkView = dynamic(() => import("./work-view").then((m) => m.WorkView), { ssr: false });
-const PlaygroundView = dynamic(() => import("./playground-view").then((m) => m.PlaygroundView), { ssr: false });
+function WorkView() {
+  const [, rerender] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!WorkLoaded) void loadWork().then(rerender);
+  }, []);
+  return WorkLoaded ? <WorkLoaded /> : null;
+}
+
+function PlaygroundView() {
+  const [, rerender] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!PlaygroundLoaded) void loadPlayground().then(rerender);
+  }, []);
+  return PlaygroundLoaded ? <PlaygroundLoaded /> : null;
+}
 
 const SWITCH_DELTA = 50;
 
@@ -21,6 +40,22 @@ export function SiteViews() {
   const transitioningRef = useRef(transitioning);
   viewRef.current = view;
   transitioningRef.current = transitioning;
+
+  // Warm the lazily loaded views while the browser is idle, so the first blast into
+  // Work or Playground reveals real content instead of an empty canvas.
+  useEffect(() => {
+    const warm = () => {
+      void loadWork();
+      void loadPlayground();
+    };
+    const idle = window.requestIdleCallback;
+    if (idle) {
+      const id = idle(warm, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(warm, 1200);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     let wheelDelta = 0;

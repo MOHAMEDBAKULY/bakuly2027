@@ -686,28 +686,143 @@ body {
   }
 }
 
-/* Energy Halo Blast overlays. Fixed, so mounting them cannot shift page layout. */
-.halo-blast-old {
+/* Energy Halo Blast: circular reveal of the new screen (View Transitions snapshots, GPU composited). */
+html.halo-vt::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+html.halo-vt::view-transition-new(root) {
+  animation: halo-reveal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 2;
+  mix-blend-mode: normal;
+}
+html.halo-vt::view-transition-group(root) {
+  animation-duration: 480ms;
+}
+html.halo-vt::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+@keyframes halo-reveal {
+  from {
+    clip-path: circle(0px at var(--halo-x) var(--halo-y));
+  }
+  to {
+    clip-path: circle(var(--halo-r) at var(--halo-x) var(--halo-y));
+  }
+}
+
+/* Fallback only: frozen clone of the old screen with a clip-path hole. */
+.halo-old {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 45;
   overflow: hidden;
   pointer-events: none;
   background: var(--color-canvas);
 }
-.halo-blast-clone {
+.halo-clone {
   position: absolute;
   left: 0;
   width: 100%;
   margin: 0;
 }
-.halo-blast {
+
+/* Soft ripple rings, in the top layer so they sit above the transition snapshots. */
+.halo-ripple {
   position: fixed;
-  inset: 0;
-  z-index: 31;
-  width: 100%;
-  height: 100dvh;
+  inset: auto;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
   pointer-events: none;
+}
+.halo-ripple > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--halo-d);
+  height: var(--halo-d);
+  margin: calc(var(--halo-d) / -2) 0 0 calc(var(--halo-d) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.halo-glow {
+  background: radial-gradient(circle, rgb(176 204 255 / 0.16) 0%, rgb(140 176 255 / 0.06) 30%, transparent 62%);
+  animation: halo-glow 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.halo-ring {
+  background: radial-gradient(
+    circle closest-side,
+    transparent 84%,
+    rgb(150 184 255 / 0.04) 90%,
+    rgb(206 222 255 / 0.22) 96%,
+    rgb(150 184 255 / 0.05) 98.6%,
+    transparent 100%
+  );
+  animation: halo-wave 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.halo-ring-2 {
+  background: radial-gradient(
+    circle closest-side,
+    transparent 86%,
+    rgb(150 184 255 / 0.03) 92%,
+    rgb(190 210 255 / 0.11) 96.5%,
+    transparent 100%
+  );
+  animation-duration: 530ms;
+  animation-delay: 36ms;
+}
+.halo-ring-3 {
+  background: radial-gradient(
+    circle closest-side,
+    transparent 88%,
+    rgb(150 184 255 / 0.02) 93%,
+    rgb(190 210 255 / 0.06) 97%,
+    transparent 100%
+  );
+  animation-duration: 570ms;
+  animation-delay: 72ms;
+}
+@keyframes halo-wave {
+  0% {
+    transform: scale(var(--halo-s0, 0.02));
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes halo-glow {
+  0% {
+    transform: scale(0.03);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.36);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .halo-ripple,
+  .halo-old {
+    display: none;
+  }
 }
 
 /* Fixed offline banner. Hidden state stays out of flow and off the pointer. */

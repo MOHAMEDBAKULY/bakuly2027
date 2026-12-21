@@ -18,7 +18,6 @@ export function MediaBox({
 }: {
   label: string;
   ratio?: Ratio;
-  /** No border or radius of its own: the parent card is the frame. */
   bare?: boolean;
   className?: string;
 }) {
@@ -26,7 +25,7 @@ export function MediaBox({
     <div
       className={`${ratioClass[ratio]} relative w-full overflow-hidden bg-inner print-plain ${bare ? "" : "rounded-xl border border-line"} ${className}`}
       role="img"
-      aria-label={`Wireframe placeholder: ${label}`}
+      aria-label={`Preview placeholder: ${label}`}
     >
       <svg className="absolute inset-0 h-full w-full text-line" aria-hidden="true" preserveAspectRatio="none">
         <line x1="0" y1="0" x2="100%" y2="100%" stroke="currentColor" />

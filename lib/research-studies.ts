@@ -5,10 +5,9 @@ const slide = { width: 1600, height: 900 } as const;
 export const researchStudies: Record<string, CaseStudy> = {
   "audread-ux-audit": {
     slug: "audread-ux-audit",
-    eyebrow: "UX/UI Research · Audit & Redesign",
+    eyebrow: "UX/UI Audit",
     title: "Audread — KCSE Learning App UX/UI Audit",
-    subtitle:
-      "Making Kenya's KCSE learning app work for Form 4 learners on shared, low-end phones — offline, and in their languages.",
+    subtitle: "UX/UI audit for Form 4 learners on shared, low-end phones.",
     description:
       "Live adb teardown of Audread 1.2.9 on a Samsung Galaxy A15, 4 Appetize emulators, and labs.neurollect.africa. 24 issues audited across 140 on-device screenshots.",
     meta: [
@@ -29,8 +28,7 @@ export const researchStudies: Record<string, CaseStudy> = {
       ...slide,
       alt: "Audread UX/UI Case Study and Redesign cover showing the Home and Learn screens on mobile.",
     },
-    heroNote:
-      "Prepared for Neurollect in November 2026. Live adb testing ran on a Samsung Galaxy A15 (Helio G99, 6 GB RAM, Android 16) across every tab, a full lesson, books, past papers, 3D models, shorts, a virtual lab, AI chat, and offline toggles.",
+    heroNote: "Live adb audit on a Samsung Galaxy A15 for Neurollect (Nov 2026).",
     sections: [
       {
         id: "verdict",
@@ -192,10 +190,9 @@ export const researchStudies: Record<string, CaseStudy> = {
 
   "ecitizen-ux-audit": {
     slug: "ecitizen-ux-audit",
-    eyebrow: "UX/UI Research · Public Sector Audit",
+    eyebrow: "UX/UI Audit",
     title: "eCitizen Login & Notice of Marriage — UX/UI Audit",
-    subtitle:
-      "Six screens to reach the notice of marriage form on the Office of the Attorney General (OAG) portal — and five of them are about signing in.",
+    subtitle: "Six-screen login and handoff audit for the eCitizen / OAG marriage flow.",
     description:
       "Desktop walkthrough audit of the eCitizen to OAG Notice of Marriage sign-in journey. 16 findings across 6 screens, redesigned from six steps down to three.",
     meta: [
@@ -216,8 +213,7 @@ export const researchStudies: Record<string, CaseStudy> = {
       ...slide,
       alt: "eCitizen notice of marriage UX/UI audit cover featuring Screen 5 OAG portal login with findings 10 to 13 pinned.",
     },
-    heroNote:
-      "Prepared in December 2026 as a Dentsu UX exercise. Covers screens 1–6 from the eCitizen homepage tile through One Login, OTP verification, OAG portal login, and consent to sign in. Screens 7–10 (form, uploads, payment, receipt) are explicitly marked out of scope for this pass.",
+    heroNote: "Dentsu UX exercise (Dec 2026): screens 1–6 from homepage tile to OAG consent.",
     sections: [
       {
         id: "verdict",
@@ -381,10 +377,9 @@ export const researchStudies: Record<string, CaseStudy> = {
 
   "fotoally-ux-audit": {
     slug: "fotoally-ux-audit",
-    eyebrow: "UX/UI Research · Marketplace Audit",
+    eyebrow: "UX/UI Audit",
     title: "Fotoally — Creative Marketplace UX/UI Audit",
-    subtitle:
-      "Journeys, wallet safety, and handoff readiness of the 'Ready files' design for a Kenyan creative marketplace.",
+    subtitle: "Journey, wallet safety, and build-readiness audit of Fotoally.",
     description:
       "Full Figma audit of Fotoally across 68 sections, ~150 desktop frames, and 173 mobile frames. 27 findings (4 P0, 15 P1, 8 P2) benchmarked against M-PESA.",
     meta: [
@@ -405,8 +400,7 @@ export const researchStudies: Record<string, CaseStudy> = {
       ...slide,
       alt: "Fotoally UX/UI Audit cover dated 23 Nov 2026 showing the Creative Home desktop screen and scope metrics.",
     },
-    heroNote:
-      "Audited on 23 November 2026 against Fotoally's 'Ready files' Figma workspace. Both marketplace sides are designed end to end and withdraw already covers 6 failure states, but four P0 blockers make the file unsafe to build as-is.",
+    heroNote: "Figma handoff audit (Nov 2026): complete flows, four P0 build blockers.",
     sections: [
       {
         id: "verdict",
@@ -568,10 +562,9 @@ export const researchStudies: Record<string, CaseStudy> = {
 
   "mpesa-ux-audit": {
     slug: "mpesa-ux-audit",
-    eyebrow: "UX/UI Research · Live App Teardown",
+    eyebrow: "UX/UI Audit",
     title: "MyOneApp (M-PESA) — Live UX/UI Audit",
-    subtitle:
-      "A live-app teardown of Safaricom's My OneApp (M-PESA) v5.3.1 on a Samsung Galaxy A15. Where everyday money tasks work, and where people get lost.",
+    subtitle: "Live teardown of Safaricom My OneApp (M-PESA) v5.3.1.",
     description:
       "Live adb teardown of Safaricom My OneApp v5.3.1 on Galaxy A15: 52 UI-hierarchy dumps, 42 on-phone screenshots, 18 findings (7 Major, 8 Moderate, 3 Minor), Accessibility grade D.",
     meta: [
@@ -592,8 +585,7 @@ export const researchStudies: Record<string, CaseStudy> = {
       ...slide,
       alt: "M-PESA UX/UI Audit cover showing Safaricom My OneApp v5.3.1 home and services screens on Samsung Galaxy A15.",
     },
-    heroNote:
-      "Live-app teardown of Safaricom My OneApp v5.3.1 on a Samsung Galaxy A15 in November 2026. Note: slide 11 of 16 (F9–F11) was omitted from this export; all 15 exported slides and the companion Figma redesign file are included.",
+    heroNote: "Live teardown on Galaxy A15 (Nov 2026). 15 exported slides (slide 11 omitted) + Figma file.",
     externalLink: {
       label: "View M-PESA redesign in Figma",
       href: "https://www.figma.com/design/qGsKq5x5lEugHNSmLWG9vk",

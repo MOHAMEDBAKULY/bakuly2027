@@ -2,7 +2,7 @@
 
 Mohamed Bakuly's 2027 portfolio website.
 
-Stack: Next.js (App Router, statically prerendered), TypeScript, Tailwind CSS. Currently a monochrome wireframe with dummy content.
+Stack: Next.js (App Router, statically prerendered), TypeScript, Tailwind CSS.
 
 ```sh
 npm install

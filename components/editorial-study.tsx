@@ -27,6 +27,7 @@ function Frame({ media, priority = false }: { media: StudyMedia; priority?: bool
           height={media.height}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
+          defer={!priority}
           className="absolute inset-0 z-[1] h-full w-full object-contain"
         />
       )}
@@ -48,24 +49,26 @@ export function EditorialStudy({
   const toc = study.sections.map((section) => ({ id: section.id, label: section.label }));
 
   return (
-    <article className="pb-16 pt-6 md:pt-10">
+    <article className="pb-16 pt-4 md:pt-8">
       <header className="mx-auto flex max-w-[740px] flex-col items-center text-center">
         <p className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{study.eyebrow}</p>
-        <h1 className="mt-3 max-w-full text-3xl font-semibold tracking-[-0.02em] break-anywhere text-fg md:text-4xl">
+        <h1 className="mt-2 max-w-full text-3xl font-semibold tracking-[-0.02em] break-anywhere text-fg md:text-4xl">
           {study.title}
         </h1>
-        {study.subtitle ? <p className="mt-3 max-w-full text-sm text-body">{study.subtitle}</p> : null}
-        <dl className="mt-5 grid w-full grid-cols-2 gap-3 border-y border-line py-3 text-left sm:grid-cols-4">
+        {study.subtitle ? (
+          <p className="mt-2 max-w-[54ch] text-sm text-label">{study.subtitle}</p>
+        ) : null}
+        <dl className="mt-4 grid w-full grid-cols-2 gap-3 border-y border-line py-2.5 text-left sm:grid-cols-4">
           {study.meta.map((item) => (
             <div key={item.label} className="min-w-0">
               <dt className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{item.label}</dt>
-              <dd className="mt-1 text-sm break-anywhere text-fg tabular-nums">{item.value}</dd>
+              <dd className="mt-0.5 text-sm break-anywhere text-fg tabular-nums">{item.value}</dd>
             </div>
           ))}
         </dl>
-        <dl className="mt-4 grid w-full grid-cols-2 gap-3 text-left">
+        <dl className="mt-3 grid w-full grid-cols-2 gap-3 text-left">
           {study.numbers.map((item) => (
-            <div key={item.detail} className="min-w-0 rounded-2xl border border-line bg-card px-3 py-3">
+            <div key={item.detail} className="min-w-0 rounded-2xl border border-line bg-card px-3 py-2.5">
               <dt className="flex items-baseline gap-1.5 text-fg">
                 <span className="shrink-0 text-2xl font-semibold tracking-[-0.02em] tabular-nums">{item.value}</span>
                 {item.unit ? (
@@ -78,7 +81,7 @@ export function EditorialStudy({
         </dl>
       </header>
 
-      <div className="mx-auto mt-6 max-w-[740px] min-w-0">
+      <div className="mx-auto mt-5 max-w-[740px] min-w-0">
         <Frame media={study.hero} priority={study.hero.kind === "image"} />
         {study.heroPair ? (
           <div className="mt-3 grid min-w-0 grid-cols-2 gap-3">
@@ -87,7 +90,7 @@ export function EditorialStudy({
             ))}
           </div>
         ) : null}
-        <p className="mt-3 text-left text-sm text-body">{study.heroNote}</p>
+        {study.heroNote ? <p className="mt-2.5 text-left text-xs text-label">{study.heroNote}</p> : null}
       </div>
 
       <div className="mx-auto mt-10 flex max-w-[740px] min-w-0 flex-col gap-10">

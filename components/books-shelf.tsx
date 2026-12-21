@@ -15,7 +15,6 @@ const statusColor: Record<(typeof books)[number]["status"], string> = {
   Finished: "text-[#9ca3af]",
 };
 
-/** Reading shelf: 3 books per page; off-page books are inert. */
 export function BooksShelf() {
   const pager = usePager(PAGES);
   const first = pager.page * PER_PAGE + 1;
@@ -57,7 +56,7 @@ export function BooksShelf() {
                       alt=""
                       width={b.width}
                       height={b.height}
-                      loading={i === 0 ? "eager" : "lazy"}
+                      loading="lazy"
                       fallback="silent"
                       className="h-full w-full object-cover"
                     />

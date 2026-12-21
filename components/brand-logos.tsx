@@ -9,7 +9,7 @@ function Group({ copy }: { copy?: boolean }) {
         <li key={b.name} className="marquee-slot">
           <button type="button" className="marquee-logo pressable" aria-label={b.name} tabIndex={copy ? -1 : undefined}>
             <span className="logo-disc">
-              <ShimmerImage src={b.logo} alt="" width={40} height={40} fallback="silent" className="h-full w-full object-cover" />
+              <ShimmerImage src={b.logo} alt="" width={40} height={40} loading="lazy" fallback="silent" className="h-full w-full object-cover" />
             </span>
           </button>
         </li>

@@ -17,7 +17,7 @@ type ViewContextValue = {
 
 const ViewContext = createContext<ViewContextValue | null>(null);
 
-export function viewFromHash(hash: string): SiteView {
+function viewFromHash(hash: string): SiteView {
   const id = hash.replace(/^#/, "");
   if (id === "work") return "work";
   if (id === "playground" || id === "desk") return "playground";

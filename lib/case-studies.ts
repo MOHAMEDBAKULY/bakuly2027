@@ -9,7 +9,7 @@ export type StudyMedia = {
   poster?: string;
 };
 
-export type StudySection = {
+type StudySection = {
   id: string;
   label: string;
   title: string;
@@ -95,8 +95,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       height: 1280,
       alt: "MediVault motion prototype. Hemoglobin counts up to 13.8 g/dL, six months of trend bars draw in, and a provider share ends on Secure link sent.",
     },
-    heroNote:
-      "Motion prototype. Hemoglobin counts from 0 to 13.8 g/dL, six months of bars draw in, and the share closes on Secure link sent.",
+    heroNote: "Motion prototype: lab result readout, 6-month trend, and secure link share.",
     sections: [
       {
         id: "problem",
@@ -229,8 +228,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       height: 2360,
       alt: "TijaraHub overview. Portfolio value, buying power labeled as equity minus margin, a four-class allocation, and the London–New York overlap in East Africa Time.",
     },
-    heroNote:
-      "Overview. Portfolio value sits apart from buying power, allocation is four classes, and the London–New York overlap is counted in East Africa Time.",
+    heroNote: "Overview: portfolio value, buying power, four asset classes, and EAT market overlap.",
     sections: [
       {
         id: "problem",
@@ -370,7 +368,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "loose-cut",
     eyebrow: "Brand Identity",
     title: "Loose Cut — Podcast Brand Identity",
-    subtitle: "Unfiltered. Uncut. Unmuted. Where the unfinished becomes the story.",
+    subtitle: "Unfiltered podcast identity — guidelines, key visual, and merch.",
     description:
       "A brand system for a Nairobi podcast. A 42-page guidelines book, four color pillars, and the LC mark across merch, social, and print.",
     meta: [
@@ -408,8 +406,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         alt: "Halftone portrait cutting through a giant red LC mark, with the line Where the unfinished becomes the story.",
       },
     ],
-    heroNote:
-      "Guidelines cover, then the mic lockup and the halftone key visual. The poster line is “Where the unfinished becomes the story.”",
+    heroNote: "Guidelines cover, mic lockup, and halftone key visual.",
     sections: [
       {
         id: "voice",
@@ -547,7 +544,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "patikana-farm",
     eyebrow: "Product",
     title: "Patikana Farm — Direct Farm-to-Shop Marketplace",
-    subtitle: "Farm to shop, direct. Made in Kenya for Kenyan farmers — zero brokers, M-Pesa escrow, and dawn-harvested delivery tracking.",
+    subtitle: "Direct farm-to-shop marketplace with M-Pesa escrow and live delivery.",
     description:
       "A farm-to-shop app for Kenya. Shops order from verified farmers, pay by M-Pesa into escrow, and release the payment on delivery.",
     meta: [
@@ -569,8 +566,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       height: 2120,
       alt: "Patikana Farm onboarding. Splash, a Limuru harvest, and Mama Zawadi with plantain in Kakamega.",
     },
-    heroNote:
-      "Onboarding. Farm to shop, direct. The splash says it was made in Kenya for Kenyan farmers, and the story puts a verified face on the harvest.",
+    heroNote: "Onboarding splash and harvest story.",
     sections: [
       {
         id: "context",
@@ -703,8 +699,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "synthetic-data",
     eyebrow: "Product",
     title: "Synthetic Data — Enterprise AI Training Data Console",
-    subtitle:
-      "License curated synthetic datasets or commission custom runs with eval-backed quality gates, human QA, and SHA-256 provenance.",
+    subtitle: "Enterprise console for licensing and commissioning verified AI datasets.",
     description:
       "An enterprise console for licensing synthetic training data or commissioning a custom run, with eval gates, human review, and SHA-256 provenance.",
     meta: [
@@ -726,8 +721,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       height: 2000,
       alt: "Synthetic Data onboarding. Orange dithered CRT beside step 3 of 5, choosing modalities.",
     },
-    heroNote:
-      "Onboarding, step 3 of 5. Training data built to order: 2.1B rows delivered, 99.2% decontaminated, SOC 2 Type II.",
+    heroNote: "Onboarding step 3: 2.1B rows delivered, 99.2% decontaminated, SOC 2 Type II.",
     sections: [
       {
         id: "overview",
@@ -885,8 +879,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "fitup",
     eyebrow: "Product",
     title: "FitUp — Training, Meals & Calories in One Plan",
-    subtitle:
-      "An adaptive 8-week gym plan built from a two-minute fitness check, paired with Sunday meal prep and one-tap calorie logging.",
+    subtitle: "Adaptive 8-week training, meal prep, and one-tap calorie tracking.",
     description:
       "An 8-week gym plan from a two-minute fitness check, with Sunday meal prep and one-tap calorie logging.",
     meta: [
@@ -908,8 +901,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       height: 2160,
       alt: "FitUp slide 01 of 07. Welcome, today’s home, and cooking mode under the line Training, meals and calories in one plan.",
     },
-    heroNote:
-      "Slide 01 of 07. Welcome, home for the day, and cooking mode. The plan, the meal, and the calories are one product.",
+    heroNote: "Welcome, daily home, and cooking mode in one product.",
     sections: [
       {
         id: "onboarding",
@@ -1048,7 +1040,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "aws-pwani-2026",
     eyebrow: "Event",
     title: "AWS Kenya 2026 — Pwani Edition",
-    subtitle: "Community Day Kenya at Swahili Pot Hub. A stage welcome, a full-day schedule, keynotes, and the countdown to 4 July 2026.",
+    subtitle: "Event identity and campaign for AWS Community Day at Swahili Pot Hub.",
     description:
       "Event graphics for AWS Community Day Kenya, Pwani Edition, at Swahili Pot Hub on 4 July 2026.",
     meta: [
@@ -1224,7 +1216,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "pycon-africa-2026",
     eyebrow: "Event",
     title: "PyCon Africa 2026 — Event Branding",
-    subtitle: "Kampala, 7–11 October 2026, at Speke Resort Munyonyo. Countdown, tickets, badges, keynotes, and the workshop.",
+    subtitle: "Conference branding for PyCon Africa 2026 in Kampala.",
     description:
       "Campaign graphics for PyCon Africa 2026 in Kampala, 7–11 October 2026, at Speke Resort Munyonyo.",
     meta: [

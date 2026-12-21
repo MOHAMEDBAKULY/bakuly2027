@@ -11,12 +11,16 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const CACHE = { "Cache-Control": "private, max-age=300" };
+const RESPONSE_HEADERS = {
+  "Cache-Control": "private, max-age=300",
+  "X-Content-Type-Options": "nosniff",
+  Vary: "x-vercel-ip-city, x-vercel-ip-latitude, x-vercel-ip-longitude",
+};
 
 type Place = { lat: number; lon: number; city: string };
 
 function json(payload: WeatherPayload) {
-  return NextResponse.json(payload, { headers: CACHE });
+  return NextResponse.json(payload, { headers: RESPONSE_HEADERS });
 }
 
 async function reverseCity(lat: number, lon: number): Promise<string | null> {

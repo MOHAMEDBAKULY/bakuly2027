@@ -3,17 +3,12 @@ import { ClockCard, TalksCard } from "./about-cards";
 import { BooksShelf } from "./books-shelf";
 import { BrandLogos } from "./brand-logos";
 import { ContactLinks } from "./contact-links";
+import { HeroCursorTip } from "./hero-cursor-tip";
 import { ParticleText } from "./particle-text";
 import { PhotoSlider } from "./photo-slider";
-import { HeroCursorTip } from "./hero-cursor-tip";
 import { Label, cardBase } from "./ui";
 import { PreviewCard } from "./work-card";
 
-/**
- * Hero. lg+: 12 columns, identity on 4 (intro card, marquee under it at the same width),
- * work-first previews on 8. The right grid's two fr rows absorb the left column's height.
- * Below lg: intro, marquee, then a 2-col preview grid.
- */
 export function Intro() {
   return (
     <section aria-labelledby="identity" className="grid gap-3 pt-4 md:pt-6 lg:grid-cols-12 lg:gap-4">
@@ -91,6 +86,7 @@ export function Intro() {
           tipAction="View Project"
           tipName="Hospital System"
           mediaClass="aspect-[16/10] sm:aspect-[2/1]"
+          priority
           className="col-span-2 lg:col-span-3"
         />
         <PreviewCard

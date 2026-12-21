@@ -13,20 +13,25 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const siteTitle = "Mohamed Bakuly";
+const siteDescription = "Mohamed Bakuly — Brand & Product Designer in Nairobi.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://bakuly2027.vercel.app"),
-  title: "Mohamed Bakuly",
-  description: "Mohamed Bakuly, Brand & Product Designer in Nairobi (wireframe).",
+  title: siteTitle,
+  description: siteDescription,
   icons: {
     icon: [
-      { url: "https://bakuly2027.vercel.app/favicon.ico", sizes: "48x48" },
-      { url: "https://bakuly2027.vercel.app/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
     ],
     apple: [
-      { url: "https://bakuly2027.vercel.app/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
   openGraph: {
+    title: siteTitle,
+    description: siteDescription,
     images: [
       {
         url: "/og-image.jpg",
@@ -38,6 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
     images: ["/og-image.jpg"],
   },
 };

@@ -4,7 +4,7 @@ import { MediaBox } from "./media-box";
 import { ShimmerImage } from "./shimmer-image";
 import { cardBase, cardHover } from "./ui";
 
-export function Tag({ children }: { children: React.ReactNode }) {
+function Tag({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex h-5 items-center rounded-full border border-line bg-inner px-2 font-mono text-2xs text-micro">
       {children}
@@ -33,8 +33,7 @@ export function FlagshipCard({
             alt={cover.alt}
             width={cover.width}
             height={cover.height}
-            loading="eager"
-            fetchPriority="high"
+            loading="lazy"
             className="absolute inset-0 z-[1] h-full w-full object-contain"
           />
         ) : (
@@ -49,7 +48,7 @@ export function FlagshipCard({
   );
 }
 
-export type HeroImage = {
+type HeroImage = {
   src: string;
   alt: string;
   width: number;
@@ -58,10 +57,6 @@ export type HeroImage = {
   background: string;
 };
 
-/**
- * Hero preview: the artwork fills the card. Below lg the card keeps
- * `mediaClass` (an aspect ratio) unless `fill`; from lg every preview fills its grid cell.
- */
 export function PreviewCard({
   work,
   image,
@@ -69,6 +64,7 @@ export function PreviewCard({
   tipName,
   mediaClass = "",
   fill = false,
+  priority = false,
   className = "",
 }: {
   work: Work;
@@ -77,12 +73,13 @@ export function PreviewCard({
   tipName: string;
   mediaClass?: string;
   fill?: boolean;
+  priority?: boolean;
   className?: string;
 }) {
   return (
     <CaseStudyLink
       href={`/work/${work.slug}`}
-      aria-label={`${work.title.replace(" (dummy)", "")} — view project`}
+      aria-label={`${work.title} — view project`}
       data-hero-tip=""
       data-tip-action={tipAction}
       data-tip-name={tipName}
@@ -98,7 +95,7 @@ export function PreviewCard({
           width={image.width}
           height={image.height}
           loading="eager"
-          fetchPriority="high"
+          fetchPriority={priority ? "high" : "auto"}
           className={`hero-shot absolute inset-0 z-[1] h-full w-full ${image.fit}`}
         />
       </span>

@@ -9,21 +9,28 @@ import { cardBase } from "./ui";
 const COUNT = photos.length;
 const AUTO_MS = 2500;
 
-function near(page: number, i: number) {
-  const d = Math.abs(i - page);
-  return d <= 1 || d === COUNT - 1;
-}
-
 export function PhotoSlider({ className = "" }: { className?: string }) {
   const pager = usePager(COUNT);
   const cardRef = useRef<HTMLElement>(null);
   const stepRef = useRef(pager.step);
   stepRef.current = pager.step;
-  const [ready, setReady] = useState(() => new Set([0, 1, COUNT - 1]));
+  const [ready, setReady] = useState(() => new Set([0]));
   const [timer, setTimer] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    if (document.readyState === "complete") {
+      setLoaded(true);
+      return;
+    }
+    const onLoad = () => setLoaded(true);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
+
+  useEffect(() => {
+    if (pager.page === 0) return;
     setReady((prev) => {
       const next = new Set(prev);
       next.add(pager.page);
@@ -93,13 +100,13 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
   }, []);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !loaded) return;
     const id = window.setTimeout(() => {
       stepRef.current("next", "animated");
       setTimer((n) => n + 1);
     }, AUTO_MS);
     return () => window.clearTimeout(id);
-  }, [paused, timer, pager.page]);
+  }, [paused, loaded, timer, pager.page]);
 
   const bump = () => setTimer((n) => n + 1);
   const controls = {
@@ -147,13 +154,13 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
               className="photo relative h-full w-full shrink-0 overflow-hidden rounded-xl bg-inner"
             >
               <div className="photo-media absolute inset-0">
-                {ready.has(i) || near(pager.page, i) ? (
+                {ready.has(i) ? (
                   <ShimmerImage
                     src={photo.src}
                     alt={photo.alt}
                     width={photo.width}
                     height={photo.height}
-                    loading={i === 0 ? "eager" : "lazy"}
+                    loading="lazy"
                     className="absolute inset-0 z-[1] h-full w-full object-cover"
                     style={{ objectPosition: photo.position }}
                   />

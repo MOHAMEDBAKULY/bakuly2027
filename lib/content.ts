@@ -1,4 +1,4 @@
-export type WorkKind = "flagship" | "visual" | "case-study" | "research";
+type WorkKind = "flagship" | "visual" | "case-study" | "research";
 
 export type Work = {
   slug: string;
@@ -52,7 +52,7 @@ export const works: Work[] = [
 const bySlug = (slug: string) => works.find((w) => w.slug === slug)!;
 
 /** Hero previews are their own entries, so they never repeat the 01 Flagship Work cards. */
-export type Showcase = {
+type Showcase = {
   title: string;
   category: string;
   scope: string;

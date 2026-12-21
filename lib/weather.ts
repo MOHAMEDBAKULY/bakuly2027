@@ -70,18 +70,21 @@ export function decodeCity(value: string | null | undefined): string | null {
   if (!value) return null;
   const trimmed = value.trim();
   if (!trimmed) return null;
+  let decoded = trimmed;
   try {
-    return decodeURIComponent(trimmed).slice(0, 80);
+    decoded = decodeURIComponent(trimmed);
   } catch {
-    return trimmed.slice(0, 80);
+    decoded = trimmed;
   }
+  const clean = decoded.replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
+  return clean || null;
 }
 
 export function parseCoord(value: string | null | undefined, min: number, max: number): number | null {
   if (value == null || value === "") return null;
   const n = Number(value);
   if (!Number.isFinite(n) || n < min || n > max) return null;
-  return n;
+  return Math.round(n * 1000) / 1000;
 }
 
 export function formatSunset(iso: string | undefined): string | null {

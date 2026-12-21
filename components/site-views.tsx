@@ -1,10 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import { Intro } from "./intro";
-import { PlaygroundView } from "./playground-view";
 import { useSiteView } from "./view-state";
-import { WorkView } from "./work-view";
+
+const WorkView = dynamic(() => import("./work-view").then((m) => m.WorkView), { ssr: false });
+const PlaygroundView = dynamic(() => import("./playground-view").then((m) => m.PlaygroundView), { ssr: false });
 
 const SWITCH_DELTA = 50;
 

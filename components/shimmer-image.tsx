@@ -1,14 +1,9 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type Phase = "paint" | "wait" | "shown" | "failed";
 
-/**
- * Reserves the parent's box. A calm obsidian sheen sits under the pixels
- * until the file decodes, then fades in. Broken files keep the box and drop
- * the browser's broken-image icon.
- */
 export function ShimmerImage({
   src,
   alt,
@@ -20,6 +15,7 @@ export function ShimmerImage({
   decoding = "async",
   fetchPriority,
   fallback = "label",
+  defer = false,
 }: {
   src: string;
   alt: string;
@@ -31,24 +27,48 @@ export function ShimmerImage({
   decoding?: "async" | "sync" | "auto";
   fetchPriority?: "high" | "low" | "auto";
   fallback?: "label" | "silent";
+  defer?: boolean;
 }) {
-  const ref = useRef<HTMLImageElement>(null);
+  const sentinelRef = useRef<HTMLSpanElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [mounted, setMounted] = useState(!defer);
   const [phase, setPhase] = useState<Phase>("paint");
 
+  useEffect(() => {
+    if (!defer || mounted) return;
+    const node = sentinelRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setMounted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMounted(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [defer, mounted]);
+
   useLayoutEffect(() => {
-    const img = ref.current;
+    if (!mounted) return;
+    const img = imgRef.current;
     if (!img) return;
     if (img.complete && img.naturalWidth > 0) setPhase("shown");
     else if (img.complete) setPhase("failed");
     else setPhase("wait");
-  }, [src]);
+  }, [src, mounted]);
 
   return (
     <>
       {phase !== "shown" && phase !== "failed" ? (
-        <span className="skeleton-bone pointer-events-none absolute inset-0" aria-hidden="true" />
+        <span ref={sentinelRef} className="skeleton-bone pointer-events-none absolute inset-0" aria-hidden="true" />
       ) : null}
-      {phase === "failed" ? (
+      {!mounted ? null : phase === "failed" ? (
         fallback === "silent" ? null : (
           <span className="absolute inset-0 grid place-items-center px-3 text-center">
             <span className="font-mono text-2xs text-micro">Image unavailable</span>
@@ -56,7 +76,7 @@ export function ShimmerImage({
         )
       ) : (
         <img
-          ref={ref}
+          ref={imgRef}
           src={src}
           alt={alt}
           width={width}

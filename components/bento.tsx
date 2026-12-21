@@ -1,4 +1,5 @@
 import { KitabuShot } from "./kitabu-shot";
+import { HistoricalPostersSlot } from "./historical-posters";
 import { MediaBox } from "./media-box";
 import { Label, cardBase } from "./ui";
 
@@ -53,14 +54,14 @@ const goals = [
 
 export function Bento() {
   const doneCount = goals.filter((g) => g.done).length;
-  const [feature, magazine, sketch, shirt, squareUi, motion, poster, sticker, exp1, side, icons, exp2] = mediaCards;
+  const [feature, , sketch, shirt, squareUi, motion, poster, sticker, exp1, side, icons, exp2] = mediaCards;
 
   return (
     <div className="grid grid-flow-dense auto-rows-[124px] grid-cols-2 gap-3 md:auto-rows-[140px] md:grid-cols-3 lg:auto-rows-[156px] lg:grid-cols-4 lg:gap-4">
       <article className={`${card} ${spanClass[feature.span]}`}>
         <KitabuShot />
       </article>
-      <MediaTile c={magazine} />
+      <HistoricalPostersSlot />
 
       <MediaTile c={sketch} />
 

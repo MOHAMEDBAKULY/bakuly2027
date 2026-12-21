@@ -26,7 +26,7 @@ export function Band({
     <section id={id} aria-labelledby={`${id}-title`} className={className}>
       <div className="mb-3 flex items-center gap-3 lg:mb-4">
         <span className="font-mono text-2xs text-micro">{index}</span>
-        <h2 id={`${id}-title`} className="min-w-0 text-lg font-semibold text-fg md:text-xl">
+        <h2 id={`${id}-title`} className="min-w-0 text-lg font-medium text-fg md:text-xl">
           {title}
         </h2>
         <span className="h-px flex-1 bg-line" aria-hidden="true" />

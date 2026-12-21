@@ -66,7 +66,7 @@ export function Bento() {
 
       <article className={`${widget} ${spanClass.tall}`}>
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold text-fg">Goals</h3>
+          <h3 className="text-base font-normal text-fg">Goals</h3>
           <span className="font-mono text-2xs tabular-nums text-micro">
             {doneCount}/{goals.length}
           </span>
@@ -88,7 +88,7 @@ export function Bento() {
       <MediaTile c={poster} />
 
       <article className={`${widget} col-span-2 row-span-2 md:row-span-1`}>
-        <h3 className="text-base font-semibold text-fg">What excites me / Wish I&apos;d designed</h3>
+        <h3 className="text-base font-normal text-fg">What excites me / Wish I&apos;d designed</h3>
         <p className="text-sm text-body">Dummy POV line one about a product worth admiring.</p>
         <p className="text-sm text-label">Dummy POV line two on why it works.</p>
         <p className="text-sm text-label">Dummy POV line three, what to steal.</p>
@@ -100,7 +100,7 @@ export function Bento() {
 
       <article className={`${widget} ${spanClass.square} justify-between`}>
         <Label>Currently building</Label>
-        <p className="text-base font-semibold text-fg">Dummy project name</p>
+        <p className="text-base font-normal text-fg">Dummy project name</p>
         <p className="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-inner px-2 py-0.5 font-mono text-2xs text-label">
           <span className="h-1.5 w-1.5 rounded-full bg-fg" aria-hidden="true" />
           In progress

@@ -41,7 +41,7 @@ export function FlagshipCard({
         )}
       </div>
       <div className="flex min-w-0 items-center justify-between gap-2 px-1.5 pb-1">
-        <h3 className="min-w-0 truncate text-base font-semibold text-fg">{work.title}</h3>
+        <h3 className="min-w-0 truncate text-base font-normal text-fg">{work.title}</h3>
         <span className="shrink-0 font-mono text-2xs tabular-nums text-micro">{work.year}</span>
       </div>
     </CaseStudyLink>
@@ -129,9 +129,9 @@ export function WorkRow({ work, cover }: { work: Work; cover?: FlagshipCover }) 
         )}
         <div className="min-w-0">
           <p className="font-mono text-2xs text-micro">{kindLabel[work.kind]}</p>
-          <h3 className="truncate text-base font-semibold text-fg">{work.title}</h3>
+          <h3 className="truncate text-base font-normal text-fg">{work.title}</h3>
         </div>
-        <div className="col-span-2 flex min-w-0 flex-nowrap gap-1.5 sm:col-span-1 sm:shrink-0">
+        <div className="col-span-2 hidden min-w-0 flex-nowrap gap-1.5 sm:col-span-1 sm:flex sm:shrink-0">
           <Tag>{work.role}</Tag>
         </div>
       </CaseStudyLink>

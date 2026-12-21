@@ -7,7 +7,7 @@ import { Label, cardBase } from "./ui";
 export function TalksCard() {
   return (
     <section aria-labelledby="talks-title" className={`${cardBase} flex flex-col gap-1 p-4`}>
-      <h2 id="talks-title" className="flex min-h-8 items-center text-base font-semibold text-fg lg:min-h-6">
+      <h2 id="talks-title" className="flex min-h-8 items-center text-base font-medium text-fg lg:min-h-6">
         Talks
       </h2>
       <ul className="flex flex-col divide-y divide-line">

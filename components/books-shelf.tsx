@@ -28,7 +28,7 @@ export function BooksShelf() {
       onKeyDown={pager.onKeyDown}
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 id="books-title" className="text-base font-semibold text-fg">
+        <h2 id="books-title" className="text-base font-medium text-fg">
           Reading shelf
         </h2>
         <PagerDots pager={pager} />

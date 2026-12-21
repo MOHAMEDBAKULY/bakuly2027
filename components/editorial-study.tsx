@@ -52,7 +52,7 @@ export function EditorialStudy({
     <article className="pb-16 pt-4 md:pt-8">
       <header className="mx-auto flex max-w-[740px] flex-col items-center text-center">
         <p className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{study.eyebrow}</p>
-        <h1 className="mt-2 max-w-full text-3xl font-semibold tracking-[-0.02em] break-anywhere text-fg md:text-4xl">
+        <h1 className="mt-2 max-w-full text-3xl font-medium tracking-[-0.02em] break-anywhere text-fg md:text-4xl">
           {study.title}
         </h1>
         {study.subtitle ? (
@@ -70,7 +70,7 @@ export function EditorialStudy({
           {study.numbers.map((item) => (
             <div key={item.detail} className="min-w-0 rounded-2xl border border-line bg-card px-3 py-2.5">
               <dt className="flex items-baseline gap-1.5 text-fg">
-                <span className="shrink-0 text-2xl font-semibold tracking-[-0.02em] tabular-nums">{item.value}</span>
+                <span className="shrink-0 text-2xl font-medium tracking-[-0.02em] tabular-nums">{item.value}</span>
                 {item.unit ? (
                   <span className="shrink-0 text-sm font-medium tabular-nums text-body">{item.unit}</span>
                 ) : null}
@@ -102,7 +102,7 @@ export function EditorialStudy({
             className="scroll-mt-8 border-t border-line pt-8"
           >
             <p className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{section.label}</p>
-            <h2 id={`${section.id}-title`} className="mt-2 text-xl font-semibold tracking-[-0.02em] text-fg">
+            <h2 id={`${section.id}-title`} className="mt-2 text-xl font-medium tracking-[-0.02em] text-fg">
               {section.title}
             </h2>
             <div className="mt-4 flex min-w-0 flex-col gap-4 text-sm text-body">
@@ -134,7 +134,7 @@ export function EditorialStudy({
           >
             <span className="flex min-w-0 flex-col">
               <span className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">Companion file</span>
-              <span className="truncate text-base font-semibold text-fg">{study.externalLink.label}</span>
+              <span className="truncate text-base font-normal text-fg">{study.externalLink.label}</span>
             </span>
             <span aria-hidden="true" className="shrink-0 text-fg">
               ↗
@@ -150,7 +150,7 @@ export function EditorialStudy({
           >
             <span className="flex min-w-0 flex-col">
               <span className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{nextLabel}</span>
-              <span className="truncate text-base font-semibold text-fg">{nextTitle}</span>
+              <span className="truncate text-base font-normal text-fg">{nextTitle}</span>
             </span>
             <span aria-hidden="true" className="shrink-0 text-fg">
               →

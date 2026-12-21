@@ -133,7 +133,7 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
       }}
     >
       <div className="flex items-center justify-between gap-2 pl-1">
-        <h2 id="life-title" className="text-base font-semibold text-fg">
+        <h2 id="life-title" className="text-base font-medium text-fg">
           Life &amp; Photos
         </h2>
         <PagerArrows pager={controls} noun="photo" />

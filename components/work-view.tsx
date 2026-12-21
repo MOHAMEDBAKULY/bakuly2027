@@ -48,7 +48,7 @@ export function WorkView() {
                 />
               </span>
               <span className="flex min-w-0 items-center justify-between gap-2 px-1.5">
-                <h3 className="min-w-0 truncate text-base font-semibold text-fg">{product.name}</h3>
+                <h3 className="min-w-0 truncate text-base font-normal text-fg">{product.name}</h3>
                 <span aria-hidden="true" className="shrink-0 text-sm text-label">
                   ↗
                 </span>
@@ -67,7 +67,7 @@ export function WorkView() {
           </div>
           <article className={`${cardBase} col-span-full flex flex-col gap-3 p-4`}>
             <div className="flex min-w-0 items-center justify-between gap-3">
-              <h3 className="min-w-0 truncate text-base font-semibold text-fg">Case Studies &amp; Research</h3>
+              <h3 className="min-w-0 truncate text-base font-normal text-fg">Case Studies &amp; Research</h3>
               <Label className="shrink-0 tabular-nums">{studies.length} entries</Label>
             </div>
             <StudyFilter items={studies} rows={rows} />

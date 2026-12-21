@@ -5,6 +5,7 @@ import { LooseCutShot } from "./loose-cut-shot";
 import { MerchandiseShot } from "./merchandise-shot";
 import { MediaBox } from "./media-box";
 import { PalplussSketch } from "./palpluss-sketch";
+import { mediaCard } from "./tile-chrome";
 import { Label, cardBase } from "./ui";
 
 type Span = "wide" | "tall" | "square" | "feature";
@@ -34,16 +35,12 @@ const mediaCards: MediaCard[] = [
   { span: "square", category: "Playground", title: "Experiment 02 (dummy)" },
 ];
 
-const card = `${cardBase} flex min-h-0 flex-col gap-2 overflow-hidden p-2.5`;
 const widget = `${cardBase} flex min-h-0 flex-col gap-2 overflow-hidden p-3.5`;
 
 function MediaTile({ c }: { c: MediaCard }) {
   return (
-    <article className={`${card} ${spanClass[c.span]}`}>
-      <div className="min-h-0 flex-1">
-        <MediaBox label={c.category} ratio="fill" />
-      </div>
-      <h3 className="min-w-0 truncate px-1 text-xs text-body">{c.title}</h3>
+    <article className={`${mediaCard} ${spanClass[c.span]}`}>
+      <MediaBox label={c.title} ratio="fill" bare showLabel={false} className="absolute inset-0" />
     </article>
   );
 }
@@ -62,21 +59,18 @@ export function Bento() {
 
   return (
     <div className="grid grid-flow-dense auto-rows-[124px] grid-cols-2 gap-3 md:auto-rows-[140px] md:grid-cols-3 lg:auto-rows-[156px] lg:grid-cols-4 lg:gap-4">
-      <article className={`${card} ${spanClass[feature.span]}`}>
+      <article className={`${mediaCard} ${spanClass[feature.span]}`}>
         <KitabuShot />
       </article>
       <HistoricalPostersSlot />
 
-      <PalplussSketch className={`${card} ${spanClass[sketch.span]}`} />
+      <PalplussSketch className={`${mediaCard} ${spanClass[sketch.span]}`} />
 
-      <article className={`${card} ${spanClass[shirt.span]} @container`}>
+      <article className={`${mediaCard} ${spanClass[shirt.span]}`}>
         <MerchandiseShot />
       </article>
-      <article className={`${card} ${spanClass[squareUi.span]}`}>
-        <div className="min-h-0 flex-1">
-          <LooseCutShot />
-        </div>
-        <h3 className="min-w-0 truncate px-1 text-xs text-body">Loose Cut stage visual</h3>
+      <article className={`${mediaCard} ${spanClass[squareUi.span]}`}>
+        <LooseCutShot />
       </article>
 
       <article className={`${widget} ${spanClass.tall}`}>
@@ -109,7 +103,7 @@ export function Bento() {
         <p className="text-sm text-label">Dummy POV line three, what to steal.</p>
       </article>
 
-      <LooseCutFlatlay className={`${card} ${spanClass[sticker.span]}`} />
+      <LooseCutFlatlay className={`${mediaCard} ${spanClass[sticker.span]}`} />
       <MediaTile c={exp1} />
       <MediaTile c={side} />
 

@@ -545,7 +545,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .media-fade {
-    transition: opacity 180ms var(--ease-out);
+    transition: none;
   }
 }
 

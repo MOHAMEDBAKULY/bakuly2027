@@ -14,11 +14,13 @@ export function MediaBox({
   label,
   ratio = "16/10",
   bare = false,
+  showLabel = true,
   className = "",
 }: {
   label: string;
   ratio?: Ratio;
   bare?: boolean;
+  showLabel?: boolean;
   className?: string;
 }) {
   return (
@@ -31,7 +33,9 @@ export function MediaBox({
         <line x1="0" y1="0" x2="100%" y2="100%" stroke="currentColor" />
         <line x1="100%" y1="0" x2="0" y2="100%" stroke="currentColor" />
       </svg>
-      <span className="absolute left-2 top-2 rounded-md bg-card px-1.5 py-0.5 font-mono text-2xs text-micro">{label}</span>
+      {showLabel ? (
+        <span className="absolute left-2 top-2 rounded-md bg-card px-1.5 py-0.5 font-mono text-2xs text-micro">{label}</span>
+      ) : null}
     </div>
   );
 }

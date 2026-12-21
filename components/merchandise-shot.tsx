@@ -5,6 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ShimmerImage } from "./shimmer-image";
+import { TileCount, useOverlaySwipe } from "./tile-chrome";
 
 type Piece = { src: string; brand: string; title: string; width: number; height: number; bg: string };
 
@@ -32,8 +33,6 @@ const alt = (i: number) => {
   return `${p.brand}: ${p.title} (${i + 1} of ${COUNT})`;
 };
 
-const ctl =
-  "pressable inline-flex h-4 w-[18px] items-center justify-center rounded-full text-[#E6E6E6] hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 const lbCtl =
   "pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] text-[#E6E6E6] backdrop-blur-md hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 
@@ -101,15 +100,15 @@ export function MerchandiseShot() {
   }, [open, go, closeLightbox]);
 
   const piece = merchandisePieces[index];
+  const swipe = useOverlaySwipe(go);
 
   return (
     <>
-    <div className="flex h-full min-h-0 flex-col gap-2">
       <div
         role="group"
         aria-roledescription="carousel"
         aria-label="Merchandise mockups"
-        className="relative min-h-0 w-full flex-1 overflow-hidden rounded-xl border border-line transition-colors duration-200 ease-out motion-reduce:transition-none print-plain"
+        className="absolute inset-0 overflow-hidden transition-colors duration-200 ease-out motion-reduce:transition-none print-plain"
         style={{ backgroundColor: piece.bg }}
         onKeyDown={(e) => {
           if (open) return;
@@ -123,9 +122,9 @@ export function MerchandiseShot() {
           ref={expandRef}
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={`Expand ${alt(index)}`}
+          aria-label={`Open merchandise mockups, ${index + 1} of ${COUNT}`}
           aria-haspopup="dialog"
-          className="absolute inset-0 z-[1] block h-full w-full cursor-zoom-in"
+          className="absolute inset-0 z-[1] block h-full w-full cursor-zoom-in focus-visible:[outline-offset:-3px]"
         >
           {merchandisePieces.map((p, i) =>
             seen.has(i) ? (
@@ -137,7 +136,7 @@ export function MerchandiseShot() {
                 height={p.height}
                 loading={i === 0 ? "lazy" : "eager"}
                 defer={i === 0}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200 ease-out motion-reduce:transition-none ${
                   i === index ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -149,26 +148,7 @@ export function MerchandiseShot() {
           {alt(index)}
         </p>
       </div>
-
-      <div className="flex h-4 min-w-0 items-center justify-center gap-1.5 px-1 @min-[144px]:justify-between">
-        <h3 aria-label="Merchandise" className="sr-only min-w-0 truncate text-xs text-body @min-[144px]:not-sr-only @min-[144px]:block">
-          <span className="@min-[160px]:hidden">Merch</span>
-          <span className="hidden @min-[160px]:inline">Merchandise</span>
-        </h3>
-          <div className="flex shrink-0 items-center gap-px rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] px-px shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md">
-          <button type="button" aria-label="Previous merchandise piece" className={ctl} onClick={() => go(-1)}>
-            <HugeiconsIcon icon={ArrowLeft01Icon} size={12} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <span className="min-w-[2.25rem] text-center font-mono text-2xs font-normal tabular-nums text-[#E6E6E6]" aria-hidden="true">
-            {index + 1} / {COUNT}
-          </span>
-          <button type="button" aria-label="Next merchandise piece" className={ctl} onClick={() => go(1)}>
-            <HugeiconsIcon icon={ArrowRight01Icon} size={12} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-        </div>
-
-      </div>
-    </div>
+      <TileCount index={index} count={COUNT} />
 
       {open
         ? createPortal(
@@ -187,6 +167,7 @@ export function MerchandiseShot() {
                 onClick={(e) => {
                   if (e.target === e.currentTarget) closeLightbox();
                 }}
+                {...swipe}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
                   <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">

@@ -159,8 +159,8 @@ export default function CvPage() {
         <CvSection title="Selected brand projects">
           <p>
             FLARE · The Veridian Axis · Loose Cut · Palpluss. Case studies at{" "}
-            <a href="https://bakuly-portfolio.vercel.app" {...external} className={link}>
-              bakuly-portfolio.vercel.app
+            <a href="https://bakuly2027.vercel.app/#work" {...external} className={link}>
+              bakuly2027.vercel.app
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             .

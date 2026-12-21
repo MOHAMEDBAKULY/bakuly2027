@@ -27,6 +27,9 @@ export const brands: { name: string; logo: string }[] = [
   { name: "FotoAlly", logo: "/logos/fotoally.webp" },
   { name: "PyCon Africa", logo: "/logos/pycon-africa.webp" },
   { name: "Shariff Consultancy", logo: "/logos/shariff-consultancy.webp" },
+  // Brand names not supplied with these two logos; labels describe the mark instead of guessing.
+  { name: "Client logo: purple circle with white atom symbol", logo: "/logos/client-logo-react-atom.webp" },
+  { name: "Client logo: light node cross on dark square", logo: "/logos/client-logo-node-cross.webp" },
 ];
 
 export const works: Work[] = [

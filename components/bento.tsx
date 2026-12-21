@@ -1,5 +1,6 @@
 import { KitabuShot } from "./kitabu-shot";
 import { HistoricalPostersSlot } from "./historical-posters";
+import { LooseCutFlatlay } from "./loose-cut-flatlay";
 import { MediaBox } from "./media-box";
 import { PalplussSketch } from "./palpluss-sketch";
 import { Label, cardBase } from "./ui";
@@ -24,7 +25,7 @@ const mediaCards: MediaCard[] = [
   { span: "square", category: "UI shot", title: "Square UI shot (dummy)" },
   { span: "wide", category: "Motion", title: "Motion study (dummy)" },
   { span: "tall", category: "Poster", title: "Event poster (dummy)" },
-  { span: "square", category: "Artifact", title: "Sticker sheet (dummy)" },
+  { span: "square", category: "Artifact", title: "Loose Cut · Shufa Aliku" },
   { span: "square", category: "Playground", title: "Experiment 01 (dummy)" },
   { span: "wide", category: "Side build", title: "Side build 01 (dummy)" },
   { span: "square", category: "Artifact", title: "Icon set (dummy)" },
@@ -99,7 +100,7 @@ export function Bento() {
         <p className="text-sm text-label">Dummy POV line three, what to steal.</p>
       </article>
 
-      <MediaTile c={sticker} />
+      <LooseCutFlatlay className={`${card} ${spanClass[sticker.span]}`} />
       <MediaTile c={exp1} />
       <MediaTile c={side} />
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { originFromEvent } from "@/lib/transition-origin";
 import { useSiteView, type SiteView } from "./view-state";
 
 const pill = "dock-pill pointer-events-auto flex items-center gap-1 rounded-full p-0.5";
@@ -21,11 +22,7 @@ const icon = {
   "aria-hidden": true,
 } as const;
 
-function originFrom(event: React.MouseEvent<HTMLElement>) {
-  return { x: event.clientX, y: event.clientY };
-}
-
-/** Floating primary nav. Dashboard, Work, Playground, and Home share the Polar Light Veil. */
+/** Floating primary nav. Dashboard, Work, Playground, and Home share the Energy Halo Blast. */
 export function Dock() {
   const path = usePathname();
   const { view, go } = useSiteView();
@@ -34,7 +31,7 @@ export function Dock() {
 
   const activate = (next: SiteView) => (event: React.MouseEvent<HTMLElement>) => {
     event.preventDefault();
-    go(next, originFrom(event));
+    go(next, originFromEvent(event));
   };
 
   return (

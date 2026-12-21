@@ -34,7 +34,8 @@ export function SiteViews() {
       coolUntil = performance.now() + 1200;
       wheelDelta = 0;
       touchDelta = 0;
-      go("work", { x: window.innerWidth * 0.5, y: window.innerHeight - 24 });
+      // Bottom-edge origin: the blast starts at the bottom center and travels upward.
+      go("work", { x: window.innerWidth * 0.5, y: window.innerHeight });
     };
 
     const onWheel = (event: WheelEvent) => {

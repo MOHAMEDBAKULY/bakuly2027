@@ -108,7 +108,7 @@ export function WorkRow({ work, cover }: { work: Work; cover?: FlagshipCover }) 
     <li className="min-w-0">
       <CaseStudyLink
         href={`/work/${work.slug}`}
-        className="card-hover pressable grid min-w-0 grid-cols-[96px_minmax(0,1fr)] items-center gap-3 rounded-xl p-2 sm:grid-cols-[120px_minmax(0,1fr)_auto]"
+        className="card-hover pressable grid min-w-0 grid-cols-[96px_minmax(0,1fr)] items-center gap-3 rounded-xl p-2 sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:gap-4"
       >
         {cover ? (
           <div
@@ -130,11 +130,9 @@ export function WorkRow({ work, cover }: { work: Work; cover?: FlagshipCover }) 
         <div className="min-w-0">
           <p className="font-mono text-2xs text-micro">{kindLabel[work.kind]}</p>
           <h3 className="truncate text-base font-semibold text-fg">{work.title}</h3>
-          <p className="truncate text-sm text-label">{work.outcome}</p>
         </div>
         <div className="col-span-2 flex min-w-0 flex-nowrap gap-1.5 sm:col-span-1 sm:shrink-0">
           <Tag>{work.role}</Tag>
-          <Tag>{work.year}</Tag>
         </div>
       </CaseStudyLink>
     </li>

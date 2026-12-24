@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useReducer, useRef, type ComponentType } from "react";
 import { Intro } from "./intro";
+import { VisitorPill } from "./visitor-pill";
 import { studies } from "@/lib/content";
 import { useSiteView } from "./view-state";
 // Code-split views, but cached once loaded so they render synchronously on first mount.
@@ -137,6 +138,7 @@ export function SiteViews() {
   if (view === "posters") return <PostersView />;
   return (
     <div className="pb-4">
+      <VisitorPill />
       <Intro />
     </div>
   );

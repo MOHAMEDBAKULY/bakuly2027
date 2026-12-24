@@ -1,0 +1,366 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { wordCount } from "@/lib/ordinal";
+import {
+  CANVAS_SIZE,
+  DEFAULT_CANVAS,
+  INKS,
+  MESSAGE_WORD_LIMIT,
+  NAME_WORD_LIMIT,
+  type SketchMark,
+  validateMarkFields,
+} from "@/lib/visitor-validate";
+
+type Point = { x: number; y: number };
+type Stroke = { color: string; size: number; erase: boolean; points: Point[] };
+type Snapshot = { background: string; strokes: Stroke[] };
+
+const iconBtn =
+  "pressable inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-label hover:bg-hover hover:text-fg disabled:opacity-40";
+
+function cloneStrokes(strokes: Stroke[]): Stroke[] {
+  return strokes.map((stroke) => ({ ...stroke, points: stroke.points.map((point) => ({ ...point })) }));
+}
+
+function paint(canvas: HTMLCanvasElement, background: string, strokes: Stroke[]) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  for (const stroke of strokes) {
+    ctx.strokeStyle = stroke.erase ? background : stroke.color;
+    ctx.lineWidth = stroke.size;
+    ctx.beginPath();
+    const [first, ...rest] = stroke.points;
+    if (!first) continue;
+    ctx.moveTo(first.x, first.y);
+    if (rest.length === 0) ctx.lineTo(first.x + 0.01, first.y);
+    for (const point of rest) ctx.lineTo(point.x, point.y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+export function LeaveMarkModal({
+  onClose,
+  onSaved,
+}: {
+  onClose: () => void;
+  onSaved: (mark: SketchMark) => void;
+}) {
+  const titleId = useId();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const drawing = useRef(false);
+  const [background, setBackground] = useState(DEFAULT_CANVAS);
+  const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const [redo, setRedo] = useState<Snapshot[]>([]);
+  const [past, setPast] = useState<Snapshot[]>([]);
+  const [ink, setInk] = useState<(typeof INKS)[number]["value"]>(INKS[0].value);
+  const [size, setSize] = useState(18);
+  const [eraser, setEraser] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (canvas) paint(canvas, background, strokes);
+  }, [background, strokes]);
+
+  const snapshot = (): Snapshot => ({ background, strokes: cloneStrokes(strokes) });
+
+  const commit = (next: Snapshot) => {
+    setPast((items) => [...items, snapshot()]);
+    setRedo([]);
+    setBackground(next.background);
+    setStrokes(next.strokes);
+  };
+
+  const pointFromEvent = (event: React.PointerEvent<HTMLCanvasElement>): Point => {
+    const canvas = event.currentTarget;
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((event.clientX - rect.left) / rect.width) * CANVAS_SIZE,
+      y: ((event.clientY - rect.top) / rect.height) * CANVAS_SIZE,
+    };
+  };
+
+  const onPointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drawing.current = true;
+    const point = pointFromEvent(event);
+    setPast((items) => [...items, snapshot()]);
+    setRedo([]);
+    setStrokes((items) => [...items, { color: ink, size, erase: eraser, points: [point] }]);
+  };
+
+  const onPointerMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!drawing.current) return;
+    const point = pointFromEvent(event);
+    setStrokes((items) => {
+      const last = items[items.length - 1];
+      if (!last) return items;
+      return [...items.slice(0, -1), { ...last, points: [...last.points, point] }];
+    });
+  };
+
+  const endStroke = () => {
+    drawing.current = false;
+  };
+
+  const undo = () => {
+    const previous = past[past.length - 1];
+    if (!previous) return;
+    setRedo((items) => [...items, snapshot()]);
+    setPast((items) => items.slice(0, -1));
+    setBackground(previous.background);
+    setStrokes(previous.strokes);
+  };
+
+  const redoStroke = () => {
+    const next = redo[redo.length - 1];
+    if (!next) return;
+    setPast((items) => [...items, snapshot()]);
+    setRedo((items) => items.slice(0, -1));
+    setBackground(next.background);
+    setStrokes(next.strokes);
+  };
+
+  const resetCanvas = () => {
+    if (strokes.length === 0) return;
+    commit({ background, strokes: [] });
+  };
+
+  const changeBackground = (color: string) => {
+    commit({ background: color, strokes: [] });
+  };
+
+  const save = async () => {
+    const fieldError = validateMarkFields(name, message);
+    if (fieldError) {
+      setError(fieldError);
+      return;
+    }
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    setSaving(true);
+    setError(null);
+    try {
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("Could not save the sketch.");
+      const form = new FormData();
+      form.set("name", name);
+      form.set("message", message);
+      form.set("sketch", blob, "sketch.png");
+      const res = await fetch("/api/sketches", { method: "POST", body: form });
+      const data = (await res.json()) as { mark?: SketchMark; error?: string };
+      if (!res.ok || !data.mark) throw new Error(data.error || "Could not save the sketch.");
+      onSaved(data.mark);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save the sketch.");
+      setSaving(false);
+    }
+  };
+
+  const inkButtons = (
+    <div className="flex items-center gap-1.5" role="group" aria-label="Ink">
+      {INKS.map((color) => {
+        const selected = ink === color.value && !eraser;
+        return (
+          <button
+            key={color.id}
+            type="button"
+            aria-label={color.label}
+            aria-pressed={selected}
+            className={`h-5 w-5 rounded-full border ${selected ? "border-fg ring-2 ring-fg ring-offset-1 ring-offset-card" : "border-line-strong"}`}
+            style={{ background: color.value }}
+            onClick={() => {
+              setInk(color.value);
+              setEraser(false);
+              setPaletteOpen(false);
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+
+  return createPortal(
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-3">
+      <button type="button" aria-label="Close" className="absolute inset-0 bg-black/80" onClick={onClose} />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="relative z-10 flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[540px] flex-col overflow-y-auto rounded-2xl border border-line bg-card p-4 md:p-5"
+      >
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 id={titleId} className="text-lg font-medium text-fg">
+            Leave your mark
+          </h2>
+          <button type="button" aria-label="Close" className={`${iconBtn} border border-line`} onClick={onClose}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="relative mb-3 rounded-2xl border border-line bg-inner p-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1 md:hidden">
+              <span className="h-5 w-5 rounded-full border border-line-strong" style={{ background: ink }} aria-hidden="true" />
+              <button
+                type="button"
+                aria-label="Choose color"
+                aria-expanded={paletteOpen}
+                className={iconBtn}
+                onClick={() => setPaletteOpen((open) => !open)}
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <div className="hidden md:block">{inkButtons}</div>
+            <label className="relative inline-flex h-6 w-6 shrink-0 cursor-pointer overflow-hidden rounded-md border border-line-strong" title="Canvas background">
+              <span className="sr-only">Canvas background</span>
+              <input
+                type="color"
+                value={background}
+                aria-label="Canvas background"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                onChange={(event) => changeBackground(event.target.value)}
+              />
+              <span className="block h-full w-full" style={{ background }} />
+            </label>
+            <label className="flex shrink-0 items-center gap-1.5 text-xs text-label">
+              Size
+              <input
+                type="range"
+                min={1}
+                max={60}
+                value={size}
+                aria-label="Size"
+                className="h-8 w-14 accent-fg md:w-20"
+                onChange={(event) => setSize(Number(event.target.value))}
+              />
+              <span className="w-8 font-mono text-xs tabular-nums text-label">{size}px</span>
+            </label>
+            <div className="ml-auto flex items-center">
+              <button type="button" aria-label="Undo" className={iconBtn} onClick={undo} disabled={past.length === 0}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M9 14 4 9l5-5" />
+                  <path d="M4 9h10a6 6 0 1 1 0 12h-3" />
+                </svg>
+              </button>
+              <button type="button" aria-label="Redo" className={iconBtn} onClick={redoStroke} disabled={redo.length === 0}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="m15 14 5-5-5-5" />
+                  <path d="M20 9H10a6 6 0 1 0 0 12h3" />
+                </svg>
+              </button>
+              <button type="button" aria-label="Reset canvas" className={iconBtn} onClick={resetCanvas}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7" />
+                  <path d="M3 4v5h5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                aria-label="Eraser"
+                aria-pressed={eraser}
+                className={`${iconBtn} ${eraser ? "bg-hover-2 text-fg" : ""}`}
+                onClick={() => setEraser((value) => !value)}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="m7 21-4-4 11-11 4 4-11 11z" />
+                  <path d="m14 6 4 4" />
+                  <path d="M5 21h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          {paletteOpen ? <div className="mt-2 md:hidden">{inkButtons}</div> : null}
+        </div>
+
+        <canvas
+          ref={canvasRef}
+          width={CANVAS_SIZE}
+          height={CANVAS_SIZE}
+          className="mx-auto mb-3 aspect-square h-[min(512px,calc(100dvh-26rem))] w-auto max-w-full cursor-crosshair rounded-2xl"
+          style={{ touchAction: "none", background }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endStroke}
+          onPointerCancel={endStroke}
+        />
+
+        <label className="mb-1 text-sm text-label" htmlFor="visitor-name">
+          Your name
+        </label>
+        <input
+          id="visitor-name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          autoComplete="name"
+          className="h-10 rounded-xl border border-line bg-inner px-3 text-sm text-fg outline-none"
+        />
+        <p className="mb-3 mt-1 text-right font-mono text-2xs tabular-nums text-micro">
+          {wordCount(name)}/{NAME_WORD_LIMIT} words
+        </p>
+
+        <label className="mb-1 text-sm text-label" htmlFor="visitor-message">
+          Leave a message...
+        </label>
+        <textarea
+          id="visitor-message"
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+          rows={3}
+          className="min-h-[4.5rem] resize-none rounded-xl border border-line bg-inner px-3 py-2 text-sm text-fg outline-none"
+        />
+        <p className="mt-1 text-right font-mono text-2xs tabular-nums text-micro">
+          {wordCount(message)}/{MESSAGE_WORD_LIMIT} words
+        </p>
+
+        {error ? <p className="mt-2 text-sm text-[#ef4444]">{error}</p> : null}
+
+        <div className="mt-4 flex justify-end gap-2">
+          <button
+            type="button"
+            className="pressable inline-flex h-10 items-center rounded-full border border-line px-4 text-sm font-medium text-fg"
+            onClick={onClose}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="pressable inline-flex h-10 items-center rounded-full bg-fg px-4 text-sm font-medium text-canvas disabled:opacity-60"
+            onClick={() => void save()}
+            disabled={saving}
+          >
+            {saving ? "Saving..." : "Save Sketch"}
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}

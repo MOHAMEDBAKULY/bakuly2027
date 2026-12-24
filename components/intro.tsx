@@ -11,7 +11,7 @@ import { PreviewCard } from "./work-card";
 
 export function Intro() {
   return (
-    <section aria-labelledby="identity" className="grid gap-3 pt-4 md:pt-6 lg:grid-cols-12 lg:gap-4">
+    <section aria-labelledby="identity" className="grid gap-3 pt-3 md:pt-4 lg:grid-cols-12 lg:gap-4">
       <HeroCursorTip />
       <div className="flex min-w-0 flex-col gap-3 lg:col-span-4 lg:gap-4">
         <article className={`${cardBase} flex flex-1 flex-col gap-5 p-5`}>

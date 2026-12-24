@@ -262,14 +262,94 @@ body {
 }
 
 .visitor-mark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px dashed rgb(245 194 8 / 0.7);
+  background: rgb(245 194 8 / 0.08);
   color: var(--color-visitor);
-  text-decoration: underline;
-  text-decoration-color: rgb(245 194 8 / 0.45);
-  text-underline-offset: 3px;
+  font-family: var(--font-mono);
+  line-height: 1.1;
+  text-align: center;
+}
+.visitor-mark-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+.visitor-mark-kicker,
+.visitor-mark-count {
+  white-space: nowrap;
+}
+.visitor-mark::before {
+  content: "";
+  position: absolute;
+  inset: 1px 8% auto;
+  z-index: 0;
+  height: 48%;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0));
+  pointer-events: none;
+}
+.visitor-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgb(255 255 255 / 0.08) 42%,
+    rgb(255 255 255 / 0.62) 50%,
+    rgb(255 255 255 / 0.08) 58%,
+    transparent 72%
+  );
+  transform: translateX(-130%);
+  animation: visitor-shine 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes visitor-shine {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+  80%,
+  100% {
+    transform: translateX(130%);
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .visitor-mark:hover {
-    text-decoration-color: var(--color-visitor);
+    background: rgb(245 194 8 / 0.14);
+  }
+}
+@media (max-width: 359px) {
+  .visitor-social-row .social-icon {
+    width: 2rem;
+  }
+  .visitor-mark {
+    max-width: none;
+    min-height: 2.5rem;
+    padding-inline: 0.5rem;
+    padding-block: 0.3rem;
+  }
+  .visitor-mark-label {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    line-height: 1.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visitor-mark::after {
+    animation: none;
+    transform: none;
+    opacity: 0.45;
   }
 }
 

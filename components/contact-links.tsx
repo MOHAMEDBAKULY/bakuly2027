@@ -100,7 +100,7 @@ function PrimaryLink({ href, text, label, className }: { href: string; text: str
 export function ContactLinks({ variant }: { variant: "card" | "footer" }) {
   const s = sizes[variant];
   const icons = (
-    <ul className="-ml-3 flex lg:-ml-2">
+    <ul className="-ml-3 flex shrink-0 lg:-ml-2">
       {social.map((item) => (
         <li key={item.name}>
           <a
@@ -128,7 +128,7 @@ export function ContactLinks({ variant }: { variant: "card" | "footer" }) {
   return variant === "card" ? (
     <div className="flex flex-col">
       {links}
-      <div className="flex min-h-10 items-center justify-between gap-2 lg:min-h-8">
+      <div className="visitor-social-row flex min-h-10 min-w-0 items-center justify-between gap-2 lg:min-h-8">
         {icons}
         <VisitorMark />
       </div>

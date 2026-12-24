@@ -8,13 +8,21 @@ const DRAFT_KEY = "bakuly.visitor.draft";
 const MARKS_KEY = "bakuly.visitor.marks";
 
 export const CANVAS_SIZE = 512;
-export const MAX_MARKS = 8;
+export const MAX_MARKS = 12;
 export const MAX_STROKES = 80;
 export const MAX_POINTS = 1200;
+export const MAX_NAME = 24;
+export const MAX_MESSAGE = 80;
 
 export type Point = { x: number; y: number };
 export type Stroke = { color: string; width: number; erase: boolean; points: Point[] };
-export type SavedMark = { id: string; visitor: number; strokes: Stroke[] };
+export type SavedMark = {
+  id: string;
+  visitor: number;
+  name: string;
+  message: string;
+  strokes: Stroke[];
+};
 
 function readJson(key: string): unknown {
   try {
@@ -64,6 +72,10 @@ function clampStrokes(value: unknown): Stroke[] {
   }));
 }
 
+function clip(value: unknown, max: number) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
 /** Same number for the tab session. Increments once per new session on this browser. */
 export function readVisitorNumber(): number {
   try {
@@ -97,7 +109,13 @@ export function readMarks(): SavedMark[] {
       return typeof m.id === "string" && typeof m.visitor === "number" && Array.isArray(m.strokes);
     })
     .slice(0, MAX_MARKS)
-    .map((m) => ({ id: m.id.slice(0, 40), visitor: m.visitor, strokes: clampStrokes(m.strokes) }));
+    .map((m) => ({
+      id: m.id.slice(0, 40),
+      visitor: m.visitor,
+      name: clip(m.name, MAX_NAME) || "Visitor",
+      message: clip(m.message, MAX_MESSAGE),
+      strokes: clampStrokes(m.strokes),
+    }));
 }
 
 export function writeMarks(marks: SavedMark[]) {

@@ -3,7 +3,7 @@ import { cardBase } from "@/components/ui";
 
 export default function Loading() {
   return (
-    <div className="flex flex-col gap-4 pb-24 pt-4 md:pt-6" aria-busy="true">
+    <div className="visitors-page flex flex-col gap-4 pt-4 md:pt-6" aria-busy="true">
       <p className="sr-only">Loading</p>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-2">
@@ -13,14 +13,18 @@ export default function Loading() {
         </div>
         <Bone className="h-10 w-16 rounded-full lg:h-8" />
       </div>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
         <div className={`${cardBase} flex flex-col gap-3 p-3 sm:p-4`}>
           <Bone className="h-10 w-full rounded-md lg:h-8" />
           <Bone className="h-10 w-full rounded-md lg:h-8" />
-          <Bone className="aspect-square w-full rounded-xl" />
-          <Bone className="h-10 w-full rounded-lg" />
-          <Bone className="h-[4.75rem] w-full rounded-lg" />
-          <Bone className="h-10 w-full rounded-lg lg:h-8" />
+          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,16rem)]">
+            <Bone className="mx-auto aspect-square w-full max-w-[min(100%,calc(100dvh-22rem))] rounded-xl lg:max-w-none" />
+            <div className="flex flex-col gap-3">
+              <Bone className="h-10 w-full rounded-lg" />
+              <Bone className="h-[4.75rem] w-full rounded-lg" />
+              <Bone className="h-10 w-full rounded-lg lg:h-8" />
+            </div>
+          </div>
         </div>
         <div className="flex flex-col gap-3">
           <Bone className="h-6 w-40 rounded-md" />

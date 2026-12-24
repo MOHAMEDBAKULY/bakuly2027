@@ -144,6 +144,15 @@ export function VisitorDraw() {
     commit([...strokesRef.current, last], true);
   };
 
+  const revealSave = () => {
+    const block = document.getElementById("visitor-save");
+    const dock = document.querySelector("[data-dock]");
+    if (!block || !dock) return;
+    if (block.getBoundingClientRect().bottom > dock.getBoundingClientRect().top - 8) {
+      block.scrollIntoView({ block: "end", inline: "nearest" });
+    }
+  };
+
   const save = () => {
     const trimmedName = name.trim();
     const trimmedMessage = message.trim();
@@ -211,7 +220,7 @@ export function VisitorDraw() {
   };
 
   return (
-    <div className="flex flex-col gap-4 pb-24 pt-4 md:pt-6">
+    <div className="visitors-page flex flex-col gap-4 pt-4 md:pt-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-3xl font-medium tracking-[-0.02em] text-fg md:text-4xl">Leave your mark</h1>
@@ -230,7 +239,7 @@ export function VisitorDraw() {
         </Link>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] lg:items-start">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] lg:items-start">
         <section className="flex flex-col gap-3 rounded-2xl border border-line bg-card p-3 sm:p-4" aria-labelledby="sketch-title">
           <h2 id="sketch-title" className="sr-only">
             Sketch pad
@@ -285,82 +294,89 @@ export function VisitorDraw() {
             <span className="w-[3ch] font-mono tabular-nums text-micro">{width}</span>
           </label>
 
-          <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-line bg-[#ececec]">
-            <canvas
-              ref={canvasRef}
-              width={CANVAS_SIZE}
-              height={CANVAS_SIZE}
-              tabIndex={0}
-              aria-label="Drawing canvas. Arrow keys move the cursor. Space or Enter starts and stops a stroke."
-              className="block h-full w-full touch-none"
-              onPointerDown={(event) => {
-                setKeyboardCursor(false);
-                event.currentTarget.setPointerCapture(event.pointerId);
-                startStroke(pointFromEvent(event.currentTarget, event.nativeEvent));
-              }}
-              onPointerMove={(event) => {
-                if (!drawingRef.current) return;
-                extendStroke(pointFromEvent(event.currentTarget, event.nativeEvent));
-              }}
-              onPointerUp={(event) => {
-                if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-                  event.currentTarget.releasePointerCapture(event.pointerId);
-                }
-                endStroke();
-              }}
-              onPointerCancel={(event) => {
-                if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-                  event.currentTarget.releasePointerCapture(event.pointerId);
-                }
-                endStroke();
-              }}
-              onKeyDown={onCanvasKey}
-            />
-            {keyboardCursor ? (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-canvas bg-visitor"
-                style={{ left: `${cursor.x * 100}%`, top: `${cursor.y * 100}%` }}
+          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,16rem)] lg:items-start">
+            <div className="relative mx-auto aspect-square w-full max-w-[min(100%,calc(100dvh-22rem))] overflow-hidden rounded-xl border border-line bg-[#ececec] lg:max-w-none">
+              <canvas
+                ref={canvasRef}
+                width={CANVAS_SIZE}
+                height={CANVAS_SIZE}
+                tabIndex={0}
+                aria-label="Drawing canvas. Arrow keys move the cursor. Space or Enter starts and stops a stroke."
+                className="block h-full w-full touch-none"
+                onPointerDown={(event) => {
+                  setKeyboardCursor(false);
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  startStroke(pointFromEvent(event.currentTarget, event.nativeEvent));
+                }}
+                onPointerMove={(event) => {
+                  if (!drawingRef.current) return;
+                  extendStroke(pointFromEvent(event.currentTarget, event.nativeEvent));
+                }}
+                onPointerUp={(event) => {
+                  if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+                    event.currentTarget.releasePointerCapture(event.pointerId);
+                  }
+                  endStroke();
+                }}
+                onPointerCancel={(event) => {
+                  if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+                    event.currentTarget.releasePointerCapture(event.pointerId);
+                  }
+                  endStroke();
+                }}
+                onKeyDown={onCanvasKey}
               />
-            ) : null}
-          </div>
+              {keyboardCursor ? (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-canvas bg-visitor"
+                  style={{ left: `${cursor.x * 100}%`, top: `${cursor.y * 100}%` }}
+                />
+              ) : null}
+            </div>
 
-          <label className="flex flex-col gap-1 text-xs text-label">
-            Your name
-            <input
-              value={name}
-              maxLength={MAX_NAME}
-              onChange={(e) => {
-                setName(e.target.value);
-                setError("");
-              }}
-              autoComplete="nickname"
-              className="h-10 rounded-lg border border-line bg-inner px-3 text-sm text-fg outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-xs text-label">
-            Leave a message
-            <textarea
-              value={message}
-              maxLength={MAX_MESSAGE}
-              rows={3}
-              onChange={(e) => {
-                setMessage(e.target.value);
-                setError("");
-              }}
-              className="resize-none rounded-lg border border-line bg-inner px-3 py-2 text-sm text-fg outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
-            />
-          </label>
-          <p className="min-h-4 text-xs text-visitor" role="status">
-            {error}
-          </p>
-          <button
-            type="button"
-            onClick={save}
-            className="pressable inline-flex h-10 items-center justify-center rounded-lg bg-visitor px-3 text-xs font-medium text-canvas lg:h-8"
-          >
-            Save sketch
-          </button>
+            <div id="visitor-save" className="flex flex-col gap-3">
+              <label className="flex flex-col gap-1 text-xs text-label">
+                Your name
+                <input
+                  value={name}
+                  maxLength={MAX_NAME}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    setError("");
+                  }}
+                  autoComplete="nickname"
+                  onFocus={revealSave}
+                  className="h-10 rounded-lg border border-line bg-inner px-3 text-sm text-fg outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
+                />
+              </label>
+              <label className="flex flex-col gap-1 text-xs text-label">
+                Leave a message
+                <textarea
+                  value={message}
+                  maxLength={MAX_MESSAGE}
+                  rows={3}
+                  onFocus={revealSave}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    setError("");
+                  }}
+                  className="resize-none rounded-lg border border-line bg-inner px-3 py-2 text-sm text-fg outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
+                />
+              </label>
+              <p className="min-h-4 text-xs text-visitor" role="status">
+                {error}
+              </p>
+              <button
+                type="button"
+                onClick={save}
+                onFocus={revealSave}
+                className="pressable inline-flex h-10 items-center justify-center rounded-lg bg-visitor px-3 text-xs font-medium text-canvas lg:h-8"
+              >
+                Save sketch
+              </button>
+            </div>
+          </div>
         </section>
 
         <section aria-labelledby="marks-title">

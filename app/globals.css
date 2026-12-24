@@ -256,6 +256,17 @@ body {
   padding-bottom: calc(70px + env(safe-area-inset-bottom));
 }
 
+/* Keep name, message, and Save sketch clear of the fixed dock. */
+.visitors-page {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+#visitor-save,
+#visitor-save input,
+#visitor-save textarea,
+#visitor-save button {
+  scroll-margin-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
 :focus-visible {
   outline: 2px solid var(--color-fg);
   outline-offset: 2px;

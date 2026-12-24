@@ -8,7 +8,7 @@ import { useSiteView } from "./view-state";
 export function SiteFooter() {
   const pathname = usePathname();
   const { view } = useSiteView();
-  const show = pathname === "/" ? view === "work" : true;
+  const show = pathname === "/" ? view === "work" : pathname !== "/visitors";
   if (!show) return null;
 
   return (

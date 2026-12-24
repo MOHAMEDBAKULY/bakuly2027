@@ -19,7 +19,6 @@ export function DeskStill({
   bg,
   fit = "cover",
   position = "center",
-  coverFrom,
 }: {
   src: string;
   alt: string;
@@ -28,8 +27,7 @@ export function DeskStill({
   height: number;
   bg: string;
   fit?: "cover" | "contain";
-  position?: "center" | "top";
-  coverFrom?: "md";
+  position?: "center" | "top" | "left-top";
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -78,9 +76,9 @@ export function DeskStill({
           width={width}
           height={height}
           loading="lazy"
-          className={`absolute inset-0 h-full w-full ${position === "top" ? "object-top" : "object-center"} ${
-            coverFrom === "md" ? "object-contain md:object-cover" : fit === "contain" ? "object-contain" : "object-cover"
-          }`}
+          className={`absolute inset-0 h-full w-full ${
+            position === "left-top" ? "object-left-top" : position === "top" ? "object-top" : "object-center"
+          } ${fit === "contain" ? "object-contain" : "object-cover"}`}
         />
       </button>
       {open

@@ -101,8 +101,7 @@ export function Bento() {
           width={768}
           height={1024}
           bg="#000000"
-          position="top"
-          coverFrom="md"
+          position="left-top"
         />
       </article>
 

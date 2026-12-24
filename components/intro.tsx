@@ -3,6 +3,7 @@ import { ClockCard, TalksCard } from "./about-cards";
 import { BooksShelf } from "./books-shelf";
 import { BrandLogos } from "./brand-logos";
 import { ContactLinks } from "./contact-links";
+import { VisitorPill } from "./visitor-pill";
 import { HeroCursorTip } from "./hero-cursor-tip";
 import { ParticleText } from "./particle-text";
 import { PhotoSlider } from "./photo-slider";
@@ -11,7 +12,7 @@ import { PreviewCard } from "./work-card";
 
 export function Intro() {
   return (
-    <section aria-labelledby="identity" className="grid gap-3 pt-4 md:pt-6 lg:grid-cols-12 lg:gap-4">
+    <section aria-labelledby="identity" className="grid gap-3 pt-3 md:pt-4 lg:grid-cols-12 lg:gap-4">
       <HeroCursorTip />
       <div className="flex min-w-0 flex-col gap-3 lg:col-span-4 lg:gap-4">
         <article className={`${cardBase} flex flex-1 flex-col gap-5 p-5`}>
@@ -64,7 +65,7 @@ export function Intro() {
 
           <div className="mt-auto flex flex-col gap-2">
             <span className="h-px bg-line" aria-hidden="true" />
-            <ContactLinks variant="card" />
+            <ContactLinks variant="card" end={<VisitorPill />} />
           </div>
         </article>
 

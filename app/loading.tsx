@@ -8,7 +8,10 @@ export default function Loading() {
   return (
     <div className="min-h-[100dvh] pb-4" aria-busy="true">
       <p className="sr-only">Loading</p>
-      <section className="grid gap-3 pt-4 md:pt-6 lg:grid-cols-12 lg:gap-4">
+      <div className="flex justify-center pt-4 md:pt-6">
+        <Bone className="h-6 w-[13.5rem] rounded-full" />
+      </div>
+      <section className="grid gap-3 pt-3 md:pt-4 lg:grid-cols-12 lg:gap-4">
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-4 lg:gap-4">
           <article className={`${cardBase} flex flex-1 flex-col gap-5 p-5`}>
             <div className="flex flex-col gap-2">

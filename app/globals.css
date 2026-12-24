@@ -40,7 +40,7 @@
   --text-4xl--line-height: 2rem;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* Fine pointers only. Coarse and touch hover must not stick. */
@@ -154,6 +154,11 @@ button,
     animation: none;
     opacity: 0;
   }
+}
+
+/* Visitor pill arrow stays orange, with no pulse. */
+.visitor-arrow {
+  color: #fb923c;
 }
 
 /* Release pipeline state machine. */

@@ -15,10 +15,10 @@ type Span = "wide" | "tall" | "square" | "feature";
 
 /** Fixed row heights (124 / 140 / 156px) keep every tile's size known before load. */
 const spanClass: Record<Span, string> = {
-  feature: "col-span-2 row-span-2",
-  wide: "col-span-2 row-span-1",
-  tall: "col-span-1 row-span-2",
-  square: "col-span-1 row-span-1",
+  feature: "col-span-2 row-span-2 h-[260px] md:h-[292px] lg:h-[328px]",
+  wide: "col-span-2 row-span-1 h-[124px] md:h-[140px] lg:h-[156px]",
+  tall: "col-span-1 row-span-2 h-[260px] md:h-[292px] lg:h-[328px]",
+  square: "col-span-1 row-span-1 h-[124px] md:h-[140px] lg:h-[156px]",
 };
 
 type MediaCard = { span: Span; category: string; title: string };
@@ -39,6 +39,7 @@ const mediaCards: MediaCard[] = [
 ];
 
 const widget = `${cardBase} flex min-h-0 flex-col gap-2 overflow-hidden p-3.5`;
+const widgetTight = `${cardBase} flex min-h-0 flex-col overflow-hidden`;
 
 const goals = [
   { label: "Hike every month in 2027", done: false },
@@ -51,10 +52,10 @@ const goals = [
 
 export function Bento() {
   const doneCount = goals.filter((g) => g.done).length;
-  const [feature, , sketch, shirt, squareUi, flare, poster, sticker, exp1, side, icons, exp2] = mediaCards;
+  const [feature, , sketch, shirt, squareUi, flare, poster, sticker, exp1, , icons, exp2] = mediaCards;
 
   return (
-    <div className="grid grid-flow-dense auto-rows-[124px] grid-cols-2 gap-3 md:auto-rows-[140px] md:grid-cols-3 lg:auto-rows-[156px] lg:grid-cols-4 lg:gap-4">
+    <div className="grid grid-flow-dense grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
       <article className={`${mediaCard} ${spanClass[feature.span]}`}>
         <KitabuShot />
       </article>
@@ -69,16 +70,16 @@ export function Bento() {
         <LooseCutShot />
       </article>
 
-      <article className={`${widget} ${spanClass.tall} gap-1.5 p-3`}>
+      <article className={`${widgetTight} col-span-2 row-span-2 h-[260px] gap-1.5 p-3 md:col-span-1 md:h-[292px] lg:h-[328px]`}>
         <div className="flex items-center justify-between">
           <h3 className="text-base font-normal text-fg">Goals</h3>
           <span className="font-mono text-2xs tabular-nums text-micro">
             {doneCount}/{goals.length}
           </span>
         </div>
-        <ul className="flex min-h-0 flex-1 flex-col justify-between gap-1 text-xs">
+        <ul className="flex min-h-0 flex-1 flex-col justify-start gap-1 text-xs">
           {goals.map((g) => (
-            <li key={g.label} className={`min-w-0 break-anywhere leading-4 ${g.done ? "text-label line-through" : "text-body"}`}>
+            <li key={g.label} className={`min-w-0 whitespace-nowrap leading-4 ${g.done ? "text-label line-through" : "text-body"}`}>
               <span className="font-mono" aria-hidden="true">
                 {g.done ? "[x] " : "[ ] "}
               </span>
@@ -89,7 +90,7 @@ export function Bento() {
         </ul>
       </article>
 
-      <article className={`${mediaCard} ${spanClass[flare.span]}`}>
+      <article className={`${mediaCard} col-span-2 row-span-2 aspect-[16/9] h-auto w-full self-start`}>
         <FlareShot />
       </article>
       <article className={`${mediaCard} ${spanClass[poster.span]}`}>
@@ -100,22 +101,22 @@ export function Bento() {
           width={768}
           height={1024}
           bg="#000000"
-          fit="contain"
+          position="left-top"
         />
       </article>
 
-      <article className={`${widget} col-span-2 row-span-2 md:row-span-1`}>
+      <article className={`${widgetTight} col-span-2 row-span-1 h-[124px] gap-1 p-2.5 md:h-[140px] md:p-3 lg:h-[156px]`}>
         <h3 className="text-base font-normal text-fg">What excites me / Wish I&apos;d designed</h3>
-        <p className="text-sm text-body">Redesign the Standard Chartered bank app</p>
-        <p className="text-sm text-label">Create my own font by July 2027</p>
-        <p className="text-sm text-label">Grow FotoAlly into a fully fledged startup</p>
+        <p className="whitespace-nowrap text-sm text-body">Redesign the Standard Chartered bank app</p>
+        <p className="whitespace-nowrap text-sm text-label">Create my own font by July 2027</p>
+        <p className="whitespace-nowrap text-sm text-label">Grow FotoAlly into a fully fledged startup</p>
       </article>
 
       <LooseCutFlatlay className={`${mediaCard} ${spanClass[sticker.span]}`} />
       <article className={`${mediaCard} ${spanClass[exp1.span]}`}>
         <VeridianShot />
       </article>
-      <article className={`${mediaCard} ${spanClass[side.span]}`}>
+      <article className={`${mediaCard} ${spanClass.feature}`}>
         <DeskStill
           src="/creative-desk/loose-cut-posters.webp"
           alt="Loose Cut outdoor posters. Three framed boards on a paved plaza: Say less? Nah, say everything; Unfiltered Uncut Unmuted; and The real conversation starts when the cameras stop."
@@ -123,7 +124,6 @@ export function Bento() {
           width={1024}
           height={682}
           bg="#14351a"
-          fit="contain"
         />
       </article>
 

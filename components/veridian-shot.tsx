@@ -11,7 +11,7 @@ type Slide = { src: string; title: string; width: number; height: number; bg: st
 
 const DIR = "/creative-desk/veridian";
 
-/** Veridian Axis brand slides. 16:9 frames with type that must stay uncropped. */
+/** Veridian Axis brand slides. 16:9 frames fill the tile; overlay keeps the full uncropped slide. */
 export const veridianSlides: Slide[] = [
   { src: `${DIR}/01-harnessing-elements.webp`, title: "Harnessing global elements", width: 1920, height: 1080, bg: "#141a1a" },
   { src: `${DIR}/02-systemic-containment.webp`, title: "Systemic containment", width: 1024, height: 576, bg: "#555356" },
@@ -125,7 +125,7 @@ export function VeridianShot() {
                 height={s.height}
                 loading={i === 0 ? "lazy" : "eager"}
                 defer={i === 0}
-                className={`absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200 ease-out motion-reduce:transition-none ${
                   i === index ? "opacity-100" : "opacity-0"
                 }`}
               />

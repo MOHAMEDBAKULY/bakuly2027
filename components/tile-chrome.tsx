@@ -5,12 +5,22 @@ import { useRef, type TouchEvent } from "react";
 /** Image tiles: the outer card is the only frame; media is clipped to its radius. */
 export const mediaCard = "relative min-h-0 overflow-hidden rounded-2xl border border-line bg-card";
 
-/** Slide count only: small type, bottom-right, readable on any artwork. */
-export function TileCount({ index, count }: { index: number; count: number }) {
+/** Slide count only: small type, readable on any artwork. */
+export function TileCount({
+  index,
+  count,
+  placement = "bottom-right",
+}: {
+  index: number;
+  count: number;
+  placement?: "bottom-right" | "footer-center";
+}) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute bottom-1.5 right-1.5 z-20 rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.88)] px-1.5 py-0.5 font-mono text-2xs tabular-nums text-[#F2F2F2] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md"
+      className={`pointer-events-none absolute bottom-1.5 z-20 rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.88)] px-1.5 py-0.5 font-mono text-2xs tabular-nums text-[#F2F2F2] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md ${
+        placement === "footer-center" ? "left-1/2 -translate-x-1/2" : "right-1.5"
+      }`}
     >
       {index + 1} / {count}
     </span>

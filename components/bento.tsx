@@ -1,3 +1,4 @@
+import { FlareShot } from "./flare-shot";
 import { KitabuShot } from "./kitabu-shot";
 import { HistoricalPostersSlot } from "./historical-posters";
 import { LooseCutFlatlay } from "./loose-cut-flatlay";
@@ -26,7 +27,7 @@ const mediaCards: MediaCard[] = [
   { span: "square", category: "Process", title: "Process sketch (dummy)" },
   { span: "square", category: "Merch", title: "Merchandise" },
   { span: "square", category: "UI shot", title: "Square UI shot (dummy)" },
-  { span: "wide", category: "Motion", title: "Motion study (dummy)" },
+  { span: "feature", category: "Brand", title: "FLARE" },
   { span: "tall", category: "Poster", title: "Event poster (dummy)" },
   { span: "square", category: "Artifact", title: "Loose Cut · Shufa Aliku" },
   { span: "square", category: "Playground", title: "Experiment 01 (dummy)" },
@@ -55,7 +56,7 @@ const goals = [
 
 export function Bento() {
   const doneCount = goals.filter((g) => g.done).length;
-  const [feature, , sketch, shirt, squareUi, motion, poster, sticker, exp1, side, icons, exp2] = mediaCards;
+  const [feature, , sketch, shirt, squareUi, flare, poster, sticker, exp1, side, icons, exp2] = mediaCards;
 
   return (
     <div className="grid grid-flow-dense auto-rows-[124px] grid-cols-2 gap-3 md:auto-rows-[140px] md:grid-cols-3 lg:auto-rows-[156px] lg:grid-cols-4 lg:gap-4">
@@ -93,7 +94,9 @@ export function Bento() {
         </ul>
       </article>
 
-      <MediaTile c={motion} />
+      <article className={`${mediaCard} ${spanClass[flare.span]}`}>
+        <FlareShot />
+      </article>
       <MediaTile c={poster} />
 
       <article className={`${widget} col-span-2 row-span-2 md:row-span-1`}>

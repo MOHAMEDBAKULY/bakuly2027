@@ -128,7 +128,7 @@ export function ContactLinks({ variant, end }: { variant: "card" | "footer"; end
   return variant === "card" ? (
     <div className="flex flex-col">
       {links}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         {icons}
         {end}
       </div>

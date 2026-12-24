@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { contact, profile } from "@/lib/content";
 
-
 const primary: { href: string; text: string; label?: string }[] = [
   { href: contact.email, text: profile.email },
   { href: contact.cv, text: "CV", label: "View CV" },
@@ -22,18 +21,6 @@ const iconProps = {
 
 /* Glyphs adapted from Feather (MIT). */
 const social: { href: string; name: string; tone: string; icon: ReactNode }[] = [
-  {
-    href: contact.instagram,
-    name: "Instagram",
-    tone: "social-instagram",
-    icon: (
-      <svg {...iconProps}>
-        <rect x="2" y="2" width="20" height="20" rx="5" />
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-        <path d="M17.5 6.5h.01" />
-      </svg>
-    ),
-  },
   {
     href: contact.twitter,
     name: "X",
@@ -56,16 +43,6 @@ const social: { href: string; name: string; tone: string; icon: ReactNode }[] = 
       </svg>
     ),
   },
-  {
-    href: contact.github,
-    name: "GitHub",
-    tone: "social-github",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-      </svg>
-    ),
-  },
 ];
 
 /* No boxes: the inline-flex height is the tap area (40px below lg). Colour changes are instant. */
@@ -84,11 +61,21 @@ const underline =
 function PrimaryLink({ href, text, label, className }: { href: string; text: string; label?: string; className: string }) {
   const content = <span className={underline}>{text}</span>;
   const cls = `group pressable inline-flex min-w-0 items-center rounded-sm break-anywhere ${className}`;
-  return href.startsWith("/") ? (
-    <Link href={href} aria-label={label} className={cls}>
-      {content}
-    </Link>
-  ) : (
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} aria-label={label} className={cls}>
+        {content}
+      </Link>
+    );
+  }
+  if (href.startsWith("mailto:")) {
+    return (
+      <a href={href} aria-label={label} className={cls}>
+        {content}
+      </a>
+    );
+  }
+  return (
     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={cls}>
       {content}
       <span className="sr-only"> (opens in a new tab)</span>

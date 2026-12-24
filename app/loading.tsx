@@ -36,7 +36,7 @@ export default function Loading() {
             <div className="mt-auto flex flex-col gap-2">
               <span className="h-px bg-line" aria-hidden="true" />
               <Bone className="h-10 w-full rounded-md lg:h-8" />
-              <Bone className="h-10 w-40 rounded-md lg:h-8" />
+              <Bone className="h-10 w-full rounded-md lg:h-8" />
             </div>
           </article>
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { contact, profile } from "@/lib/content";
+import { VisitorMark } from "./visitor-mark";
 
 const primary: { href: string; text: string; label?: string }[] = [
   { href: contact.email, text: profile.email },
@@ -127,7 +128,10 @@ export function ContactLinks({ variant }: { variant: "card" | "footer" }) {
   return variant === "card" ? (
     <div className="flex flex-col">
       {links}
-      {icons}
+      <div className="flex min-h-10 items-center justify-between gap-2 lg:min-h-8">
+        {icons}
+        <VisitorMark />
+      </div>
     </div>
   ) : (
     <div className="flex flex-wrap items-center gap-x-5">

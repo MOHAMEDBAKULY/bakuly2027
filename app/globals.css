@@ -19,6 +19,8 @@
   --color-body: rgb(255 255 255 / 0.86);
   --color-label: rgb(255 255 255 / 0.56);
   --color-micro: rgb(255 255 255 / 0.47);
+  /* Magazine-cover gold: already on the dashboard, high contrast on canvas and card. */
+  --color-visitor: #f5c208;
 
   /* micro 10 · label 11 · body 13 · h3/body 14 · h2 16/18 · h1 24/26 */
   --text-*: initial;
@@ -257,6 +259,18 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-fg);
   outline-offset: 2px;
+}
+
+.visitor-mark {
+  color: var(--color-visitor);
+  text-decoration: underline;
+  text-decoration-color: rgb(245 194 8 / 0.45);
+  text-underline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .visitor-mark:hover {
+    text-decoration-color: var(--color-visitor);
+  }
 }
 
 /* Brand marquee: 4 slots per visible width, duplicated track loops at -50%. */

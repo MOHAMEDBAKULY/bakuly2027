@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { formatCount, ordinalSuffix } from "@/lib/ordinal";
 
 const pillClass =
-  "pressable inline-flex h-6 max-w-full items-center justify-center gap-1 rounded-full border border-dashed border-[rgb(255_255_255_/_0.35)] bg-[rgb(87_87_87_/_0.06)] px-2 font-mono text-2xs font-bold tabular-nums text-label";
+  "pressable inline-flex h-6 max-w-full items-center justify-center gap-1 overflow-hidden rounded-full border border-dashed border-[rgb(255_255_255_/_0.35)] bg-[rgb(87_87_87_/_0.06)] px-2 font-mono text-[9px] font-medium leading-3 tabular-nums text-label";
 
 export function VisitorPill() {
   const [count, setCount] = useState<number | "loading" | "error">("loading");

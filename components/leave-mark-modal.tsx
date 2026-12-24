@@ -18,10 +18,24 @@ type Stroke = { color: string; size: number; erase: boolean; points: Point[] };
 type Snapshot = { background: string; strokes: Stroke[] };
 
 const iconBtn =
-  "pressable inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-label hover:bg-hover hover:text-fg disabled:opacity-40";
+  "pressable inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-label hover:bg-hover hover:text-fg disabled:opacity-40";
 
 function cloneStrokes(strokes: Stroke[]): Stroke[] {
   return strokes.map((stroke) => ({ ...stroke, points: stroke.points.map((point) => ({ ...point })) }));
+}
+
+function canvasLogicalHeight(canvas: HTMLCanvasElement) {
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width < 1) return CANVAS_SIZE;
+  return Math.max(1, Math.round(CANVAS_SIZE * (rect.height / rect.width)));
+}
+
+function syncCanvasBitmap(canvas: HTMLCanvasElement) {
+  const nextH = canvasLogicalHeight(canvas);
+  if (canvas.width !== CANVAS_SIZE || canvas.height !== nextH) {
+    canvas.width = CANVAS_SIZE;
+    canvas.height = nextH;
+  }
 }
 
 function paint(canvas: HTMLCanvasElement, background: string, strokes: Stroke[]) {
@@ -31,7 +45,7 @@ function paint(canvas: HTMLCanvasElement, background: string, strokes: Stroke[])
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = background;
-  ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   for (const stroke of strokes) {
@@ -40,9 +54,9 @@ function paint(canvas: HTMLCanvasElement, background: string, strokes: Stroke[])
     ctx.beginPath();
     const [first, ...rest] = stroke.points;
     if (!first) continue;
-    ctx.moveTo(first.x, first.y);
-    if (rest.length === 0) ctx.lineTo(first.x + 0.01, first.y);
-    for (const point of rest) ctx.lineTo(point.x, point.y);
+    ctx.moveTo(first.x * canvas.width, first.y * canvas.height);
+    if (rest.length === 0) ctx.lineTo(first.x * canvas.width + 0.01, first.y * canvas.height);
+    for (const point of rest) ctx.lineTo(point.x * canvas.width, point.y * canvas.height);
     ctx.stroke();
   }
   ctx.restore();
@@ -81,7 +95,15 @@ export function LeaveMarkModal({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (canvas) paint(canvas, background, strokes);
+    if (!canvas) return;
+    const draw = () => {
+      syncCanvasBitmap(canvas);
+      paint(canvas, background, strokes);
+    };
+    draw();
+    const observer = new ResizeObserver(draw);
+    observer.observe(canvas);
+    return () => observer.disconnect();
   }, [background, strokes]);
 
   const snapshot = (): Snapshot => ({ background, strokes: cloneStrokes(strokes) });
@@ -97,8 +119,8 @@ export function LeaveMarkModal({
     const canvas = event.currentTarget;
     const rect = canvas.getBoundingClientRect();
     return {
-      x: ((event.clientX - rect.left) / rect.width) * CANVAS_SIZE,
-      y: ((event.clientY - rect.top) / rect.height) * CANVAS_SIZE,
+      x: (event.clientX - rect.left) / rect.width,
+      y: (event.clientY - rect.top) / rect.height,
     };
   };
 
@@ -163,7 +185,16 @@ export function LeaveMarkModal({
     setSaving(true);
     setError(null);
     try {
-      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = CANVAS_SIZE;
+      exportCanvas.height = CANVAS_SIZE;
+      const exportCtx = exportCanvas.getContext("2d");
+      if (!exportCtx) throw new Error("Could not save the sketch.");
+      exportCtx.fillStyle = background;
+      exportCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+      const drawH = Math.min(CANVAS_SIZE, canvas.height);
+      exportCtx.drawImage(canvas, 0, Math.round((CANVAS_SIZE - drawH) / 2), CANVAS_SIZE, drawH);
+      const blob = await new Promise<Blob | null>((resolve) => exportCanvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("Could not save the sketch.");
       const form = new FormData();
       form.set("name", name);
@@ -180,7 +211,7 @@ export function LeaveMarkModal({
   };
 
   const inkButtons = (
-    <div className="flex items-center gap-1.5" role="group" aria-label="Ink">
+    <div className="flex items-center gap-[3px]" role="group" aria-label="Ink">
       {INKS.map((color) => {
         const selected = ink === color.value && !eraser;
         return (
@@ -189,7 +220,7 @@ export function LeaveMarkModal({
             type="button"
             aria-label={color.label}
             aria-pressed={selected}
-            className={`h-5 w-5 shrink-0 rounded-full border ${selected ? "border-fg ring-2 ring-fg ring-offset-1 ring-offset-card" : "border-line-strong"}`}
+            className={`h-4 w-4 shrink-0 rounded-full border ${selected ? "border-fg ring-2 ring-fg ring-offset-1 ring-offset-[#111111]" : "border-line-strong"}`}
             style={{ background: color.value }}
             onClick={() => {
               setInk(color.value);
@@ -223,9 +254,9 @@ export function LeaveMarkModal({
         </div>
 
         <div className="relative mb-2 shrink-0">
-          <div className="flex items-center gap-1.5">
+          <div className="flex h-10 items-center gap-1.5 rounded-[14px] border border-[rgb(255_255_255_/_0.1)] bg-[#111111] px-2 md:h-[42px]">
             <div className="flex items-center gap-1 md:hidden">
-              <span className="h-5 w-5 rounded-full border border-line-strong" style={{ background: ink }} aria-hidden="true" />
+              <span className="h-4 w-4 rounded-full border border-line-strong" style={{ background: ink }} aria-hidden="true" />
               <button
                 type="button"
                 aria-label="Choose color"
@@ -239,8 +270,9 @@ export function LeaveMarkModal({
               </button>
             </div>
             <div className="hidden md:block">{inkButtons}</div>
+            <span className="h-3 w-px shrink-0 bg-[rgb(255_255_255_/_0.2)]" aria-hidden="true" />
             <label
-              className="relative inline-flex h-6 w-6 shrink-0 cursor-pointer overflow-hidden rounded-md border border-line-strong"
+              className="relative inline-flex h-4 w-5 shrink-0 cursor-pointer overflow-hidden rounded-[4px] border border-[rgb(255_255_255_/_0.45)] md:h-[18px] md:w-[22px]"
               title="Canvas background"
             >
               <span className="sr-only">Canvas background</span>
@@ -253,6 +285,7 @@ export function LeaveMarkModal({
               />
               <span className="block h-full w-full" style={{ background }} />
             </label>
+            <span className="hidden h-3.5 w-px shrink-0 bg-[rgb(255_255_255_/_0.15)] md:block" aria-hidden="true" />
             <label className="flex min-w-0 shrink items-center gap-1 text-xs text-label">
               Size
               <input
@@ -261,26 +294,26 @@ export function LeaveMarkModal({
                 max={60}
                 value={size}
                 aria-label="Size"
-                className="h-8 w-12 accent-fg md:w-16"
+                className="h-8 w-12 accent-fg md:w-[60px]"
                 onChange={(event) => setSize(Number(event.target.value))}
               />
               <span className="w-7 font-mono text-2xs tabular-nums text-label">{size}px</span>
             </label>
             <div className="ml-auto flex items-center">
               <button type="button" aria-label="Undo" className={iconBtn} onClick={undo} disabled={past.length === 0}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M9 14 4 9l5-5" />
                   <path d="M4 9h10a6 6 0 1 1 0 12h-3" />
                 </svg>
               </button>
               <button type="button" aria-label="Redo" className={iconBtn} onClick={redoStroke} disabled={redo.length === 0}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="m15 14 5-5-5-5" />
                   <path d="M20 9H10a6 6 0 1 0 0 12h3" />
                 </svg>
               </button>
               <button type="button" aria-label="Reset canvas" className={iconBtn} onClick={resetCanvas}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M3 12a9 9 0 1 0 3-6.7" />
                   <path d="M3 4v5h5" />
                 </svg>
@@ -292,7 +325,7 @@ export function LeaveMarkModal({
                 className={`${iconBtn} ${eraser ? "bg-hover-2 text-fg" : ""}`}
                 onClick={() => setEraser((value) => !value)}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="m7 21-4-4 11-11 4 4-11 11z" />
                   <path d="m14 6 4 4" />
                   <path d="M5 21h14" />
@@ -307,7 +340,7 @@ export function LeaveMarkModal({
           ref={canvasRef}
           width={CANVAS_SIZE}
           height={CANVAS_SIZE}
-          className="mb-2 block aspect-square w-full shrink-0 cursor-crosshair rounded-2xl"
+          className="mb-2 block h-[min(14.5rem,30dvh)] w-full min-h-[8rem] shrink cursor-crosshair rounded-2xl md:h-[min(20rem,38dvh)]"
           style={{ touchAction: "none", background }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}

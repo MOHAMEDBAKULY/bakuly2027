@@ -57,7 +57,9 @@ export function LeaveMarkModal({
 }) {
   const titleId = useId();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasWrapRef = useRef<HTMLDivElement>(null);
   const drawing = useRef(false);
+  const [canvasPx, setCanvasPx] = useState(CANVAS_SIZE);
   const [background, setBackground] = useState(DEFAULT_CANVAS);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [redo, setRedo] = useState<Snapshot[]>([]);
@@ -65,7 +67,6 @@ export function LeaveMarkModal({
   const [ink, setInk] = useState<(typeof INKS)[number]["value"]>(INKS[0].value);
   const [size, setSize] = useState(18);
   const [eraser, setEraser] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -83,6 +84,19 @@ export function LeaveMarkModal({
     const canvas = canvasRef.current;
     if (canvas) paint(canvas, background, strokes);
   }, [background, strokes]);
+
+  useEffect(() => {
+    const wrap = canvasWrapRef.current;
+    if (!wrap) return;
+    const update = () => {
+      const next = Math.max(160, Math.floor(Math.min(CANVAS_SIZE, wrap.clientWidth, wrap.clientHeight)));
+      setCanvasPx(next);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(wrap);
+    return () => observer.disconnect();
+  }, []);
 
   const snapshot = (): Snapshot => ({ background, strokes: cloneStrokes(strokes) });
 
@@ -179,39 +193,16 @@ export function LeaveMarkModal({
     }
   };
 
-  const inkButtons = (
-    <div className="flex items-center gap-1.5" role="group" aria-label="Ink">
-      {INKS.map((color) => {
-        const selected = ink === color.value && !eraser;
-        return (
-          <button
-            key={color.id}
-            type="button"
-            aria-label={color.label}
-            aria-pressed={selected}
-            className={`h-5 w-5 rounded-full border ${selected ? "border-fg ring-2 ring-fg ring-offset-1 ring-offset-card" : "border-line-strong"}`}
-            style={{ background: color.value }}
-            onClick={() => {
-              setInk(color.value);
-              setEraser(false);
-              setPaletteOpen(false);
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-
   return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-3">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center overflow-hidden px-3 py-2">
       <button type="button" aria-label="Close" className="absolute inset-0 bg-black/80" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[540px] flex-col overflow-y-auto rounded-2xl border border-line bg-card p-4 md:p-5"
+        className="relative z-10 flex max-h-[calc(100dvh-1rem)] w-full max-w-[540px] flex-col overflow-hidden rounded-2xl border border-line-strong bg-card p-3 shadow-[0_24px_64px_rgb(0_0_0_/_0.55)]"
       >
-        <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="mb-2 flex shrink-0 items-center justify-between gap-3">
           <h2 id={titleId} className="text-lg font-medium text-fg">
             Leave your mark
           </h2>
@@ -222,24 +213,29 @@ export function LeaveMarkModal({
           </button>
         </div>
 
-        <div className="relative mb-3 rounded-2xl border border-line bg-inner p-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 md:hidden">
-              <span className="h-5 w-5 rounded-full border border-line-strong" style={{ background: ink }} aria-hidden="true" />
-              <button
-                type="button"
-                aria-label="Choose color"
-                aria-expanded={paletteOpen}
-                className={iconBtn}
-                onClick={() => setPaletteOpen((open) => !open)}
-              >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-            </div>
-            <div className="hidden md:block">{inkButtons}</div>
-            <label className="relative inline-flex h-6 w-6 shrink-0 cursor-pointer overflow-hidden rounded-md border border-line-strong" title="Canvas background">
+        <div className="mb-2 flex shrink-0 flex-col gap-2">
+          <div className="flex items-center gap-1.5" role="group" aria-label="Ink">
+            {INKS.map((color) => {
+              const selected = ink === color.value && !eraser;
+              return (
+                <button
+                  key={color.id}
+                  type="button"
+                  aria-label={color.label}
+                  aria-pressed={selected}
+                  className={`h-5 w-5 shrink-0 rounded-full border ${selected ? "border-fg ring-2 ring-fg ring-offset-1 ring-offset-card" : "border-line-strong"}`}
+                  style={{ background: color.value }}
+                  onClick={() => {
+                    setInk(color.value);
+                    setEraser(false);
+                  }}
+                />
+              );
+            })}
+            <label
+              className="relative ml-0.5 inline-flex h-6 w-6 shrink-0 cursor-pointer overflow-hidden rounded-md border border-line-strong"
+              title="Canvas background"
+            >
               <span className="sr-only">Canvas background</span>
               <input
                 type="color"
@@ -250,7 +246,10 @@ export function LeaveMarkModal({
               />
               <span className="block h-full w-full" style={{ background }} />
             </label>
-            <label className="flex shrink-0 items-center gap-1.5 text-xs text-label">
+          </div>
+
+          <div className="flex items-center gap-2">
+            <label className="flex min-w-0 shrink items-center gap-1.5 text-xs text-label">
               Size
               <input
                 type="range"
@@ -258,7 +257,7 @@ export function LeaveMarkModal({
                 max={60}
                 value={size}
                 aria-label="Size"
-                className="h-8 w-14 accent-fg md:w-20"
+                className="h-8 w-16 accent-fg md:w-24"
                 onChange={(event) => setSize(Number(event.target.value))}
               />
               <span className="w-8 font-mono text-xs tabular-nums text-label">{size}px</span>
@@ -297,22 +296,23 @@ export function LeaveMarkModal({
               </button>
             </div>
           </div>
-          {paletteOpen ? <div className="mt-2 md:hidden">{inkButtons}</div> : null}
         </div>
 
-        <canvas
-          ref={canvasRef}
-          width={CANVAS_SIZE}
-          height={CANVAS_SIZE}
-          className="mx-auto mb-3 aspect-square h-[min(512px,calc(100dvh-26rem))] w-auto max-w-full cursor-crosshair rounded-2xl"
-          style={{ touchAction: "none", background }}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={endStroke}
-          onPointerCancel={endStroke}
-        />
+        <div ref={canvasWrapRef} className="mb-2 flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden">
+          <canvas
+            ref={canvasRef}
+            width={CANVAS_SIZE}
+            height={CANVAS_SIZE}
+            className="block shrink-0 cursor-crosshair rounded-2xl"
+            style={{ touchAction: "none", background, width: canvasPx, height: canvasPx }}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={endStroke}
+            onPointerCancel={endStroke}
+          />
+        </div>
 
-        <label className="mb-1 text-sm text-label" htmlFor="visitor-name">
+        <label className="sr-only" htmlFor="visitor-name">
           Your name
         </label>
         <input
@@ -320,39 +320,41 @@ export function LeaveMarkModal({
           value={name}
           onChange={(event) => setName(event.target.value)}
           autoComplete="name"
-          className="h-10 rounded-xl border border-line bg-inner px-3 text-sm text-fg outline-none"
+          placeholder="Your name"
+          className="h-12 w-full shrink-0 rounded-xl border border-line-strong bg-inner px-3 text-base text-fg outline-none placeholder:text-label"
         />
-        <p className="mb-3 mt-1 text-right font-mono text-2xs tabular-nums text-micro">
+        <p className="mb-2 mt-1 shrink-0 text-right font-mono text-2xs tabular-nums text-micro">
           {wordCount(name)}/{NAME_WORD_LIMIT} words
         </p>
 
-        <label className="mb-1 text-sm text-label" htmlFor="visitor-message">
+        <label className="sr-only" htmlFor="visitor-message">
           Leave a message...
         </label>
         <textarea
           id="visitor-message"
           value={message}
           onChange={(event) => setMessage(event.target.value)}
+          placeholder="Leave a message..."
           rows={3}
-          className="min-h-[4.5rem] resize-none rounded-xl border border-line bg-inner px-3 py-2 text-sm text-fg outline-none"
+          className="h-16 w-full shrink-0 resize-none rounded-xl border border-line-strong bg-inner px-3 py-2.5 text-base text-fg outline-none placeholder:text-label"
         />
-        <p className="mt-1 text-right font-mono text-2xs tabular-nums text-micro">
+        <p className="mt-1 shrink-0 text-right font-mono text-2xs tabular-nums text-micro">
           {wordCount(message)}/{MESSAGE_WORD_LIMIT} words
         </p>
 
-        {error ? <p className="mt-2 text-sm text-[#ef4444]">{error}</p> : null}
+        {error ? <p className="mt-2 shrink-0 text-sm text-[#ef4444]">{error}</p> : null}
 
-        <div className="mt-4 flex justify-end gap-2">
+        <div className="mt-3 flex shrink-0 justify-end gap-2">
           <button
             type="button"
-            className="pressable inline-flex h-10 items-center rounded-full border border-line px-4 text-sm font-medium text-fg"
+            className="pressable inline-flex h-11 items-center rounded-full border border-line-strong px-4 text-sm font-medium text-fg"
             onClick={onClose}
           >
             Cancel
           </button>
           <button
             type="button"
-            className="pressable inline-flex h-10 items-center rounded-full bg-fg px-4 text-sm font-medium text-canvas disabled:opacity-60"
+            className="pressable inline-flex h-11 items-center rounded-full bg-fg px-4 text-sm font-medium text-canvas disabled:opacity-60"
             onClick={() => void save()}
             disabled={saving}
           >

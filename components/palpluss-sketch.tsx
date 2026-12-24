@@ -4,18 +4,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ShimmerImage } from "./shimmer-image";
 import { TileCount, useOverlaySwipe } from "./tile-chrome";
 
-type View = "grid" | "final" | "campaign";
+type View = "grid" | "final";
 
-const views: {
-  id: View;
-  label: string;
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  bg: string;
-  fit: "cover" | "contain";
-}[] = [
+const views: { id: View; label: string; src: string; alt: string; width: number; height: number; bg: string }[] = [
   {
     id: "grid",
     label: "Grid",
@@ -24,7 +15,6 @@ const views: {
     width: 2153,
     height: 1083,
     bg: "#121212",
-    fit: "cover",
   },
   {
     id: "final",
@@ -34,25 +24,14 @@ const views: {
     width: 2160,
     height: 1080,
     bg: "#000000",
-    fit: "cover",
-  },
-  {
-    id: "campaign",
-    label: "Campaign",
-    src: "/creative-desk/palpluss/palpluss-campaign.webp",
-    alt: "Palpluss campaign slide. Skip Daraja, Start shipping, with STK Push, B2C payouts, and webhooks, beside a phone showing the product.",
-    width: 768,
-    height: 1024,
-    bg: "#000000",
-    fit: "contain",
   },
 ];
 
-const viewIndex = (v: View) => views.findIndex((item) => item.id === v);
-const wrap = (i: number) => (i + views.length) % views.length;
+const other = (v: View): View => (v === "grid" ? "final" : "grid");
+const viewIndex = (v: View) => (v === "grid" ? 0 : 1);
 
 /**
- * Process sketch tile: Palpluss construction grid, final lockup, and campaign slide.
+ * Process sketch tile: Palpluss construction grid and final lockup.
  * The tile shows the artwork and a slide count; the overlay keeps the view toggle.
  */
 export function PalplussSketch({ className = "" }: { className?: string }) {
@@ -62,8 +41,7 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const groupId = useId();
   const active = views.find((v) => v.id === view) ?? views[0];
-  const step = (delta: number) => setView(views[wrap(viewIndex(view) + delta)].id);
-  const swipe = useOverlaySwipe((dir) => step(dir));
+  const swipe = useOverlaySwipe(() => setView(other));
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -83,12 +61,9 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
-      step(-1);
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      step(1);
+      setView(other);
     }
   };
 
@@ -137,9 +112,9 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
               width={v.width}
               height={v.height}
               loading="lazy"
-              className={`absolute inset-0 h-full w-full object-center transition-opacity duration-200 motion-reduce:transition-none ${
-                v.fit === "contain" ? "object-contain" : "object-cover"
-              } ${v.id === view ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200 motion-reduce:transition-none ${
+                v.id === view ? "opacity-100" : "opacity-0"
+              }`}
             />
           ))}
         </button>
@@ -161,7 +136,7 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
             e.preventDefault();
             e.stopPropagation();
-            step(e.key === "ArrowRight" ? 1 : -1);
+            setView(other);
           }
         }}
         onClick={(e) => {
@@ -171,16 +146,22 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
       >
         {open ? (
           <div className="flex w-full max-w-[min(96vw,1280px)] flex-col items-center gap-3 px-3" {...swipe}>
-            <div className="relative flex max-h-[78dvh] w-full items-center justify-center">
-              <img
-                src={active.src}
-                alt={active.alt}
-                width={active.width}
-                height={active.height}
-                decoding="async"
-                className="max-h-[78dvh] w-auto max-w-full rounded-2xl border border-line object-contain"
-                style={{ backgroundColor: active.bg }}
-              />
+            <div
+              className="relative aspect-[2/1] w-full max-h-[78dvh] overflow-hidden rounded-2xl border border-line"
+              style={{ backgroundColor: active.bg }}
+            >
+              {views.map((v) => (
+                <img
+                  key={v.id}
+                  src={v.src}
+                  alt={v.id === view ? v.alt : ""}
+                  width={v.width}
+                  height={v.height}
+                  className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 motion-reduce:transition-none ${
+                    v.id === view ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              ))}
             </div>
             <div className="flex items-center gap-2">
               {toggle}

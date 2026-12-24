@@ -17,6 +17,7 @@ export function DeskStill({
   width,
   height,
   bg,
+  fit = "cover",
 }: {
   src: string;
   alt: string;
@@ -24,6 +25,7 @@ export function DeskStill({
   width: number;
   height: number;
   bg: string;
+  fit?: "cover" | "contain";
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -72,7 +74,7 @@ export function DeskStill({
           width={width}
           height={height}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className={`absolute inset-0 h-full w-full object-center ${fit === "contain" ? "object-contain" : "object-cover"}`}
         />
       </button>
       {open

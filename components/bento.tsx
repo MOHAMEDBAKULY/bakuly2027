@@ -101,9 +101,9 @@ export function Bento() {
 
       <article className={`${widget} col-span-2 row-span-2 md:row-span-1`}>
         <h3 className="text-base font-normal text-fg">What excites me / Wish I&apos;d designed</h3>
-        <p className="text-sm text-body">Dummy POV line one about a product worth admiring.</p>
-        <p className="text-sm text-label">Dummy POV line two on why it works.</p>
-        <p className="text-sm text-label">Dummy POV line three, what to steal.</p>
+        <p className="text-sm text-body">Redesign the Standard Chartered bank app</p>
+        <p className="text-sm text-label">Create my own font by July 2027</p>
+        <p className="text-sm text-label">Grow FotoAlly into a fully fledged startup</p>
       </article>
 
       <LooseCutFlatlay className={`${mediaCard} ${spanClass[sticker.span]}`} />

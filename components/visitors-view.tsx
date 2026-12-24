@@ -34,15 +34,15 @@ export function VisitorsView({ initialMarks }: { initialMarks: SketchMark[] }) {
       {marks.length > 0 ? (
         <ul className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {marks.map((mark) => (
-            <li key={mark.id} className="overflow-hidden rounded-2xl border border-line bg-card">
+            <li key={mark.id} className="rounded-[30px] border-2 border-[rgb(171_171_171_/_0.25)] bg-[#0f0f0f] p-2">
               <img
                 src={mark.imageUrl}
                 alt=""
                 width={512}
                 height={512}
-                className="aspect-square w-full object-cover"
+                className="aspect-square w-full rounded-[20px] border border-dashed border-[rgb(255_255_255_/_0.4)] bg-[#111111] object-cover"
               />
-              <div className="flex flex-col gap-1 p-3">
+              <div className="flex flex-col gap-0.5 px-1 pb-1 pt-2">
                 <p className="text-sm font-semibold text-fg">{mark.name}</p>
                 <p className="text-xs text-label">{mark.message}</p>
               </div>

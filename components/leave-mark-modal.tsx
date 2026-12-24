@@ -57,9 +57,7 @@ export function LeaveMarkModal({
 }) {
   const titleId = useId();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const canvasWrapRef = useRef<HTMLDivElement>(null);
   const drawing = useRef(false);
-  const [canvasPx, setCanvasPx] = useState(CANVAS_SIZE);
   const [background, setBackground] = useState(DEFAULT_CANVAS);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [redo, setRedo] = useState<Snapshot[]>([]);
@@ -67,6 +65,7 @@ export function LeaveMarkModal({
   const [ink, setInk] = useState<(typeof INKS)[number]["value"]>(INKS[0].value);
   const [size, setSize] = useState(18);
   const [eraser, setEraser] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -84,19 +83,6 @@ export function LeaveMarkModal({
     const canvas = canvasRef.current;
     if (canvas) paint(canvas, background, strokes);
   }, [background, strokes]);
-
-  useEffect(() => {
-    const wrap = canvasWrapRef.current;
-    if (!wrap) return;
-    const update = () => {
-      const next = Math.max(160, Math.floor(Math.min(CANVAS_SIZE, wrap.clientWidth, wrap.clientHeight)));
-      setCanvasPx(next);
-    };
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(wrap);
-    return () => observer.disconnect();
-  }, []);
 
   const snapshot = (): Snapshot => ({ background, strokes: cloneStrokes(strokes) });
 
@@ -193,6 +179,29 @@ export function LeaveMarkModal({
     }
   };
 
+  const inkButtons = (
+    <div className="flex items-center gap-1.5" role="group" aria-label="Ink">
+      {INKS.map((color) => {
+        const selected = ink === color.value && !eraser;
+        return (
+          <button
+            key={color.id}
+            type="button"
+            aria-label={color.label}
+            aria-pressed={selected}
+            className={`h-5 w-5 shrink-0 rounded-full border ${selected ? "border-fg ring-2 ring-fg ring-offset-1 ring-offset-card" : "border-line-strong"}`}
+            style={{ background: color.value }}
+            onClick={() => {
+              setInk(color.value);
+              setEraser(false);
+              setPaletteOpen(false);
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+
   return createPortal(
     <div className="fixed inset-0 z-[60] flex items-center justify-center overflow-hidden px-3 py-2">
       <button type="button" aria-label="Close" className="absolute inset-0 bg-black/80" onClick={onClose} />
@@ -200,7 +209,7 @@ export function LeaveMarkModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 flex max-h-[calc(100dvh-1rem)] w-full max-w-[540px] flex-col overflow-hidden rounded-2xl border border-line-strong bg-card p-3 shadow-[0_24px_64px_rgb(0_0_0_/_0.55)]"
+        className="relative z-10 flex max-h-[calc(100dvh-1rem)] w-full max-w-[540px] flex-col overflow-hidden rounded-2xl border border-[rgb(255_255_255_/_0.1)] bg-card p-2.5 md:rounded-[20px] md:p-3"
       >
         <div className="mb-2 flex shrink-0 items-center justify-between gap-3">
           <h2 id={titleId} className="text-lg font-medium text-fg">
@@ -213,27 +222,25 @@ export function LeaveMarkModal({
           </button>
         </div>
 
-        <div className="mb-2 flex shrink-0 flex-col gap-2">
-          <div className="flex items-center gap-1.5" role="group" aria-label="Ink">
-            {INKS.map((color) => {
-              const selected = ink === color.value && !eraser;
-              return (
-                <button
-                  key={color.id}
-                  type="button"
-                  aria-label={color.label}
-                  aria-pressed={selected}
-                  className={`h-5 w-5 shrink-0 rounded-full border ${selected ? "border-fg ring-2 ring-fg ring-offset-1 ring-offset-card" : "border-line-strong"}`}
-                  style={{ background: color.value }}
-                  onClick={() => {
-                    setInk(color.value);
-                    setEraser(false);
-                  }}
-                />
-              );
-            })}
+        <div className="relative mb-2 shrink-0">
+          <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1 md:hidden">
+              <span className="h-5 w-5 rounded-full border border-line-strong" style={{ background: ink }} aria-hidden="true" />
+              <button
+                type="button"
+                aria-label="Choose color"
+                aria-expanded={paletteOpen}
+                className={iconBtn}
+                onClick={() => setPaletteOpen((open) => !open)}
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <div className="hidden md:block">{inkButtons}</div>
             <label
-              className="relative ml-0.5 inline-flex h-6 w-6 shrink-0 cursor-pointer overflow-hidden rounded-md border border-line-strong"
+              className="relative inline-flex h-6 w-6 shrink-0 cursor-pointer overflow-hidden rounded-md border border-line-strong"
               title="Canvas background"
             >
               <span className="sr-only">Canvas background</span>
@@ -246,10 +253,7 @@ export function LeaveMarkModal({
               />
               <span className="block h-full w-full" style={{ background }} />
             </label>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <label className="flex min-w-0 shrink items-center gap-1.5 text-xs text-label">
+            <label className="flex min-w-0 shrink items-center gap-1 text-xs text-label">
               Size
               <input
                 type="range"
@@ -257,10 +261,10 @@ export function LeaveMarkModal({
                 max={60}
                 value={size}
                 aria-label="Size"
-                className="h-8 w-16 accent-fg md:w-24"
+                className="h-8 w-12 accent-fg md:w-16"
                 onChange={(event) => setSize(Number(event.target.value))}
               />
-              <span className="w-8 font-mono text-xs tabular-nums text-label">{size}px</span>
+              <span className="w-7 font-mono text-2xs tabular-nums text-label">{size}px</span>
             </label>
             <div className="ml-auto flex items-center">
               <button type="button" aria-label="Undo" className={iconBtn} onClick={undo} disabled={past.length === 0}>
@@ -296,21 +300,20 @@ export function LeaveMarkModal({
               </button>
             </div>
           </div>
+          {paletteOpen ? <div className="mt-2 md:hidden">{inkButtons}</div> : null}
         </div>
 
-        <div ref={canvasWrapRef} className="mb-2 flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden">
-          <canvas
-            ref={canvasRef}
-            width={CANVAS_SIZE}
-            height={CANVAS_SIZE}
-            className="block shrink-0 cursor-crosshair rounded-2xl"
-            style={{ touchAction: "none", background, width: canvasPx, height: canvasPx }}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={endStroke}
-            onPointerCancel={endStroke}
-          />
-        </div>
+        <canvas
+          ref={canvasRef}
+          width={CANVAS_SIZE}
+          height={CANVAS_SIZE}
+          className="mb-2 block aspect-square w-full shrink-0 cursor-crosshair rounded-2xl"
+          style={{ touchAction: "none", background }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endStroke}
+          onPointerCancel={endStroke}
+        />
 
         <label className="sr-only" htmlFor="visitor-name">
           Your name

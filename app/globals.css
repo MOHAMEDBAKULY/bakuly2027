@@ -156,6 +156,35 @@ button,
   }
 }
 
+/* Visitor pill arrow: orange beep draws attention without changing the pill size. */
+.visitor-arrow {
+  color: #fb923c;
+}
+.visitor-arrow-beep {
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: #fb923c;
+  animation: visitor-arrow-beep 1.4s ease-out infinite;
+}
+@keyframes visitor-arrow-beep {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visitor-arrow-beep {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* Release pipeline state machine. */
 @keyframes release-spin {
   to {

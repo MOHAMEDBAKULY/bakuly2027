@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { contact, profile } from "@/lib/content";
 
+
 const primary: { href: string; text: string; label?: string }[] = [
   { href: contact.email, text: profile.email },
   { href: contact.cv, text: "CV", label: "View CV" },
@@ -96,7 +97,7 @@ function PrimaryLink({ href, text, label, className }: { href: string; text: str
 }
 
 /** Email, CV and social icons: one source for the intro card and the footer. */
-export function ContactLinks({ variant }: { variant: "card" | "footer" }) {
+export function ContactLinks({ variant, end }: { variant: "card" | "footer"; end?: ReactNode }) {
   const s = sizes[variant];
   const icons = (
     <ul className="-ml-3 flex lg:-ml-2">
@@ -127,7 +128,10 @@ export function ContactLinks({ variant }: { variant: "card" | "footer" }) {
   return variant === "card" ? (
     <div className="flex flex-col">
       {links}
-      {icons}
+      <div className="flex items-center justify-between gap-2">
+        {icons}
+        {end}
+      </div>
     </div>
   ) : (
     <div className="flex flex-wrap items-center gap-x-5">

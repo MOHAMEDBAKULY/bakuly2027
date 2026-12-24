@@ -11,7 +11,7 @@ type Slide = { src: string; title: string; width: number; height: number; bg: st
 
 const DIR = "/creative-desk/flare";
 
-/** FLARE brand guidelines slides, in deck order. Cover fills the tile; left-top keeps titles when the card crops. */
+/** FLARE brand guidelines slides, in deck order. The tile is 16:9 so the full slide stays visible. */
 export const flareSlides: Slide[] = [
   { src: `${DIR}/01-brand-philosophy.webp`, title: "Brand philosophy", width: 1024, height: 576, bg: "#760d00" },
   { src: `${DIR}/02-brand-purpose.webp`, title: "Brand purpose", width: 1024, height: 576, bg: "#3a302a" },
@@ -130,7 +130,7 @@ export function FlareShot() {
                 height={s.height}
                 loading={i === 0 ? "lazy" : "eager"}
                 defer={i === 0}
-                className={`absolute inset-0 h-full w-full object-cover object-left-top transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                className={`absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-200 ease-out motion-reduce:transition-none ${
                   i === index ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -142,7 +142,7 @@ export function FlareShot() {
           {alt(index)}
         </p>
       </div>
-      <TileCount index={index} count={COUNT} />
+      <TileCount index={index} count={COUNT} placement="footer-center" />
 
       {open
         ? createPortal(

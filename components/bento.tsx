@@ -15,10 +15,10 @@ type Span = "wide" | "tall" | "square" | "feature";
 
 /** Fixed row heights (124 / 140 / 156px) keep every tile's size known before load. */
 const spanClass: Record<Span, string> = {
-  feature: "col-span-2 row-span-2",
-  wide: "col-span-2 row-span-1",
-  tall: "col-span-1 row-span-2",
-  square: "col-span-1 row-span-1",
+  feature: "col-span-2 row-span-2 h-[260px] md:h-[292px] lg:h-[328px]",
+  wide: "col-span-2 row-span-1 h-[124px] md:h-[140px] lg:h-[156px]",
+  tall: "col-span-1 row-span-2 h-[260px] md:h-[292px] lg:h-[328px]",
+  square: "col-span-1 row-span-1 h-[124px] md:h-[140px] lg:h-[156px]",
 };
 
 type MediaCard = { span: Span; category: string; title: string };
@@ -55,7 +55,7 @@ export function Bento() {
   const [feature, , sketch, shirt, squareUi, flare, poster, sticker, exp1, , icons, exp2] = mediaCards;
 
   return (
-    <div className="grid grid-flow-dense auto-rows-[124px] grid-cols-2 gap-3 md:auto-rows-[140px] md:grid-cols-3 lg:auto-rows-[156px] lg:grid-cols-4 lg:gap-4">
+    <div className="grid grid-flow-dense grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
       <article className={`${mediaCard} ${spanClass[feature.span]}`}>
         <KitabuShot />
       </article>
@@ -70,7 +70,7 @@ export function Bento() {
         <LooseCutShot />
       </article>
 
-      <article className={`${widgetTight} col-span-2 row-span-2 gap-1.5 p-3 md:col-span-1`}>
+      <article className={`${widgetTight} col-span-2 row-span-2 h-[260px] gap-1.5 p-3 md:col-span-1 md:h-[292px] lg:h-[328px]`}>
         <div className="flex items-center justify-between">
           <h3 className="text-base font-normal text-fg">Goals</h3>
           <span className="font-mono text-2xs tabular-nums text-micro">
@@ -90,7 +90,7 @@ export function Bento() {
         </ul>
       </article>
 
-      <article className={`${mediaCard} ${spanClass[flare.span]}`}>
+      <article className={`${mediaCard} col-span-2 row-span-2 aspect-[16/9] h-auto w-full self-start`}>
         <FlareShot />
       </article>
       <article className={`${mediaCard} ${spanClass[poster.span]}`}>
@@ -105,7 +105,7 @@ export function Bento() {
         />
       </article>
 
-      <article className={`${widgetTight} col-span-2 row-span-1 gap-1 p-2.5 md:p-3`}>
+      <article className={`${widgetTight} col-span-2 row-span-1 h-[124px] gap-1 p-2.5 md:h-[140px] md:p-3 lg:h-[156px]`}>
         <h3 className="text-base font-normal text-fg">What excites me / Wish I&apos;d designed</h3>
         <p className="whitespace-nowrap text-sm text-body">Redesign the Standard Chartered bank app</p>
         <p className="whitespace-nowrap text-sm text-label">Create my own font by July 2027</p>

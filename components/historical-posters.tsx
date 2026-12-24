@@ -66,7 +66,7 @@ export function HistoricalPostersSlot() {
   return (
     <article
       data-posters-slot=""
-      className={`${mediaCard} col-span-1 row-span-2`}
+      className={`${mediaCard} col-span-1 row-span-2 h-[260px] md:h-[292px] lg:h-[328px]`}
       onKeyDown={onKey}
     >
       <div className="absolute inset-0 overflow-hidden bg-inner print-plain">

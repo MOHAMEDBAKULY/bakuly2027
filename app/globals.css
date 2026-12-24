@@ -502,27 +502,15 @@ body {
     color 160ms var(--ease-out),
     filter 160ms var(--ease-out);
 }
-.social-instagram:focus-visible {
-  color: #e1306c;
-  filter: drop-shadow(0 0 8px rgba(225, 48, 108, 0.55));
-}
 .social-x:focus-visible {
   color: #facc15;
   filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.55));
-}
-.social-github:focus-visible {
-  color: #4ade80;
-  filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.5));
 }
 .social-linkedin:focus-visible {
   color: #38bdf8;
   filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
 }
 @media (hover: hover) and (pointer: fine) {
-  .social-instagram:hover {
-    color: #e1306c;
-    filter: drop-shadow(0 0 8px rgba(225, 48, 108, 0.55));
-  }
   .social-x:hover {
     color: #facc15;
     filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.55));
@@ -530,10 +518,6 @@ body {
   .social-linkedin:hover {
     color: #38bdf8;
     filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
-  }
-  .social-github:hover {
-    color: #4ade80;
-    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.5));
   }
 }
 @media (prefers-reduced-motion: reduce) {

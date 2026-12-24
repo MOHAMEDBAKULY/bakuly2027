@@ -271,12 +271,10 @@ export const talks = [
 
 /** Shared by the intro card, the footer, and the CV page. */
 export const contact = {
-  email: `https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`,
+  email: `mailto:${profile.email}`,
   cv: "/cv",
-  instagram: "https://www.instagram.com/mohamed.bakuly/",
   twitter: "https://x.com/mohamedbakuly",
   linkedin: "https://www.linkedin.com/in/mohamed-bakuly-053b66199/",
-  github: "https://github.com/MOHAMEDBAKULY",
 };
 
 /** Life & Photos slider: one photo at a time. object-position keeps faces in the 4:3 / fill crop. */

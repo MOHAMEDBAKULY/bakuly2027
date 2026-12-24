@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
       { source: "/case-studies/:path*", headers: mediaCacheHeaders },
       { source: "/research/:path*", headers: mediaCacheHeaders },
       { source: "/creative-desk/:path*", headers: mediaCacheHeaders },
+      { source: "/posters/:path*", headers: mediaCacheHeaders },
     ];
   },
 };

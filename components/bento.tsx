@@ -1,3 +1,4 @@
+import { DeskStill } from "./desk-still";
 import { FlareShot } from "./flare-shot";
 import { KitabuShot } from "./kitabu-shot";
 import { HistoricalPostersSlot } from "./historical-posters";
@@ -6,6 +7,7 @@ import { LooseCutShot } from "./loose-cut-shot";
 import { MerchandiseShot } from "./merchandise-shot";
 import { MediaBox } from "./media-box";
 import { PalplussSketch } from "./palpluss-sketch";
+import { VeridianShot } from "./veridian-shot";
 import { mediaCard } from "./tile-chrome";
 import { Label, cardBase } from "./ui";
 
@@ -107,7 +109,9 @@ export function Bento() {
       </article>
 
       <LooseCutFlatlay className={`${mediaCard} ${spanClass[sticker.span]}`} />
-      <MediaTile c={exp1} />
+      <article className={`${mediaCard} ${spanClass[exp1.span]}`}>
+        <VeridianShot />
+      </article>
       <MediaTile c={side} />
 
       <article className={`${widget} ${spanClass.square} justify-between`}>
@@ -119,8 +123,26 @@ export function Bento() {
         </p>
       </article>
 
-      <MediaTile c={icons} />
-      <MediaTile c={exp2} />
+      <article className={`${mediaCard} ${spanClass[icons.span]}`}>
+        <DeskStill
+          src="/creative-desk/avocado.webp"
+          alt="Paper-cut avocado halves on a warm yellow background, with faceted green flesh and a brown pit."
+          title="Avocado"
+          width={1024}
+          height={1024}
+          bg="#f7c04a"
+        />
+      </article>
+      <article className={`${mediaCard} ${spanClass[exp2.span]}`}>
+        <DeskStill
+          src="/creative-desk/pineapple.webp"
+          alt="Paper-cut pineapple cluster on a warm yellow background, with faceted yellow bodies and green crowns."
+          title="Pineapple"
+          width={1024}
+          height={1024}
+          bg="#f4bc4b"
+        />
+      </article>
     </div>
   );
 }

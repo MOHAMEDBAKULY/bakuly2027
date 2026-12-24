@@ -2,6 +2,7 @@ import { DeskStill } from "./desk-still";
 import { FlareShot } from "./flare-shot";
 import { KitabuShot } from "./kitabu-shot";
 import { HistoricalPostersSlot } from "./historical-posters";
+import { InProgressChip } from "./in-progress-chip";
 import { LooseCutFlatlay } from "./loose-cut-flatlay";
 import { LooseCutShot } from "./loose-cut-shot";
 import { MerchandiseShot } from "./merchandise-shot";
@@ -129,10 +130,7 @@ export function Bento() {
       <article className={`${widget} ${spanClass.square} justify-between`}>
         <Label>Currently building</Label>
         <p className="text-base font-normal text-fg">Audread</p>
-        <p className="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-inner px-2 py-0.5 font-mono text-2xs text-label">
-          <span className="h-1.5 w-1.5 rounded-full bg-fg" aria-hidden="true" />
-          In progress
-        </p>
+        <InProgressChip />
       </article>
 
       <article className={`${mediaCard} ${spanClass[icons.span]}`}>

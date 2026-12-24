@@ -463,6 +463,9 @@ const catalog: Poster[] = [
   },
 ];
 
+/** AWS Pwani · Jamuhuri frame. Every non-PyCon poster uses this ratio. */
+export const POSTER_FRAME = { width: 768, height: 1024 } as const;
+
 /** Stable seed so server and client render the same mixed order. */
 const SHUFFLE_SEED = 20271224;
 
@@ -508,4 +511,10 @@ export function mixPosters(items: readonly Poster[], seed = SHUFFLE_SEED): Poste
   return placed;
 }
 
-export const posters: Poster[] = mixPosters(catalog);
+const mixedPosters: Poster[] = mixPosters(catalog);
+
+/** Mixed campaign order, with PyCon Africa held out for the group at the bottom. */
+export const posters: Poster[] = mixedPosters.filter((poster) => poster.campaign !== "pycon");
+
+/** PyCon Africa posters, kept at their own size and shown after the main grid. */
+export const pyconAfricaPosters: Poster[] = mixedPosters.filter((poster) => poster.campaign === "pycon");

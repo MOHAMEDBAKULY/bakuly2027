@@ -1,11 +1,12 @@
+import { DeskStill } from "./desk-still";
 import { FlareShot } from "./flare-shot";
 import { KitabuShot } from "./kitabu-shot";
 import { HistoricalPostersSlot } from "./historical-posters";
 import { LooseCutFlatlay } from "./loose-cut-flatlay";
 import { LooseCutShot } from "./loose-cut-shot";
 import { MerchandiseShot } from "./merchandise-shot";
-import { MediaBox } from "./media-box";
 import { PalplussSketch } from "./palpluss-sketch";
+import { VeridianShot } from "./veridian-shot";
 import { mediaCard } from "./tile-chrome";
 import { Label, cardBase } from "./ui";
 
@@ -38,20 +39,13 @@ const mediaCards: MediaCard[] = [
 
 const widget = `${cardBase} flex min-h-0 flex-col gap-2 overflow-hidden p-3.5`;
 
-function MediaTile({ c }: { c: MediaCard }) {
-  return (
-    <article className={`${mediaCard} ${spanClass[c.span]}`}>
-      <MediaBox label={c.title} ratio="fill" bare showLabel={false} className="absolute inset-0" />
-    </article>
-  );
-}
-
 const goals = [
-  { label: "Dummy goal 01", done: true },
-  { label: "Dummy goal 02", done: true },
-  { label: "Dummy goal 03", done: false },
-  { label: "Dummy goal 04", done: false },
-  { label: "Dummy goal 05", done: false },
+  { label: "Hike every month in 2027", done: false },
+  { label: "Have a custom font", done: false },
+  { label: "A trip to Lake Turkana", done: false },
+  { label: "A trip to Madagascar", done: false },
+  { label: "Run a 5K under 20 minutes", done: false },
+  { label: "Say hi to Lubnah", done: false },
 ];
 
 export function Bento() {
@@ -74,16 +68,16 @@ export function Bento() {
         <LooseCutShot />
       </article>
 
-      <article className={`${widget} ${spanClass.tall}`}>
+      <article className={`${widget} ${spanClass.tall} gap-1.5 p-3`}>
         <div className="flex items-center justify-between">
           <h3 className="text-base font-normal text-fg">Goals</h3>
           <span className="font-mono text-2xs tabular-nums text-micro">
             {doneCount}/{goals.length}
           </span>
         </div>
-        <ul className="flex flex-col gap-1.5 text-xs">
+        <ul className="flex min-h-0 flex-1 flex-col justify-between gap-1 text-xs">
           {goals.map((g) => (
-            <li key={g.label} className={`min-w-0 break-anywhere ${g.done ? "text-label line-through" : "text-body"}`}>
+            <li key={g.label} className={`min-w-0 break-anywhere leading-4 ${g.done ? "text-label line-through" : "text-body"}`}>
               <span className="font-mono" aria-hidden="true">
                 {g.done ? "[x] " : "[ ] "}
               </span>
@@ -97,7 +91,17 @@ export function Bento() {
       <article className={`${mediaCard} ${spanClass[flare.span]}`}>
         <FlareShot />
       </article>
-      <MediaTile c={poster} />
+      <article className={`${mediaCard} ${spanClass[poster.span]}`}>
+        <DeskStill
+          src="/creative-desk/palpluss/palpluss-campaign.webp"
+          alt="Palpluss campaign poster. Skip Daraja, Start shipping, with STK Push, B2C payouts, and webhooks, beside a phone showing the product."
+          title="Palpluss"
+          width={768}
+          height={1024}
+          bg="#000000"
+          fit="contain"
+        />
+      </article>
 
       <article className={`${widget} col-span-2 row-span-2 md:row-span-1`}>
         <h3 className="text-base font-normal text-fg">What excites me / Wish I&apos;d designed</h3>
@@ -107,20 +111,50 @@ export function Bento() {
       </article>
 
       <LooseCutFlatlay className={`${mediaCard} ${spanClass[sticker.span]}`} />
-      <MediaTile c={exp1} />
-      <MediaTile c={side} />
+      <article className={`${mediaCard} ${spanClass[exp1.span]}`}>
+        <VeridianShot />
+      </article>
+      <article className={`${mediaCard} ${spanClass[side.span]}`}>
+        <DeskStill
+          src="/creative-desk/loose-cut-posters.webp"
+          alt="Loose Cut outdoor posters. Three framed boards on a paved plaza: Say less? Nah, say everything; Unfiltered Uncut Unmuted; and The real conversation starts when the cameras stop."
+          title="Loose Cut posters"
+          width={1024}
+          height={682}
+          bg="#14351a"
+          fit="contain"
+        />
+      </article>
 
       <article className={`${widget} ${spanClass.square} justify-between`}>
         <Label>Currently building</Label>
-        <p className="text-base font-normal text-fg">Dummy project name</p>
+        <p className="text-base font-normal text-fg">Audread</p>
         <p className="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-inner px-2 py-0.5 font-mono text-2xs text-label">
           <span className="h-1.5 w-1.5 rounded-full bg-fg" aria-hidden="true" />
           In progress
         </p>
       </article>
 
-      <MediaTile c={icons} />
-      <MediaTile c={exp2} />
+      <article className={`${mediaCard} ${spanClass[icons.span]}`}>
+        <DeskStill
+          src="/creative-desk/avocado.webp"
+          alt="Paper-cut avocado halves on a warm yellow background, with faceted green flesh and a brown pit."
+          title="Avocado"
+          width={1024}
+          height={1024}
+          bg="#f7c04a"
+        />
+      </article>
+      <article className={`${mediaCard} ${spanClass[exp2.span]}`}>
+        <DeskStill
+          src="/creative-desk/pineapple.webp"
+          alt="Paper-cut pineapple cluster on a warm yellow background, with faceted yellow bodies and green crowns."
+          title="Pineapple"
+          width={1024}
+          height={1024}
+          bg="#f4bc4b"
+        />
+      </article>
     </div>
   );
 }

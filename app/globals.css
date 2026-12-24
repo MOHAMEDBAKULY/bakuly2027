@@ -120,6 +120,42 @@ button,
   }
 }
 
+/* In-progress status: 6px slot, ping paints outside without changing chip size. */
+.in-progress-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #15803d;
+}
+.in-progress-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #16a34a;
+  animation: in-progress-beep 1.4s ease-out infinite;
+}
+@keyframes in-progress-beep {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in-progress-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* Release pipeline state machine. */
 @keyframes release-spin {
   to {

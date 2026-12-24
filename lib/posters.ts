@@ -30,27 +30,27 @@ const catalog: Poster[] = [
     campaign: "pycon",
   },
   {
-    src: "/posters/kabaka-mutesa-ii.webp",
+    src: "/posters/kabaka-mutesa-ii-3x4.webp",
     width: 1600,
-    height: 2000,
+    height: 2133,
     title: "Kabaka Mutesa II",
     alt: "Kabaka Mutesa II editorial poster. A bronze statue of the young Kabaka seated on a carved throne, between the words Kabaka and Mutesa II on a dark espresso background.",
-    tagClass: "right-[3.5%] top-[11.7%] py-0.5 leading-4",
+    tagClass: "right-[3.5%] top-[16%] py-0.5 leading-4",
     campaign: "kabaka",
   },
   {
-    src: "/posters/kabaka-mutesa-ii-split.webp",
+    src: "/posters/kabaka-mutesa-ii-split-3x4.webp",
     width: 1600,
-    height: 2000,
+    height: 2133,
     title: "Kabaka Mutesa II · II",
     alt: "Kabaka Mutesa II editorial split poster. The bronze statue sits to the right, with KAB at the top right and AKA at the bottom left on a dark espresso background.",
     tagClass: "left-[3.5%] top-[1.4%] py-1 leading-4",
     campaign: "kabaka",
   },
   {
-    src: "/posters/menelik-ii.webp",
+    src: "/posters/menelik-ii-3x4.webp",
     width: 1600,
-    height: 2000,
+    height: 2133,
     title: "Menelik II",
     alt: "Menelik II editorial poster. A bronze statue of Emperor Menelik II seated on a throne, holding a staff, on a cobalt blue background of concentric ripples.",
     tagClass: "left-1/2 top-[10.5%] -translate-x-1/2 -translate-y-1/2 py-1 leading-4",
@@ -463,6 +463,9 @@ const catalog: Poster[] = [
   },
 ];
 
+/** AWS Pwani · Jamuhuri frame. Every non-PyCon poster uses this ratio. */
+export const POSTER_FRAME = { width: 768, height: 1024 } as const;
+
 /** Stable seed so server and client render the same mixed order. */
 const SHUFFLE_SEED = 20271224;
 
@@ -508,4 +511,10 @@ export function mixPosters(items: readonly Poster[], seed = SHUFFLE_SEED): Poste
   return placed;
 }
 
-export const posters: Poster[] = mixPosters(catalog);
+const mixedPosters: Poster[] = mixPosters(catalog);
+
+/** Mixed campaign order, with PyCon Africa held out for the group at the bottom. */
+export const posters: Poster[] = mixedPosters.filter((poster) => poster.campaign !== "pycon");
+
+/** PyCon Africa posters, kept at their own size and shown after the main grid. */
+export const pyconAfricaPosters: Poster[] = mixedPosters.filter((poster) => poster.campaign === "pycon");

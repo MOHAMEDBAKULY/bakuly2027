@@ -25,6 +25,7 @@ const icon = {
 /**
  * Floating primary nav. Dashboard, Work, Playground, Posters, and Home share the Energy Halo Blast.
  * Inside the Playground space the left pill swaps Dashboard + Work for Posters; Home brings them back.
+ * The visible pills stay centered as a group in both states.
  */
 export function Dock() {
   const path = usePathname();
@@ -44,54 +45,43 @@ export function Dock() {
       data-dock={playgroundSpace ? "playground" : "main"}
       className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(0.75rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]"
     >
-      {/* The slot always measures Dashboard + Work, so swapping in the narrower Posters pill never moves the right pill. */}
-      <div className="pointer-events-none relative flex items-center justify-end">
-        <ul className={`${pill} invisible !pointer-events-none`} aria-hidden="true">
+      <ul className={pill}>
+        {playgroundSpace ? (
           <li>
-            <span className={textLink}>Dashboard</span>
+            <Link
+              href="/#posters"
+              aria-current={view === "posters" ? "page" : undefined}
+              className={`${textLink} ${state(view === "posters")}`}
+              onClick={activate("posters")}
+            >
+              Posters
+            </Link>
           </li>
-          <li>
-            <span className={textLink}>Work</span>
-          </li>
-        </ul>
-        <ul className={`${pill} absolute top-0 right-0`}>
-          {playgroundSpace ? (
+        ) : (
+          <>
             <li>
               <Link
-                href="/#posters"
-                aria-current={view === "posters" ? "page" : undefined}
-                className={`${textLink} ${state(view === "posters")}`}
-                onClick={activate("posters")}
+                href="/"
+                aria-current={onHome && view === "dashboard" ? "page" : undefined}
+                className={`${textLink} ${state(onHome && view === "dashboard")}`}
+                onClick={activate("dashboard")}
               >
-                Posters
+                Dashboard
               </Link>
             </li>
-          ) : (
-            <>
-              <li>
-                <Link
-                  href="/"
-                  aria-current={onHome && view === "dashboard" ? "page" : undefined}
-                  className={`${textLink} ${state(onHome && view === "dashboard")}`}
-                  onClick={activate("dashboard")}
-                >
-                  Dashboard
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#work"
-                  aria-current={(onHome && view === "work") || onWorkRoute ? "page" : undefined}
-                  className={`${textLink} ${state((onHome && view === "work") || onWorkRoute)}`}
-                  onClick={activate("work")}
-                >
-                  Work
-                </Link>
-              </li>
-            </>
-          )}
-        </ul>
-      </div>
+            <li>
+              <Link
+                href="/#work"
+                aria-current={(onHome && view === "work") || onWorkRoute ? "page" : undefined}
+                className={`${textLink} ${state((onHome && view === "work") || onWorkRoute)}`}
+                onClick={activate("work")}
+              >
+                Work
+              </Link>
+            </li>
+          </>
+        )}
+      </ul>
       <ul className={pill}>
         <li>
           <Link

@@ -18,7 +18,7 @@ Hero previews use `showcases` titles, which can differ from `works` titles. Do n
 - Contact row: email, CV, X, LinkedIn, visitor pill. Do not restore Instagram or GitHub icons (PR #33).
 - Email uses `mailto:mohamed.bakuly@gmail.com`.
 - Life & Photos: one photo, caption-row prev/next, autoslide with pause rules.
-- Visitor pill links to `/visitors`. Loading reserves pill width. Error label is `Visitors`.
+- Visitor pill links to `/visitors`. Loading reserves the 183px pill width. Error label is `Visitors`. A numbered browser sees its kept number. Owner browsers see `Welcome back`.
 - Bottom overscroll opens Work with Energy Halo Blast from the bottom center.
 
 ## Coverage gaps

@@ -337,11 +337,11 @@ function buildWorst(): PortfolioData {
   );
   data.goals = [
     { label: "Hike every month in 2027, including Mount Kenya and Longonot", done: false },
-    { label: "Have a custom font", done: true },
+    { label: "Design my own custom typeface", done: true },
     { label: "A trip to Lake Turkana", done: false },
     { label: "Benachrichtigungseinstellungen", done: false },
     { label: "Run a 5K under 20 minutes", done: true },
-    { label: "Say hi to Lubnah", done: false },
+    { label: "Save 3 million KES", done: false },
   ];
   data.wishes = [
     "Redesign the Standard Chartered bank app for shared family phones",

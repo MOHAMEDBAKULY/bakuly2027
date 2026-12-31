@@ -11,11 +11,11 @@ export function PlaygroundView() {
         </h1>
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
       </div>
-      <ul className="columns-1 gap-3 sm:columns-2 lg:columns-3 lg:gap-4">
+      <ul className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
         {playgroundItems.map((item) => {
           const labelId = `playground-${item.id}`;
           return (
-            <li key={item.id} className="mb-3 break-inside-avoid lg:mb-4">
+            <li key={item.id} className="min-w-0">
               <figure>
                 {item.kind === "video" ? (
                   <PlaygroundClip item={item} />

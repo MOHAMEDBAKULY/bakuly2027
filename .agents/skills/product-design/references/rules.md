@@ -42,7 +42,7 @@ Rule: One spacing scale, one type scale, restrained color tokens.
 
 Source: `AGENTS.md`, aiforui Implicit state machines
 
-Rule: Use explicit state machines instead of conflicting booleans. Shipped examples: pager reducer, stopwatch reducer, `ShimmerImage` phase, visitor pill `loading | error | count`, site view `dashboard | work | playground | posters`.
+Rule: Use explicit state machines instead of conflicting booleans. Shipped examples: pager reducer, stopwatch reducer, `ShimmerImage` phase, visitor pill `loading | error | numbered | total | owner`, site view `dashboard | work | playground | posters`.
 
 ## rule/learn-from-bugs
 

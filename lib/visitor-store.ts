@@ -7,10 +7,7 @@ import {
   validateMarkFields,
 } from "./visitor-validate";
 
-const COUNT_PATH = "visitors/count.json";
 const MARKS_PREFIX = "marks/";
-
-type CountFile = { count: number };
 
 function blobReady() {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
@@ -31,23 +28,6 @@ async function writeJson(pathname: string, value: unknown, cacheControlMaxAge: n
     contentType: "application/json",
     cacheControlMaxAge,
   });
-}
-
-export async function readVisitCount(): Promise<number> {
-  if (!blobReady()) throw new Error("BLOB_READ_WRITE_TOKEN is not set");
-  try {
-    const data = await readJson<CountFile>(COUNT_PATH);
-    const count = data?.count;
-    return typeof count === "number" && Number.isFinite(count) && count >= 0 ? Math.trunc(count) : 0;
-  } catch {
-    return 0;
-  }
-}
-
-export async function incrementVisitCount(): Promise<number> {
-  const next = (await readVisitCount()) + 1;
-  await writeJson(COUNT_PATH, { count: next } satisfies CountFile, 60);
-  return next;
 }
 
 function isMark(value: unknown): value is SketchMark {

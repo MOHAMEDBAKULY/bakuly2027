@@ -10,7 +10,7 @@ import { ordinalSuffix } from "@/lib/ordinal";
 import { usePortfolio } from "./break-ui-provider";
 
 const pillClass =
-  "visitor-pill pressable ml-auto inline-flex h-6 min-w-[13.25rem] max-w-full items-center justify-center gap-1 overflow-hidden rounded-full border border-dashed border-[rgb(255_255_255_/_0.35)] bg-[rgb(87_87_87_/_0.06)] px-1.5 font-mono text-2xs font-medium tabular-nums text-label";
+  "visitor-pill pressable ml-auto inline-flex h-6 min-w-[183px] max-w-full items-center justify-center gap-1 overflow-hidden rounded-full border border-dashed border-[rgb(255_255_255_/_0.35)] bg-[rgb(87_87_87_/_0.06)] px-1.5 font-mono text-3xs font-medium tabular-nums text-label";
 
 function sampleCount(raw: string | null): number | null {
   if (!isBreakUiEnabled() || raw === null) return null;
@@ -59,13 +59,13 @@ function VisitorPillReady() {
       aria-label={fullLabel ? `${fullLabel}. Open visitors` : undefined}
     >
       {count === "loading" ? (
-        <span className="inline-block h-2.5 w-[11rem] rounded-sm bg-[rgb(255_255_255_/_0.08)]" aria-hidden="true" />
+        <span className="inline-block h-2.5 w-[9.5rem] rounded-sm bg-[rgb(255_255_255_/_0.08)]" aria-hidden="true" />
       ) : count === "error" ? (
         <span>Visitors</span>
       ) : formatted && suffix ? (
         <span className="whitespace-nowrap">
           You&apos;re the {formatted.display}
-          {formatted.compact ? null : <sup className="text-2xs">{suffix}</sup>} visitor
+          {formatted.compact ? null : <sup>{suffix}</sup>} visitor
         </span>
       ) : null}
       <span className="visitor-arrow inline-flex h-3 w-3 shrink-0 items-center justify-center" aria-hidden="true">
@@ -84,7 +84,7 @@ export function VisitorPill() {
     <Suspense
       fallback={
         <span className={`${pillClass} pointer-events-none`} aria-hidden="true">
-          <span className="inline-block h-2.5 w-[11rem] rounded-sm bg-[rgb(255_255_255_/_0.08)]" />
+          <span className="inline-block h-2.5 w-[9.5rem] rounded-sm bg-[rgb(255_255_255_/_0.08)]" />
           <span className="visitor-arrow inline-flex h-3 w-3 shrink-0" />
         </span>
       }

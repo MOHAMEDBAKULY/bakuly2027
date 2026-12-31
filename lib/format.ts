@@ -9,6 +9,7 @@ const compactCountFormat = new Intl.NumberFormat("en-US", {
   notation: "compact",
   compactDisplay: "short",
   maximumFractionDigits: 1,
+  roundingMode: "floor",
 });
 
 /** Counts with 8 or more digits use compact notation. The full value stays available to the caller. */

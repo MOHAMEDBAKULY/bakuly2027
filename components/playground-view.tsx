@@ -1,10 +1,8 @@
-"use client";
-
-import { usePortfolio } from "./break-ui-provider";
-import { cardBase, cardHover } from "./ui";
+import { playgroundItems } from "@/lib/playground";
+import { PlaygroundClip } from "./playground-clip";
+import { ShimmerImage } from "./shimmer-image";
 
 export function PlaygroundView() {
-  const { experiments } = usePortfolio();
   return (
     <section aria-labelledby="playground-title" className="pb-8 pt-4 md:pt-6">
       <div className="mb-3 flex items-center gap-3 lg:mb-4">
@@ -13,33 +11,38 @@ export function PlaygroundView() {
         </h1>
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
       </div>
-      {experiments.length === 0 ? (
-        <p className="text-sm text-label">No experiments yet</p>
-      ) : (
-      <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 lg:gap-4">
-        {experiments.map((experiment) => (
-          <li key={experiment.name}>
-            <a
-              href={experiment.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${cardBase} ${cardHover} pressable flex min-h-[148px] min-w-0 flex-col justify-between gap-6 p-4`}
-            >
-              <span className="flex min-w-0 items-center justify-between gap-3">
-                <span title={experiment.name} className="min-w-0 truncate text-base font-normal text-fg">
-                  {experiment.name}
-                </span>
-                <span aria-hidden="true" className="shrink-0 text-micro">
-                  ↗
-                </span>
-              </span>
-              {experiment.status ? <span className="font-mono text-2xs text-label">{experiment.status}</span> : null}
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-        ))}
+      <ul className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+        {playgroundItems.map((item) => {
+          const labelId = `playground-${item.id}`;
+          return (
+            <li key={item.id} className="min-w-0">
+              <figure>
+                {item.kind === "video" ? (
+                  <PlaygroundClip item={item} />
+                ) : (
+                  <div
+                    className="relative w-full overflow-hidden rounded-2xl border border-line bg-inner"
+                    style={{ aspectRatio: `${item.width} / ${item.height}` }}
+                  >
+                    <ShimmerImage
+                      src={item.src}
+                      alt={item.title}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 z-[1] h-full w-full object-contain"
+                    />
+                  </div>
+                )}
+                <figcaption id={labelId} className="mt-2 text-xs text-label">
+                  {item.title}
+                </figcaption>
+              </figure>
+            </li>
+          );
+        })}
       </ul>
-      )}
     </section>
   );
 }

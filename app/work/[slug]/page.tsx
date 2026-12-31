@@ -7,34 +7,36 @@ import { MediaBox } from "@/components/media-box";
 import { ShimmerImage } from "@/components/shimmer-image";
 import { StatusCard } from "@/components/status-card";
 import { cardBase, cardHover } from "@/components/ui";
-import { caseStudies } from "@/lib/case-studies";
-import { kindLabel, researchOrder, showcaseOrder, showcases, works } from "@/lib/content";
+import { readPortfolio } from "@/lib/break-ui/server";
+import { kindLabel, works as demoWorks } from "@/lib/content";
+import type { PortfolioData } from "@/lib/break-ui/types";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return works.map((w) => ({ slug: w.slug }));
+  return demoWorks.map((w) => ({ slug: w.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
 
 // Case studies chain in list order (skipping any placeholder rows); the last one leads into Research.
-function nextCaseStudy(slug: string) {
-  const order = works.filter((w) => w.kind === "case-study");
+function nextCaseStudy(data: PortfolioData, slug: string) {
+  const order = data.works.filter((w) => w.kind === "case-study");
   const later = order.slice(order.findIndex((w) => w.slug === slug) + 1).find((w) => !w.title.includes("(dummy)"));
-  return later?.slug ?? researchOrder[0];
+  return later?.slug ?? data.researchOrder[0];
 }
 
-function projectTitle(slug: string, fallback: string) {
-  return showcases[slug]?.title ?? fallback.replace(" (dummy)", "");
+function projectTitle(data: PortfolioData, slug: string, fallback: string) {
+  return data.showcases[slug]?.title ?? fallback.replace(" (dummy)", "");
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const study = caseStudies[slug];
+  const data = await readPortfolio();
+  const study = data.caseStudies[slug];
   if (study) return { title: `${study.title} · Mohamed Bakuly`, description: study.description };
-  const work = works.find((w) => w.slug === slug);
-  return { title: work ? `${projectTitle(work.slug, work.title)} · Mohamed Bakuly` : "Work" };
+  const work = data.works.find((w) => w.slug === slug) ?? demoWorks.find((w) => w.slug === slug);
+  return { title: work ? `${projectTitle(data, work.slug, work.title)} · Mohamed Bakuly` : "Work" };
 }
 
 function PendingNote() {
@@ -65,24 +67,27 @@ function Section({
 
 export default async function WorkPage({ params }: Props) {
   const { slug } = await params;
-  const work = works.find((w) => w.slug === slug);
+  const data = await readPortfolio();
+  const work = data.works.find((w) => w.slug === slug) ?? demoWorks.find((w) => w.slug === slug);
   if (!work) notFound();
 
-  const showcase = showcases[work.slug];
-  const title = projectTitle(work.slug, work.title);
-  const showcaseIndex = showcaseOrder.indexOf(work.slug);
-  const researchIndex = researchOrder.indexOf(work.slug);
+  const showcase = data.showcases[work.slug];
+  const title = projectTitle(data, work.slug, work.title);
+  const showcaseIndex = data.showcaseOrder.indexOf(work.slug);
+  const researchIndex = data.researchOrder.indexOf(work.slug);
   const nextSlug =
     showcaseIndex >= 0
-      ? showcaseOrder[(showcaseIndex + 1) % showcaseOrder.length]
+      ? data.showcaseOrder[(showcaseIndex + 1) % data.showcaseOrder.length]
       : researchIndex >= 0
-        ? researchOrder[(researchIndex + 1) % researchOrder.length]
+        ? data.researchOrder[(researchIndex + 1) % data.researchOrder.length]
         : work.kind === "case-study"
-          ? nextCaseStudy(work.slug)
-          : works[(works.findIndex((item) => item.slug === work.slug) + 1) % works.length].slug;
-  const nextWork = works.find((item) => item.slug === nextSlug)!;
-  const nextTitle = projectTitle(nextWork.slug, nextWork.title);
-  const study = caseStudies[work.slug];
+          ? nextCaseStudy(data, work.slug)
+          : data.works.length
+            ? data.works[(data.works.findIndex((item) => item.slug === work.slug) + 1) % data.works.length].slug
+            : work.slug;
+  const nextWork = data.works.find((item) => item.slug === nextSlug) ?? demoWorks.find((item) => item.slug === nextSlug) ?? work;
+  const nextTitle = projectTitle(data, nextWork.slug, nextWork.title);
+  const study = data.caseStudies[work.slug];
 
   if (study) {
     return (

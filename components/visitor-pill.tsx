@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { formatCount, ordinalSuffix } from "@/lib/ordinal";
 
 const pillClass =
-  "pressable ml-auto inline-flex h-6 max-w-full items-center justify-center gap-1 overflow-hidden rounded-full border border-dashed border-[rgb(255_255_255_/_0.35)] bg-[rgb(87_87_87_/_0.06)] px-1.5 font-mono text-[7px] font-medium leading-[9px] tabular-nums text-label";
+  "pressable ml-auto inline-flex h-6 max-w-full items-center justify-center gap-1 overflow-hidden rounded-full border border-dashed border-[rgb(255_255_255_/_0.35)] bg-[rgb(87_87_87_/_0.06)] px-1.5 font-mono text-2xs font-medium tabular-nums text-label";
 
 export function VisitorPill() {
   const [count, setCount] = useState<number | "loading" | "error">("loading");
@@ -35,7 +35,7 @@ export function VisitorPill() {
       ) : (
         <span className="whitespace-nowrap">
           You&apos;re the {formatCount(count)}
-          <sup className="text-[0.7em]">{ordinalSuffix(count)}</sup> visitor
+          <sup className="text-2xs">{ordinalSuffix(count)}</sup> visitor
         </span>
       )}
       <span className="visitor-arrow inline-flex h-3 w-3 shrink-0 items-center justify-center" aria-hidden="true">

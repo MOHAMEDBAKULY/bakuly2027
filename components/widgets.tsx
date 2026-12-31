@@ -4,6 +4,7 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { Bone } from "@/components/skeleton";
 import { CompassGlyph, SunsetGlyph, WeatherGlyph } from "@/components/weather-icons";
 import { WEATHER_FALLBACK, type WeatherPayload } from "@/lib/weather";
+import { usePortfolio } from "./break-ui-provider";
 
 type StopwatchState =
   | { status: "idle" }
@@ -67,6 +68,7 @@ async function loadWeather(query = ""): Promise<WeatherPayload> {
 }
 
 export function StopwatchWidget() {
+  const { weather: fixtureWeather } = usePortfolio();
   const [state, send] = useReducer(stopwatch, { status: "idle" });
   const [weather, setWeather] = useState<WeatherView>({ status: "loading" });
   const cardRef = useRef<HTMLDivElement>(null);
@@ -83,6 +85,10 @@ export function StopwatchWidget() {
   }, [state.status]);
 
   useEffect(() => {
+    if (fixtureWeather) {
+      setWeather({ status: "ready", data: fixtureWeather });
+      return;
+    }
     let cancelled = false;
     loadWeather()
       .then((data) => {
@@ -94,7 +100,7 @@ export function StopwatchWidget() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [fixtureWeather]);
 
   const primaryLabel = state.status === "running" ? "Pause" : state.status === "paused" ? "Resume" : "Start";
   const readout = formatMs(elapsedMs(state));
@@ -393,12 +399,14 @@ function ReleaseNode({ status }: { status: NodeStatus }) {
 
 function MetaPill({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <span className="inline-flex h-6 items-center gap-1.5 rounded-md border border-line bg-white/[0.03] px-2 text-[11px] leading-none shrink-0 max-md:gap-1 max-md:px-1.5 max-[359px]:h-[22px]">
+    <span className="inline-flex h-6 min-w-0 max-w-full items-center gap-1.5 rounded-md border border-line bg-white/[0.03] px-2 text-[11px] leading-none max-md:gap-1 max-md:px-1.5 max-[359px]:h-[22px]">
       <span className="text-micro max-[359px]:hidden" aria-hidden="true">
         {icon}
       </span>
       <span className="text-label max-md:sr-only">{label}</span>
-      <span className="text-fg">{value}</span>
+      <span title={value} className="min-w-0 truncate text-fg">
+        {value}
+      </span>
     </span>
   );
 }
@@ -406,6 +414,7 @@ function MetaPill({ icon, label, value }: { icon: React.ReactNode; label: string
 const iconSm = "h-3 w-3";
 
 export function SubmitWidget() {
+  const { release: releaseCopy } = usePortfolio();
   const [state, dispatch] = useReducer(release, { phase: "ready" });
   const [target, setTarget] = useState<Target>("staging");
   const [failNext, setFailNext] = useState(true);
@@ -485,7 +494,7 @@ export function SubmitWidget() {
       <div className="flex flex-nowrap gap-1.5 overflow-hidden max-[359px]:gap-1">
         <MetaPill
           label="Branch"
-          value="main"
+          value={releaseCopy.branch}
           icon={
             <svg viewBox="0 0 16 16" className={iconSm}>
               <circle cx="4.5" cy="4" r="1.8" fill="none" stroke="currentColor" strokeWidth="1.4" />
@@ -497,7 +506,7 @@ export function SubmitWidget() {
         />
         <MetaPill
           label="Commit"
-          value="a41f9c2"
+          value={releaseCopy.commit}
           icon={
             <svg viewBox="0 0 16 16" className={iconSm}>
               <circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.4" />
@@ -556,7 +565,7 @@ export function SubmitWidget() {
           <span className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full bg-[#EF4444] text-white">
             <Cross className="h-2.5 w-2.5" />
           </span>
-          <span className="min-w-0 truncate">2 high-severity issues</span>
+          <span className="min-w-0 truncate">{releaseCopy.scanFailure}</span>
         </li>
       </ul>
     );
@@ -573,7 +582,7 @@ export function SubmitWidget() {
     body = (
       <p className="text-xs text-label tabular-nums">
         {"Duration: " + Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0")}
-        <span className="text-micro"> · v2.9.0 · a41f9c2</span>
+        <span className="text-micro"> · {releaseCopy.title.replace(/^Release /, "")} · {releaseCopy.commit}</span>
       </p>
     );
   }
@@ -599,8 +608,8 @@ export function SubmitWidget() {
         <div className="flex min-w-0 items-center gap-2.5">
           <CubeBadge />
           <div className="min-w-0 leading-tight">
-            <h3 className="truncate text-sm font-normal text-fg">Release v2.9.0</h3>
-            <p className="truncate text-[11px] leading-4 text-label">checkout-api</p>
+            <h3 title={releaseCopy.title} className="truncate text-sm font-normal text-fg">{releaseCopy.title}</h3>
+            <p title={releaseCopy.repo} className="truncate text-[11px] leading-4 text-label">{releaseCopy.repo}</p>
           </div>
         </div>
         <span

@@ -4,29 +4,18 @@ import { ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon } from "@hugeicons/core
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePortfolio } from "./break-ui-provider";
 import { ShimmerImage } from "./shimmer-image";
 import { TileCount, useOverlaySwipe } from "./tile-chrome";
-
-type Slide = { src: string; title: string; width: number; height: number; bg: string };
-
-const DIR = "/creative-desk/veridian";
-
-/** Veridian Axis brand slides. 16:9 frames fill the tile; overlay keeps the full uncropped slide. */
-export const veridianSlides: Slide[] = [
-  { src: `${DIR}/01-harnessing-elements.webp`, title: "Harnessing global elements", width: 1920, height: 1080, bg: "#141a1a" },
-  { src: `${DIR}/02-systemic-containment.webp`, title: "Systemic containment", width: 1024, height: 576, bg: "#555356" },
-  { src: `${DIR}/03-zero-variance.webp`, title: "Zero-variance consumption", width: 1024, height: 576, bg: "#f7f6f1" },
-  { src: `${DIR}/04-signage.webp`, title: "Building signage", width: 1024, height: 576, bg: "#393333" },
-];
-
-const COUNT = veridianSlides.length;
-const wrap = (i: number) => (i + COUNT) % COUNT;
-const alt = (i: number) => `Veridian Axis: ${veridianSlides[i].title} (${i + 1} of ${COUNT})`;
 
 const lbCtl =
   "pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] text-[#E6E6E6] backdrop-blur-md hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 
 export function VeridianShot() {
+  const { veridianSlides } = usePortfolio();
+  const COUNT = veridianSlides.length;
+  const wrap = (i: number) => (i + COUNT) % COUNT;
+  const alt = (i: number) => `Veridian Axis: ${veridianSlides[i].title} (${i + 1} of ${COUNT})`;
   const [index, setIndex] = useState(0);
   const [seen, setSeen] = useState(() => new Set([0]));
   const [open, setOpen] = useState(false);
@@ -90,6 +79,14 @@ export function VeridianShot() {
 
   const slide = veridianSlides[index];
   const swipe = useOverlaySwipe(go);
+
+  if (!slide) {
+    return (
+      <div className="absolute inset-0 grid place-items-center bg-inner px-3 text-center">
+        <p className="text-sm text-label">No Veridian slides yet</p>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -159,7 +156,7 @@ export function VeridianShot() {
                 {...swipe}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
-                  <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
+                  <p title={`Veridian Axis · ${slide.title}`} className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
                     Veridian Axis <span className="text-[#A3A3A3]">· {slide.title}</span>
                   </p>
                   <button ref={closeRef} type="button" aria-label="Close full screen" className={lbCtl} onClick={closeLightbox}>

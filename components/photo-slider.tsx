@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { photos } from "@/lib/content";
+import { usePortfolio } from "./break-ui-provider";
 import { PagerArrows, PagerStatus, usePager } from "./pager";
 import { ShimmerImage } from "./shimmer-image";
 import { cardBase } from "./ui";
 
-const COUNT = photos.length;
 const AUTO_MS = 2500;
 
 export function PhotoSlider({ className = "" }: { className?: string }) {
-  const pager = usePager(COUNT);
+  const { photos } = usePortfolio();
+  const COUNT = photos.length;
+  const pager = usePager(Math.max(COUNT, 1));
   const cardRef = useRef<HTMLElement>(null);
   const stepRef = useRef(pager.step);
   stepRef.current = pager.step;
@@ -139,14 +140,17 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
         <PagerArrows pager={controls} noun="photo" />
       </div>
       <PagerStatus>
-        Photo {pager.page + 1} of {COUNT}: {photos[pager.page].tag}
+        {COUNT === 0 ? "No photos yet" : `Photo ${pager.page + 1} of ${COUNT}: ${photos[pager.page]?.tag ?? ""}`}
       </PagerStatus>
 
       <div className="pan-y relative aspect-[4/3] min-h-[112px] flex-1 overflow-hidden rounded-xl lg:aspect-auto">
+        {COUNT === 0 ? (
+          <p className="grid h-full place-items-center text-sm text-label">No photos yet</p>
+        ) : (
         <div className={`photo-track flex h-full ${pager.trackClass}`} style={{ transform: `translateX(-${pager.page * 100}%)` }}>
           {photos.map((photo, i) => (
             <div
-              key={photo.src}
+              key={`${photo.src}-${i}`}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${COUNT}`}
@@ -168,12 +172,13 @@ export function PhotoSlider({ className = "" }: { className?: string }) {
                   <span className="skeleton-bone absolute inset-0" aria-hidden="true" />
                 )}
               </div>
-              <span className="pointer-events-none absolute left-2 top-2 z-10 max-w-[calc(100%-1rem)] truncate rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] px-2.5 py-1 text-[11px] font-medium text-[#FFFFFF] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md">
+              <span title={photo.tag} className="pointer-events-none absolute left-2 top-2 z-10 max-w-[calc(100%-1rem)] truncate rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] px-2.5 py-1 text-[11px] font-medium text-[#FFFFFF] shadow-[0_1px_8px_rgb(0_0_0/0.45)] backdrop-blur-md">
                 {photo.tag}
               </span>
             </div>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

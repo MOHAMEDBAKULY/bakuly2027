@@ -40,8 +40,10 @@ export function FlagshipCard({
           <MediaBox label={`Hero · ${work.title}`} ratio="fill" />
         )}
       </div>
-      <div className="flex min-w-0 items-center justify-between gap-2 px-1.5 pb-1">
-        <h3 className="min-w-0 truncate text-base font-normal text-fg">{work.title}</h3>
+      <div className="flex min-h-[2.75rem] min-w-0 items-start justify-between gap-2 px-1.5 pb-1 sm:min-h-0 sm:items-center">
+        <h3 title={work.title} className="line-clamp-2 min-w-0 text-base font-normal text-fg sm:line-clamp-1 sm:truncate">
+          {work.title}
+        </h3>
         <span className="shrink-0 font-mono text-2xs tabular-nums text-micro">{work.year}</span>
       </div>
     </CaseStudyLink>
@@ -129,7 +131,9 @@ export function WorkRow({ work, cover }: { work: Work; cover?: FlagshipCover }) 
         )}
         <div className="min-w-0">
           <p className="font-mono text-2xs text-micro">{kindLabel[work.kind]}</p>
-          <h3 className="truncate text-base font-normal text-fg">{work.title}</h3>
+          <h3 title={work.title} className="line-clamp-2 text-base font-normal text-fg sm:line-clamp-1 sm:truncate">
+            {work.title}
+          </h3>
         </div>
         <div className="col-span-2 hidden min-w-0 flex-nowrap gap-1.5 sm:col-span-1 sm:flex sm:shrink-0">
           <Tag>{work.role}</Tag>

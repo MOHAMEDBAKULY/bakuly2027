@@ -15,7 +15,7 @@ export function CaseStudyChrome({
 }: {
   sections?: readonly { id: string; label: string }[];
 }) {
-  const [active, setActive] = useState<string>(sections[0].id);
+  const [active, setActive] = useState<string>(sections[0]?.id ?? "");
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -45,6 +45,8 @@ export function CaseStudyChrome({
       window.removeEventListener("scroll", onScroll);
     };
   }, [sections]);
+
+  if (sections.length === 0) return null;
 
   return (
     <>

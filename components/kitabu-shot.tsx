@@ -4,38 +4,18 @@ import { ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon } from "@hugeicons/core
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePortfolio } from "./break-ui-provider";
 import { ShimmerImage } from "./shimmer-image";
 import { TileCount, useOverlaySwipe } from "./tile-chrome";
-
-type Shot = { src: string; title: string; width: number; height: number };
-
-const DIR = "/creative-desk/kitabu";
-
-/** Kitabu Project, dark-theme desktop screens, in product-flow order. */
-export const kitabuShots: Shot[] = [
-  { src: `${DIR}/01-home-dashboard.webp`, title: "Home dashboard", width: 1600, height: 1000 },
-  { src: `${DIR}/02-foundations.webp`, title: "Foundations", width: 1600, height: 1000 },
-  { src: `${DIR}/03-flow-map.webp`, title: "Flow map", width: 1600, height: 1040 },
-  { src: `${DIR}/04-onboarding-subjects.webp`, title: "Onboarding: pick your subjects", width: 1600, height: 1000 },
-  { src: `${DIR}/05-onboarding-daily-goal.webp`, title: "Onboarding: daily goal", width: 1600, height: 1000 },
-  { src: `${DIR}/06-subject-folder.webp`, title: "Subject folder", width: 1600, height: 1048 },
-  { src: `${DIR}/07-lesson-player.webp`, title: "Lesson player", width: 1600, height: 1000 },
-  { src: `${DIR}/08-quiz.webp`, title: "Living things quiz", width: 1600, height: 1000 },
-  { src: `${DIR}/09-quiz-results.webp`, title: "Quiz results", width: 1440, height: 900 },
-  { src: `${DIR}/10-library.webp`, title: "Library", width: 1600, height: 1000 },
-  { src: `${DIR}/11-progress.webp`, title: "Progress", width: 1600, height: 1000 },
-  { src: `${DIR}/12-rewards.webp`, title: "Rewards", width: 1600, height: 1000 },
-  { src: `${DIR}/13-term-report.webp`, title: "Term 3 report", width: 1600, height: 1000 },
-];
-
-const COUNT = kitabuShots.length;
-const wrap = (i: number) => (i + COUNT) % COUNT;
-const alt = (i: number) => `Kitabu Project: ${kitabuShots[i].title} (${i + 1} of ${COUNT})`;
 
 const lbCtl =
   "pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] text-[#E6E6E6] backdrop-blur-md hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 
 export function KitabuShot() {
+  const { kitabuShots } = usePortfolio();
+  const COUNT = kitabuShots.length;
+  const wrap = (i: number) => (i + COUNT) % COUNT;
+  const alt = (i: number) => `Kitabu Project: ${kitabuShots[i].title} (${i + 1} of ${COUNT})`;
   const [index, setIndex] = useState(0);
   const [seen, setSeen] = useState(() => new Set([0]));
   const [open, setOpen] = useState(false);
@@ -101,6 +81,14 @@ export function KitabuShot() {
 
   const shot = kitabuShots[index];
   const swipe = useOverlaySwipe(go);
+
+  if (!shot) {
+    return (
+      <div className="absolute inset-0 grid place-items-center bg-[#101010] px-3 text-center">
+        <p className="text-sm text-label">No Kitabu screens yet</p>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -169,7 +157,7 @@ export function KitabuShot() {
                 {...swipe}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
-                  <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
+                  <p title={`Kitabu Project · ${shot.title}`} className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
                     Kitabu Project <span className="text-[#A3A3A3]">· {shot.title}</span>
                   </p>
                   <button ref={closeRef} type="button" aria-label="Close full screen" className={lbCtl} onClick={closeLightbox}>

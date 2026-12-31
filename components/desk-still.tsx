@@ -99,7 +99,7 @@ export function DeskStill({
                 }}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
-                  <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">{title}</p>
+                  <p title={title} className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">{title}</p>
                   <button ref={closeRef} type="button" aria-label="Close full screen" className={lbCtl} onClick={closeLightbox}>
                     <HugeiconsIcon icon={Cancel01Icon} size={16} strokeWidth={1.8} aria-hidden="true" />
                   </button>

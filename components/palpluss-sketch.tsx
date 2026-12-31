@@ -1,31 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { usePortfolio } from "./break-ui-provider";
 import { ShimmerImage } from "./shimmer-image";
 import { TileCount, useOverlaySwipe } from "./tile-chrome";
 
 type View = "grid" | "final";
-
-const views: { id: View; label: string; src: string; alt: string; width: number; height: number; bg: string }[] = [
-  {
-    id: "grid",
-    label: "Grid",
-    src: "/creative-desk/palpluss/palpluss-grid.webp",
-    alt: "Palpluss logo construction grid with dotted alignment guides",
-    width: 2153,
-    height: 1083,
-    bg: "#121212",
-  },
-  {
-    id: "final",
-    label: "Final",
-    src: "/creative-desk/palpluss/palpluss-lockup.webp",
-    alt: "Palpluss final logo lockup with iridescent glass cubes",
-    width: 2160,
-    height: 1080,
-    bg: "#000000",
-  },
-];
 
 const other = (v: View): View => (v === "grid" ? "final" : "grid");
 const viewIndex = (v: View) => (v === "grid" ? 0 : 1);
@@ -35,6 +15,7 @@ const viewIndex = (v: View) => (v === "grid" ? 0 : 1);
  * The tile shows the artwork and a slide count; the overlay keeps the view toggle.
  */
 export function PalplussSketch({ className = "" }: { className?: string }) {
+  const { palplussViews: views } = usePortfolio();
   const [view, setView] = useState<View>("grid");
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -92,6 +73,16 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
       })}
     </div>
   );
+
+  if (!active) {
+    return (
+      <article data-sketch-slot className={className}>
+        <div className="absolute inset-0 grid place-items-center bg-inner px-3 text-center">
+          <p className="text-sm text-label">No Palpluss views yet</p>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article data-sketch-slot className={className} onKeyDown={onKeyDown}>

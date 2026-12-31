@@ -1,24 +1,25 @@
 "use client";
 
-import { books } from "@/lib/content";
+import { usePortfolio } from "./break-ui-provider";
 import { PagerDots, PagerStatus, usePager } from "./pager";
 import { ShimmerImage } from "./shimmer-image";
 import { cardBase } from "./ui";
 
 const PER_PAGE = 3;
-const PAGES = Math.ceil(books.length / PER_PAGE);
-const pages = Array.from({ length: PAGES }, (_, i) => books.slice(i * PER_PAGE, (i + 1) * PER_PAGE));
 
-const statusColor: Record<(typeof books)[number]["status"], string> = {
+const statusColor: Record<"Reading" | "Next" | "Finished", string> = {
   Reading: "text-[#4ade80]",
   Next: "text-[#facc15]",
   Finished: "text-[#9ca3af]",
 };
 
 export function BooksShelf() {
-  const pager = usePager(PAGES);
-  const first = pager.page * PER_PAGE + 1;
-  const last = first + pages[pager.page].length - 1;
+  const { books } = usePortfolio();
+  const PAGES = Math.ceil(books.length / PER_PAGE);
+  const pages = Array.from({ length: PAGES }, (_, i) => books.slice(i * PER_PAGE, (i + 1) * PER_PAGE));
+  const pager = usePager(Math.max(PAGES, 1));
+  const first = books.length === 0 ? 0 : pager.page * PER_PAGE + 1;
+  const last = books.length === 0 ? 0 : first + (pages[pager.page]?.length ?? 0) - 1;
 
   return (
     <article
@@ -27,21 +28,24 @@ export function BooksShelf() {
       className={`${cardBase} flex flex-col gap-3 p-4`}
       onKeyDown={pager.onKeyDown}
     >
-      <div className="flex items-center justify-between gap-2">
-        <h2 id="books-title" className="text-base font-medium text-fg">
+      <div className="flex min-w-0 items-center justify-between gap-2">
+        <h2 id="books-title" className="min-w-0 text-base font-medium text-fg">
           Reading shelf
         </h2>
         <PagerDots pager={pager} />
       </div>
       <PagerStatus>
-        Page {pager.page + 1} of {PAGES}: books {first} to {last} of {books.length}
+        {books.length === 0 ? "No books yet" : `Page ${pager.page + 1} of ${PAGES}: books ${first} to ${last} of ${books.length}`}
       </PagerStatus>
 
       <div className="pan-y overflow-hidden">
+        {books.length === 0 ? (
+          <p className="text-sm text-label">No books yet</p>
+        ) : (
         <div className={`flex ${pager.trackClass}`} style={{ transform: `translateX(-${pager.page * 100}%)` }}>
           {pages.map((page, i) => (
             <ul
-              key={page[0].title}
+              key={page[0]?.title ?? i}
               role="group"
               aria-roledescription="slide"
               aria-label={`Books ${i * PER_PAGE + 1}–${i * PER_PAGE + page.length}`}
@@ -62,8 +66,12 @@ export function BooksShelf() {
                     />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="truncate text-xs font-medium text-fg">{b.title}</span>
-                    <span className="truncate text-2xs text-micro">{b.author}</span>
+                    <span title={b.title} className="truncate text-xs font-medium text-fg">
+                      {b.title}
+                    </span>
+                    <span title={b.author} className="truncate text-2xs text-micro">
+                      {b.author}
+                    </span>
                   </span>
                   <span className={`shrink-0 font-mono text-2xs leading-none ${statusColor[b.status]}`}>{b.status}</span>
                 </li>
@@ -71,6 +79,7 @@ export function BooksShelf() {
             </ul>
           ))}
         </div>
+        )}
       </div>
     </article>
   );

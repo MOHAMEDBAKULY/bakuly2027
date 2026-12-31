@@ -4,34 +4,18 @@ import { ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon } from "@hugeicons/core
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePortfolio } from "./break-ui-provider";
 import { ShimmerImage } from "./shimmer-image";
 import { TileCount, useOverlaySwipe } from "./tile-chrome";
-
-type Slide = { src: string; title: string; width: number; height: number; bg: string };
-
-const DIR = "/creative-desk/flare";
-
-/** FLARE brand guidelines slides, in deck order. The tile is 16:9 so the full slide stays visible. */
-export const flareSlides: Slide[] = [
-  { src: `${DIR}/01-brand-philosophy.webp`, title: "Brand philosophy", width: 1024, height: 576, bg: "#760d00" },
-  { src: `${DIR}/02-brand-purpose.webp`, title: "Brand purpose", width: 1024, height: 576, bg: "#3a302a" },
-  { src: `${DIR}/03-target-audience.webp`, title: "Target audience", width: 1024, height: 576, bg: "#760d00" },
-  { src: `${DIR}/04-brand-personality.webp`, title: "Brand personality", width: 1024, height: 576, bg: "#760d00" },
-  { src: `${DIR}/05-brand-voice.webp`, title: "Brand voice and tone", width: 1024, height: 576, bg: "#3a302a" },
-  { src: `${DIR}/06-color-application.webp`, title: "Color application", width: 1600, height: 900, bg: "#3a2f2c" },
-  { src: `${DIR}/07-brand-application.webp`, title: "Brand application", width: 1024, height: 576, bg: "#3a302a" },
-  { src: `${DIR}/08-merchandise.webp`, title: "Shirt, caps, signs and bags", width: 1024, height: 576, bg: "#c41901" },
-  { src: `${DIR}/09-cards.webp`, title: "Cards", width: 1600, height: 900, bg: "#f0f0f0" },
-];
-
-const COUNT = flareSlides.length;
-const wrap = (i: number) => (i + COUNT) % COUNT;
-const alt = (i: number) => `FLARE: ${flareSlides[i].title} (${i + 1} of ${COUNT})`;
 
 const lbCtl =
   "pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] text-[#E6E6E6] backdrop-blur-md hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 
 export function FlareShot() {
+  const { flareSlides } = usePortfolio();
+  const COUNT = flareSlides.length;
+  const wrap = (i: number) => (i + COUNT) % COUNT;
+  const alt = (i: number) => `FLARE: ${flareSlides[i].title} (${i + 1} of ${COUNT})`;
   const [index, setIndex] = useState(0);
   const [seen, setSeen] = useState(() => new Set([0]));
   const [open, setOpen] = useState(false);
@@ -95,6 +79,14 @@ export function FlareShot() {
 
   const slide = flareSlides[index];
   const swipe = useOverlaySwipe(go);
+
+  if (!slide) {
+    return (
+      <div className="absolute inset-0 grid place-items-center bg-inner px-3 text-center">
+        <p className="text-sm text-label">No FLARE slides yet</p>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -164,7 +156,7 @@ export function FlareShot() {
                 {...swipe}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
-                  <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
+                  <p title={`FLARE · ${slide.title}`} className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
                     FLARE <span className="text-[#A3A3A3]">· {slide.title}</span>
                   </p>
                   <button ref={closeRef} type="button" aria-label="Close full screen" className={lbCtl} onClick={closeLightbox}>

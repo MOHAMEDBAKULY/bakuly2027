@@ -1,14 +1,18 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { profile } from "@/lib/content";
+import { useSyncExternalStore } from "react";
 import { ContactLinks } from "./contact-links";
+import { usePortfolio } from "./break-ui-provider";
 import { useSiteView } from "./view-state";
+import { getWorkReady, subscribeWorkReady } from "@/lib/work-ready";
 
 export function SiteFooter() {
   const pathname = usePathname();
+  const { profile } = usePortfolio();
   const { view } = useSiteView();
-  const show = pathname === "/" ? view === "work" : true;
+  const workReady = useSyncExternalStore(subscribeWorkReady, getWorkReady, () => false);
+  const show = pathname === "/" ? view === "work" && workReady : true;
   if (!show) return null;
 
   return (

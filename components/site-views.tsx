@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useReducer, useRef, type ComponentType } from "react";
+import { useEffect, useLayoutEffect, useReducer, useRef, type ComponentType } from "react";
+import { markWorkReady } from "@/lib/work-ready";
 import { Intro } from "./intro";
-import { studies } from "@/lib/content";
+import { usePortfolio } from "./break-ui-provider";
 import { useSiteView } from "./view-state";
 // Code-split views, but cached once loaded so they render synchronously on first mount.
 // next/dynamic always shows its (empty) fallback for a frame or more on first mount, which
@@ -17,9 +18,15 @@ const loadPosters = () => import("./posters-view").then((m) => (PostersLoaded = 
 
 function WorkView() {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
-  useEffect(() => {
-    if (!WorkLoaded) void loadWork().then(rerender);
-  }, []);
+  useLayoutEffect(() => {
+    if (WorkLoaded) {
+      markWorkReady();
+      return;
+    }
+    void loadWork().then(() => {
+      rerender();
+    });
+  });
   return WorkLoaded ? <WorkLoaded /> : null;
 }
 
@@ -48,6 +55,7 @@ function atDocumentBottom() {
 
 export function SiteViews() {
   const router = useRouter();
+  const { studies } = usePortfolio();
   const { view, transitioning, go } = useSiteView();
   const viewRef = useRef(view);
   const transitioningRef = useRef(transitioning);

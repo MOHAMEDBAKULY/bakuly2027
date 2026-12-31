@@ -59,7 +59,32 @@ export function ParticleText({ text }: { text: string }) {
     let font = "";
     let color = "#fafafa";
     let baseline = 0;
+    let lineHeight = 22;
+    let lines = [text];
     let disposed = false;
+
+    const wrapLines = (maxWidth: number) => {
+      const words = text.split(/\s+/).filter(Boolean);
+      if (words.length === 0) return [text];
+      const next: string[] = [];
+      let line = "";
+      for (const word of words) {
+        const candidate = line ? `${line} ${word}` : word;
+        if (!line || ctx.measureText(candidate).width <= maxWidth) line = candidate;
+        else {
+          next.push(line);
+          line = word;
+        }
+      }
+      if (line) next.push(line);
+      return next;
+    };
+
+    const drawLines = (target: CanvasRenderingContext2D) => {
+      lines.forEach((line, index) => {
+        target.fillText(line, 0, baseline + pad + index * lineHeight);
+      });
+    };
 
     const drawSolid = (alpha = 1) => {
       ctx.save();
@@ -67,7 +92,7 @@ export function ParticleText({ text }: { text: string }) {
       ctx.font = font;
       ctx.fillStyle = color;
       ctx.textBaseline = "alphabetic";
-      ctx.fillText(text, 0, baseline + pad);
+      drawLines(ctx);
       ctx.restore();
     };
 
@@ -97,7 +122,7 @@ export function ParticleText({ text }: { text: string }) {
       octx.font = font;
       octx.fillStyle = "#fff";
       octx.textBaseline = "alphabetic";
-      octx.fillText(text, 0, baseline + pad);
+      drawLines(octx);
       const data = octx.getImageData(0, 0, off.width, off.height).data;
       const step = Math.max(2, Math.round(1.35 * dpr));
       const next: Particle[] = [];
@@ -142,10 +167,14 @@ export function ParticleText({ text }: { text: string }) {
       font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
       color = cs.color;
       ctx.font = font;
-      const metrics = ctx.measureText(text);
+      lines = wrapLines(width);
+      lineHeight = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.375;
+      const metrics = ctx.measureText(lines[0] ?? text);
       const ascent = metrics.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8;
       const descent = metrics.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2;
-      baseline = (height - (ascent + descent)) / 2 + ascent;
+      const block = ascent + descent + Math.max(0, lines.length - 1) * lineHeight;
+      baseline = lines.length === 1 ? (height - (ascent + descent)) / 2 + ascent : ascent;
+      if (lines.length === 1 && block < height) baseline = (height - (ascent + descent)) / 2 + ascent;
       sample();
     };
 
@@ -361,7 +390,7 @@ export function ParticleText({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <p ref={wrapRef} className="relative text-base font-medium text-fg">
+    <p ref={wrapRef} className="relative break-words text-base font-medium text-fg [overflow-wrap:anywhere]">
       <span className={painted ? "text-transparent" : undefined}>{text}</span>
       <canvas
         ref={canvasRef}

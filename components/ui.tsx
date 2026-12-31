@@ -6,7 +6,8 @@ export const cardBase = "rounded-2xl border border-line bg-card";
 export const cardHover = "card-hover";
 
 export function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`font-mono text-2xs uppercase tracking-[0.04em] text-micro ${className}`}>{children}</p>;
+  const tone = /\btext-(fg|body|label|micro)\b/.test(className) ? "" : "text-micro";
+  return <p className={`font-mono text-2xs uppercase tracking-[0.04em] ${tone} ${className}`}>{children}</p>;
 }
 
 export function Band({

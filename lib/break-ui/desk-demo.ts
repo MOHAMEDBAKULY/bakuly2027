@@ -117,11 +117,11 @@ export const demoPalplussViews: PalplussView[] = [
 
 export const demoGoals: Goal[] = [
   { label: "Hike every month in 2027", done: false },
-  { label: "Have a custom font", done: false },
+  { label: "Design my own custom typeface", done: false },
   { label: "A trip to Lake Turkana", done: false },
   { label: "A trip to Madagascar", done: false },
   { label: "Run a 5K under 20 minutes", done: false },
-  { label: "Say hi to Lubnah", done: false },
+  { label: "Save 3 million KES", done: false },
 ];
 
 export const demoWishes = [

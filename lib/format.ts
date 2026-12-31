@@ -5,6 +5,25 @@ export function formatCount(n: number): string {
   return countFormat.format(Math.trunc(n));
 }
 
+const compactCountFormat = new Intl.NumberFormat("en-US", {
+  notation: "compact",
+  compactDisplay: "short",
+  maximumFractionDigits: 1,
+  roundingMode: "floor",
+});
+
+/** Counts with 8 or more digits use compact notation. The full value stays available to the caller. */
+export function formatVisitorCount(n: number): { display: string; compact: boolean; full: string } {
+  const value = Math.trunc(n);
+  const full = formatCount(value);
+  const compact = Math.abs(value) >= 10_000_000;
+  return {
+    display: compact ? compactCountFormat.format(value) : full,
+    compact,
+    full,
+  };
+}
+
 export function pluralize(count: number, one: string, other: string): string {
   return pluralRules.select(count) === "one" ? one : other;
 }

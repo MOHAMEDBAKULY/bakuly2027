@@ -1,5 +1,6 @@
-import { experiments } from "@/lib/content";
-import { cardBase, cardHover } from "./ui";
+import { playgroundItems } from "@/lib/playground";
+import { PlaygroundClip } from "./playground-clip";
+import { ShimmerImage } from "./shimmer-image";
 
 export function PlaygroundView() {
   return (
@@ -10,26 +11,37 @@ export function PlaygroundView() {
         </h1>
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
       </div>
-      <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 lg:gap-4">
-        {experiments.map((experiment) => (
-          <li key={experiment.name}>
-            <a
-              href={experiment.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${cardBase} ${cardHover} pressable flex min-h-[148px] min-w-0 flex-col justify-between gap-6 p-4`}
-            >
-              <span className="flex min-w-0 items-center justify-between gap-3">
-                <span className="min-w-0 truncate text-base font-normal text-fg">{experiment.name}</span>
-                <span aria-hidden="true" className="shrink-0 text-micro">
-                  ↗
-                </span>
-              </span>
-              <span className="font-mono text-2xs text-label">{experiment.status}</span>
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-        ))}
+      <ul className="columns-1 gap-3 sm:columns-2 lg:columns-3 lg:gap-4">
+        {playgroundItems.map((item) => {
+          const labelId = `playground-${item.id}`;
+          return (
+            <li key={item.id} className="mb-3 break-inside-avoid lg:mb-4">
+              <figure>
+                {item.kind === "video" ? (
+                  <PlaygroundClip item={item} />
+                ) : (
+                  <div
+                    className="relative w-full overflow-hidden rounded-2xl border border-line bg-inner"
+                    style={{ aspectRatio: `${item.width} / ${item.height}` }}
+                  >
+                    <ShimmerImage
+                      src={item.src}
+                      alt={item.title}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 z-[1] h-full w-full object-contain"
+                    />
+                  </div>
+                )}
+                <figcaption id={labelId} className="mt-2 text-xs text-label">
+                  {item.title}
+                </figcaption>
+              </figure>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

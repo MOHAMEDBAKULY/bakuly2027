@@ -4,6 +4,7 @@ import { ShimmerImage } from "@/components/shimmer-image";
 import { StudyVideo } from "@/components/study-video";
 import { cardBase, cardHover } from "@/components/ui";
 import type { CaseStudy, StudyMedia } from "@/lib/case-studies";
+import { formatMetric, formatMetricDetail } from "@/lib/format";
 
 function Frame({ media, priority = false }: { media: StudyMedia; priority?: boolean }) {
   return (
@@ -55,29 +56,35 @@ export function EditorialStudy({
         <h1 className="mt-2 max-w-full text-3xl font-medium tracking-[-0.02em] break-anywhere text-fg md:text-4xl">
           {study.title}
         </h1>
-        {study.subtitle ? (
+        {study.subtitle?.trim() ? (
           <p className="mt-2 max-w-[54ch] text-sm text-label">{study.subtitle}</p>
         ) : null}
         <dl className="mt-4 grid w-full grid-cols-2 gap-3 border-y border-line py-2.5 text-left sm:grid-cols-4">
-          {study.meta.map((item) => (
-            <div key={item.label} className="min-w-0">
-              <dt className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{item.label}</dt>
-              <dd className="mt-0.5 text-sm break-anywhere text-fg tabular-nums">{item.value}</dd>
-            </div>
-          ))}
+          {study.meta
+            .filter((item) => item.value.trim())
+            .map((item) => (
+              <div key={item.label} className="min-w-0">
+                <dt className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{item.label}</dt>
+                <dd className="mt-0.5 text-sm break-anywhere text-fg tabular-nums">{item.value}</dd>
+              </div>
+            ))}
         </dl>
         <dl className="mt-3 grid w-full grid-cols-2 gap-3 text-left">
-          {study.numbers.map((item) => (
+          {study.numbers.map((item) => {
+            const formatted = formatMetric(item.value);
+            if (formatted === null) return null;
+            return (
             <div key={item.detail} className="min-w-0 rounded-2xl border border-line bg-card px-3 py-2.5">
               <dt className="flex items-baseline gap-1.5 text-fg">
-                <span className="shrink-0 text-2xl font-medium tracking-[-0.02em] tabular-nums">{item.value}</span>
+                <span className="shrink-0 text-2xl font-medium tracking-[-0.02em] tabular-nums">{formatted}</span>
                 {item.unit ? (
                   <span className="shrink-0 text-sm font-medium tabular-nums text-body">{item.unit}</span>
                 ) : null}
               </dt>
-              <dd className="mt-1 text-xs leading-snug break-anywhere text-body tabular-nums">{item.detail}</dd>
+              <dd className="mt-1 text-xs leading-snug break-anywhere text-body tabular-nums">{formatMetricDetail(item.value, item.detail)}</dd>
             </div>
-          ))}
+            );
+          })}
         </dl>
       </header>
 
@@ -90,7 +97,7 @@ export function EditorialStudy({
             ))}
           </div>
         ) : null}
-        {study.heroNote ? <p className="mt-2.5 text-left text-xs text-label">{study.heroNote}</p> : null}
+        {study.heroNote?.trim() ? <p className="mt-2.5 text-left text-xs text-label">{study.heroNote}</p> : null}
       </div>
 
       <div className="mx-auto mt-10 flex max-w-[740px] min-w-0 flex-col gap-10">
@@ -134,7 +141,7 @@ export function EditorialStudy({
           >
             <span className="flex min-w-0 flex-col">
               <span className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">Companion file</span>
-              <span className="truncate text-base font-normal text-fg">{study.externalLink.label}</span>
+              <span title={study.externalLink.label} className="truncate text-base font-normal text-fg">{study.externalLink.label}</span>
             </span>
             <span aria-hidden="true" className="shrink-0 text-fg">
               ↗
@@ -150,7 +157,7 @@ export function EditorialStudy({
           >
             <span className="flex min-w-0 flex-col">
               <span className="font-mono text-2xs uppercase tracking-[0.04em] text-micro">{nextLabel}</span>
-              <span className="truncate text-base font-normal text-fg">{nextTitle}</span>
+              <span title={nextTitle} className="truncate text-base font-normal text-fg">{nextTitle}</span>
             </span>
             <span aria-hidden="true" className="shrink-0 text-fg">
               →

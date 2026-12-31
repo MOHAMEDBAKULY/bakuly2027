@@ -80,16 +80,20 @@ export function Bento() {
             {doneCount}/{goals.length}
           </span>
         </div>
-        <ul className="flex min-h-0 flex-1 flex-col justify-start gap-1 text-xs">
-          {goals.map((g) => (
-            <li key={g.label} className={`min-w-0 whitespace-nowrap leading-4 ${g.done ? "text-label line-through" : "text-body"}`}>
-              <span className="font-mono" aria-hidden="true">
-                {g.done ? "[x] " : "[ ] "}
-              </span>
-              {g.label}
-              <span className="sr-only">{g.done ? " (done)" : " (open)"}</span>
-            </li>
-          ))}
+        <ul className="flex min-h-0 flex-1 flex-col justify-start gap-1 overflow-y-auto text-xs">
+          {goals.length === 0 ? (
+            <li className="text-label">No goals yet</li>
+          ) : (
+            goals.map((g) => (
+              <li key={g.label} className={`min-w-0 break-words leading-4 ${g.done ? "text-label line-through" : "text-body"}`}>
+                <span className="font-mono" aria-hidden="true">
+                  {g.done ? "[x] " : "[ ] "}
+                </span>
+                {g.label}
+                <span className="sr-only">{g.done ? " (done)" : " (open)"}</span>
+              </li>
+            ))
+          )}
         </ul>
       </article>
 
@@ -110,11 +114,17 @@ export function Bento() {
 
       <article className={`${widgetTight} col-span-2 row-span-1 h-[124px] gap-1 p-2.5 md:h-[140px] md:p-3 lg:h-[156px]`}>
         <h3 className="text-base font-normal text-fg">What excites me / Wish I&apos;d designed</h3>
-        {wishes.map((wish, index) => (
-          <p key={wish} className={`whitespace-nowrap text-sm ${index === 0 ? "text-body" : "text-label"}`}>
-            {wish}
-          </p>
-        ))}
+        <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
+          {wishes.length === 0 ? (
+            <p className="text-sm text-label">No wishes yet</p>
+          ) : (
+            wishes.map((wish, index) => (
+              <p key={wish} className={`break-words text-sm ${index === 0 ? "text-body" : "text-label"}`}>
+                {wish}
+              </p>
+            ))
+          )}
+        </div>
       </article>
 
       <LooseCutFlatlay className={`${mediaCard} ${spanClass[sticker.span]}`} />
@@ -134,7 +144,7 @@ export function Bento() {
 
       <article className={`${widget} ${spanClass.square} justify-between`}>
         <Label>Currently building</Label>
-        <p className="text-base font-normal text-fg">{currentlyBuilding}</p>
+        <p className="break-words text-base font-normal text-fg">{currentlyBuilding.trim() ? currentlyBuilding : "No current build yet"}</p>
         <InProgressChip />
       </article>
 

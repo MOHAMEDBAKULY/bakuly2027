@@ -399,12 +399,14 @@ function ReleaseNode({ status }: { status: NodeStatus }) {
 
 function MetaPill({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <span className="inline-flex h-6 items-center gap-1.5 rounded-md border border-line bg-white/[0.03] px-2 text-[11px] leading-none shrink-0 max-md:gap-1 max-md:px-1.5 max-[359px]:h-[22px]">
+    <span className="inline-flex h-6 min-w-0 max-w-full items-center gap-1.5 rounded-md border border-line bg-white/[0.03] px-2 text-[11px] leading-none max-md:gap-1 max-md:px-1.5 max-[359px]:h-[22px]">
       <span className="text-micro max-[359px]:hidden" aria-hidden="true">
         {icon}
       </span>
       <span className="text-label max-md:sr-only">{label}</span>
-      <span className="text-fg">{value}</span>
+      <span title={value} className="min-w-0 truncate text-fg">
+        {value}
+      </span>
     </span>
   );
 }
@@ -606,8 +608,8 @@ export function SubmitWidget() {
         <div className="flex min-w-0 items-center gap-2.5">
           <CubeBadge />
           <div className="min-w-0 leading-tight">
-            <h3 className="truncate text-sm font-normal text-fg">{releaseCopy.title}</h3>
-            <p className="truncate text-[11px] leading-4 text-label">{releaseCopy.repo}</p>
+            <h3 title={releaseCopy.title} className="truncate text-sm font-normal text-fg">{releaseCopy.title}</h3>
+            <p title={releaseCopy.repo} className="truncate text-[11px] leading-4 text-label">{releaseCopy.repo}</p>
           </div>
         </div>
         <span

@@ -1,3 +1,7 @@
+import { CONTENT_LIMITS } from "./content-limits";
+
+export const cvLimits = CONTENT_LIMITS;
+
 export type CvLink = { href: string; text: string };
 
 export type CvExperience = { role: string; org: string; period?: string; points: string[] };
@@ -102,7 +106,7 @@ export const cvContent: CvContent = {
   community:
     "Founding member, NIA Afriika · Volunteer designer for tech communities: AWS Kenya, AWS Community Day Pwani, PyCon Africa",
   education: [
-    "BA Psychology, University of Nairobi · expected Dec 2030",
+    "Bachelor of Arts in Psychology and Philosophy, University of Nairobi · expected Dec 2030",
     "Diploma in Information Technology, JKUAT · 2023 – 2024",
     "Google UX Design Certificate",
     "Google IT Support Specialization",

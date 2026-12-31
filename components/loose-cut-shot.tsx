@@ -85,7 +85,7 @@ export function LooseCutShot() {
                 }}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
-                  <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
+                  <p title="Loose Cut · Stage visual" className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
                     Loose Cut <span className="text-[#A3A3A3]">· Stage visual</span>
                   </p>
                   <button ref={closeRef} type="button" aria-label="Close full screen" className={lbCtl} onClick={closeLightbox}>

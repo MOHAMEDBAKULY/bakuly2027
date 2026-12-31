@@ -14,9 +14,7 @@ export function ordinalSuffix(n: number): "st" | "nd" | "rd" | "th" {
   }
 }
 
-export function formatCount(n: number): string {
-  return Math.trunc(n).toLocaleString("en-US");
-}
+export { formatCount } from "./format";
 
 export function wordCount(value: string): number {
   const trimmed = value.trim();

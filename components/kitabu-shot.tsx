@@ -82,6 +82,14 @@ export function KitabuShot() {
   const shot = kitabuShots[index];
   const swipe = useOverlaySwipe(go);
 
+  if (!shot) {
+    return (
+      <div className="absolute inset-0 grid place-items-center bg-[#101010] px-3 text-center">
+        <p className="text-sm text-label">No Kitabu screens yet</p>
+      </div>
+    );
+  }
+
   return (
     <>
       <div
@@ -149,7 +157,7 @@ export function KitabuShot() {
                 {...swipe}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
-                  <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
+                  <p title={`Kitabu Project · ${shot.title}`} className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
                     Kitabu Project <span className="text-[#A3A3A3]">· {shot.title}</span>
                   </p>
                   <button ref={closeRef} type="button" aria-label="Close full screen" className={lbCtl} onClick={closeLightbox}>

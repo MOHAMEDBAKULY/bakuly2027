@@ -71,7 +71,7 @@ export function ShimmerImage({
       {!mounted ? null : phase === "failed" ? (
         fallback === "silent" ? null : (
           <span className="absolute inset-0 grid place-items-center px-3 text-center">
-            <span className="font-mono text-2xs text-micro">Image unavailable</span>
+            <span className="rounded-full bg-[rgb(10_10_13_/_0.82)] px-2 py-1 font-mono text-2xs text-fg">Image unavailable</span>
           </span>
         )
       ) : (

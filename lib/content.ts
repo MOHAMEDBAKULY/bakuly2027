@@ -1,4 +1,8 @@
+import { CONTENT_LIMITS } from "./content-limits";
+
 type WorkKind = "flagship" | "visual" | "case-study" | "research";
+
+export const contentLimits = CONTENT_LIMITS;
 
 export type Work = {
   slug: string;

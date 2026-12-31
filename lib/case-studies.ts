@@ -1,4 +1,7 @@
+import { CONTENT_LIMITS } from "./content-limits";
 import { researchStudies } from "./research-studies";
+
+export const caseStudyLimits = CONTENT_LIMITS;
 
 export type StudyMedia = {
   kind: "image" | "video";

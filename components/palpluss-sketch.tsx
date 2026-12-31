@@ -74,6 +74,16 @@ export function PalplussSketch({ className = "" }: { className?: string }) {
     </div>
   );
 
+  if (!active) {
+    return (
+      <article data-sketch-slot className={className}>
+        <div className="absolute inset-0 grid place-items-center bg-inner px-3 text-center">
+          <p className="text-sm text-label">No Palpluss views yet</p>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article data-sketch-slot className={className} onKeyDown={onKeyDown}>
       <div id={groupId} className="absolute inset-0 overflow-hidden" style={{ backgroundColor: active.bg }}>

@@ -47,6 +47,16 @@ export function HistoricalPostersSlot() {
   const poster = historicalPosters[index];
   const swipe = useOverlaySwipe(step);
 
+  if (!poster) {
+    return (
+      <article data-posters-slot="" className={`${mediaCard} col-span-1 row-span-2 h-[260px] md:h-[292px] lg:h-[328px]`}>
+        <div className="absolute inset-0 grid place-items-center bg-inner px-3 text-center">
+          <p className="text-sm text-label">No posters yet</p>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article
       data-posters-slot=""

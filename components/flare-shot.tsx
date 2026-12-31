@@ -80,6 +80,14 @@ export function FlareShot() {
   const slide = flareSlides[index];
   const swipe = useOverlaySwipe(go);
 
+  if (!slide) {
+    return (
+      <div className="absolute inset-0 grid place-items-center bg-inner px-3 text-center">
+        <p className="text-sm text-label">No FLARE slides yet</p>
+      </div>
+    );
+  }
+
   return (
     <>
       <div
@@ -148,7 +156,7 @@ export function FlareShot() {
                 {...swipe}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
-                  <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
+                  <p title={`FLARE · ${slide.title}`} className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
                     FLARE <span className="text-[#A3A3A3]">· {slide.title}</span>
                   </p>
                   <button ref={closeRef} type="button" aria-label="Close full screen" className={lbCtl} onClick={closeLightbox}>

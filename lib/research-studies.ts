@@ -1,4 +1,7 @@
 import type { CaseStudy } from "./case-studies";
+import { CONTENT_LIMITS } from "./content-limits";
+
+export const researchLimits = CONTENT_LIMITS;
 
 const slide = { width: 1600, height: 900 } as const;
 

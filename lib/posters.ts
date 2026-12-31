@@ -1,3 +1,7 @@
+import { CONTENT_LIMITS } from "./content-limits";
+
+export const posterLimits = CONTENT_LIMITS;
+
 export type Poster = {
   src: string;
   width: number;

@@ -84,6 +84,14 @@ export function MerchandiseShot() {
   const piece = merchandisePieces[index];
   const swipe = useOverlaySwipe(go);
 
+  if (!piece) {
+    return (
+      <div className="absolute inset-0 grid place-items-center bg-inner px-3 text-center">
+        <p className="text-sm text-label">No merchandise yet</p>
+      </div>
+    );
+  }
+
   return (
     <>
       <div
@@ -152,7 +160,7 @@ export function MerchandiseShot() {
                 {...swipe}
               >
                 <div className="flex w-full items-center justify-between gap-3 px-1">
-                  <p className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
+                  <p title={`${piece.brand} · ${piece.title}`} className="min-w-0 truncate text-sm font-normal text-[#F2F2F2]">
                     {piece.brand} <span className="text-[#A3A3A3]">· {piece.title}</span>
                   </p>
                   <button ref={closeRef} type="button" aria-label="Close full screen" className={lbCtl} onClick={closeLightbox}>

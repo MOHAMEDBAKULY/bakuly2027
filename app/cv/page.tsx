@@ -40,6 +40,7 @@ export default async function CvPage() {
             <span className="cv-sep" aria-hidden="true"> · </span>
             <a href={tel(cv.phone)} className={`${link} tabular-nums`}>{cv.phone}</a>
           </p>
+          {cv.links.length > 0 ? (
           <p className="cv-row cv-links text-xs text-label print-plain">
             {cv.links.map((l, i) => (
               <Fragment key={l.href}>
@@ -51,6 +52,7 @@ export default async function CvPage() {
               </Fragment>
             ))}
           </p>
+          ) : null}
           <div className="pt-3">
             <PrintButton />
           </div>
@@ -61,6 +63,7 @@ export default async function CvPage() {
           <p className="cv-summary">{cv.summary}</p>
         </CvSection>
 
+        {cv.experience.length > 0 ? (
         <CvSection title="Design experience">
           {cv.experience.map((e) => (
             <div key={e.role} className="cv-entry flex flex-col gap-1">
@@ -78,7 +81,9 @@ export default async function CvPage() {
             </div>
           ))}
         </CvSection>
+        ) : null}
 
+        {cv.brandProjects.trim() ? (
         <CvSection title="Selected brand projects">
           <p>
             {cv.brandProjects} Case studies at{" "}
@@ -89,7 +94,9 @@ export default async function CvPage() {
             .
           </p>
         </CvSection>
+        ) : null}
 
+        {cv.skills.length > 0 ? (
         <CvSection title="Skills">
           <dl className="flex flex-col gap-2">
             {cv.skills.map((s) => (
@@ -100,11 +107,15 @@ export default async function CvPage() {
             ))}
           </dl>
         </CvSection>
+        ) : null}
 
+        {cv.community.trim() ? (
         <CvSection title="Community">
           <p>{cv.community}</p>
         </CvSection>
+        ) : null}
 
+        {cv.education.length > 0 ? (
         <CvSection title="Education & certifications">
           <ul className={list}>
             {cv.education.map((e) => (
@@ -112,7 +123,9 @@ export default async function CvPage() {
             ))}
           </ul>
         </CvSection>
+        ) : null}
 
+        {cv.otherExperience.length > 0 ? (
         <CvSection title="Other experience">
           <ul className={list}>
             {cv.otherExperience.map((item) => (
@@ -120,7 +133,9 @@ export default async function CvPage() {
             ))}
           </ul>
         </CvSection>
+        ) : null}
 
+        {cv.languages.length > 0 ? (
         <CvSection title="Languages">
           <ul className={list}>
             {cv.languages.map((item) => (
@@ -128,7 +143,9 @@ export default async function CvPage() {
             ))}
           </ul>
         </CvSection>
+        ) : null}
 
+        {cv.references.length > 0 ? (
         <CvSection title="References">
           <ul className="flex flex-col gap-2">
             {cv.references.map((r) => (
@@ -140,6 +157,7 @@ export default async function CvPage() {
             ))}
           </ul>
         </CvSection>
+        ) : null}
       </article>
     </div>
   );

@@ -84,7 +84,7 @@ export function PagerDots({ pager }: { pager: Pager }) {
   }, [pager.page]);
 
   return (
-    <div ref={group} role="group" aria-label="Pages" className="flex items-center">
+    <div ref={group} role="group" aria-label="Pages" className="flex min-w-0 max-w-[min(100%,12rem)] items-center overflow-x-auto">
       {Array.from({ length: pager.count }, (_, i) => {
         const active = i === pager.page;
         return (

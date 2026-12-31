@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useReducer, useRef, type ComponentType } from "react";
+import { useEffect, useLayoutEffect, useReducer, useRef, type ComponentType } from "react";
+import { markWorkReady } from "@/lib/work-ready";
 import { Intro } from "./intro";
 import { usePortfolio } from "./break-ui-provider";
 import { useSiteView } from "./view-state";
@@ -17,9 +18,15 @@ const loadPosters = () => import("./posters-view").then((m) => (PostersLoaded = 
 
 function WorkView() {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
-  useEffect(() => {
-    if (!WorkLoaded) void loadWork().then(rerender);
-  }, []);
+  useLayoutEffect(() => {
+    if (WorkLoaded) {
+      markWorkReady();
+      return;
+    }
+    void loadWork().then(() => {
+      rerender();
+    });
+  });
   return WorkLoaded ? <WorkLoaded /> : null;
 }
 

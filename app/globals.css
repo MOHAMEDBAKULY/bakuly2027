@@ -104,6 +104,29 @@ button,
   }
 }
 
+/* 4:3 row tracks from the grid width. Query units on the grid itself would use the viewport. */
+.playground-bento-wrap {
+  container-type: inline-size;
+}
+.playground-bento {
+  grid-auto-rows: calc((100cqw - 0.75rem) / 2 * 3 / 4);
+}
+@media (min-width: 768px) {
+  .playground-bento {
+    grid-auto-rows: calc((100cqw - 1.5rem) / 3 * 3 / 4);
+  }
+}
+@media (min-width: 1024px) {
+  .playground-bento {
+    grid-auto-rows: calc((100cqw - 3rem) / 4 * 3 / 4);
+  }
+}
+@media (min-width: 1280px) {
+  .playground-bento {
+    grid-auto-rows: calc((100cqw - 5rem) / 6 * 3 / 4);
+  }
+}
+
 .pressable {
   transition:
     transform 160ms var(--ease-out),

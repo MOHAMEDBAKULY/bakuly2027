@@ -1,4 +1,4 @@
-import { playgroundItems } from "@/lib/playground";
+import { playgroundItems, playgroundSpanClass } from "@/lib/playground";
 import { PlaygroundClip } from "./playground-clip";
 import { ShimmerImage } from "./shimmer-image";
 
@@ -11,38 +11,32 @@ export function PlaygroundView() {
         </h1>
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
       </div>
-      <ul className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-        {playgroundItems.map((item) => {
-          const labelId = `playground-${item.id}`;
-          return (
-            <li key={item.id} className="min-w-0">
-              <figure>
-                {item.kind === "video" ? (
-                  <PlaygroundClip item={item} />
-                ) : (
-                  <div
-                    className="relative w-full overflow-hidden rounded-2xl border border-line bg-inner"
-                    style={{ aspectRatio: `${item.width} / ${item.height}` }}
-                  >
-                    <ShimmerImage
-                      src={item.src}
-                      alt={item.title}
-                      width={item.width}
-                      height={item.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 z-[1] h-full w-full object-contain"
-                    />
-                  </div>
-                )}
-                <figcaption id={labelId} className="mt-2 text-xs text-label">
-                  {item.title}
-                </figcaption>
-              </figure>
+      <div className="playground-bento-wrap">
+        <ul className="playground-bento grid grid-flow-dense grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4 xl:grid-cols-6">
+          {playgroundItems.map((item) => (
+            <li
+              key={item.id}
+              className={`relative min-h-0 min-w-0 rounded-xl border border-line bg-inner ${playgroundSpanClass(item.span)}`}
+            >
+              {item.kind === "video" ? (
+                <PlaygroundClip item={item} />
+              ) : (
+                <div className="absolute inset-0 overflow-hidden rounded-xl">
+                  <ShimmerImage
+                    src={item.src}
+                    alt={item.title}
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 z-[1] h-full w-full object-cover"
+                  />
+                </div>
+              )}
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

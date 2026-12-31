@@ -6,8 +6,8 @@ import type { PlaygroundVideo } from "@/lib/playground";
 type MotionMode = "unknown" | "auto" | "reduce";
 
 /**
- * In-view muted loop. Poster stays until playback. Reduced motion keeps the
- * poster until a real Play button starts the clip.
+ * Fills a bento cell. Autoplay stays muted and in-view. Reduced motion keeps
+ * the poster until a Play button starts the clip.
  */
 export function PlaygroundClip({ item }: { item: PlaygroundVideo }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -15,7 +15,6 @@ export function PlaygroundClip({ item }: { item: PlaygroundVideo }) {
   const [motion, setMotion] = useState<MotionMode>("unknown");
   const [inView, setInView] = useState(false);
   const [manualPlaying, setManualPlaying] = useState(false);
-  const labelId = `playground-${item.id}`;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -65,17 +64,12 @@ export function PlaygroundClip({ item }: { item: PlaygroundVideo }) {
     return () => document.removeEventListener("visibilitychange", sync);
   }, [inView, motion, manualPlaying]);
 
-  const showControls = motion === "reduce";
-
   return (
-    <div ref={rootRef} className="relative w-full">
-      <div
-        className="relative w-full overflow-hidden rounded-2xl border border-line bg-inner"
-        style={{ aspectRatio: `${item.width} / ${item.height}` }}
-      >
+    <div ref={rootRef} className="absolute inset-0">
+      <div className="absolute inset-0 overflow-hidden rounded-xl">
         <video
           ref={videoRef}
-          className="absolute inset-0 h-full w-full object-contain"
+          className="absolute inset-0 h-full w-full object-cover"
           width={item.width}
           height={item.height}
           poster={item.poster}
@@ -83,16 +77,16 @@ export function PlaygroundClip({ item }: { item: PlaygroundVideo }) {
           playsInline
           loop
           preload="none"
-          aria-labelledby={labelId}
+          aria-label={item.title}
         >
           {item.webm ? <source src={item.webm} type="video/webm" /> : null}
           <source src={item.src} type="video/mp4" />
         </video>
       </div>
-      {showControls ? (
+      {motion === "reduce" ? (
         <button
           type="button"
-          className="pressable absolute inset-0 z-[2] grid place-items-center rounded-2xl"
+          className="pressable absolute inset-0 z-[2] grid place-items-center rounded-xl"
           aria-label={manualPlaying ? `Pause ${item.title}` : `Play ${item.title}`}
           onClick={() => setManualPlaying((playing) => !playing)}
         >

@@ -4,18 +4,19 @@ import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePortfolio } from "./break-ui-provider";
 import { ShimmerImage } from "./shimmer-image";
-
-const SRC = "/creative-desk/loose-cut-stage.webp";
-const ALT = "Loose Cut curved red LED stage with two grey armchairs, reading \"THIS IS THE LOOSE CUT · Off Script\"";
-const W = 1600;
-const H = 1200;
 
 const lbCtl =
   "pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] text-[#E6E6E6] backdrop-blur-md hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 
 /** Loose Cut stage visual. The 4:3 render covers the square card; click opens the lightbox. */
 export function LooseCutShot() {
+  const { looseCutStage } = usePortfolio();
+  const SRC = looseCutStage.src;
+  const ALT = looseCutStage.alt;
+  const W = looseCutStage.width;
+  const H = looseCutStage.height;
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);

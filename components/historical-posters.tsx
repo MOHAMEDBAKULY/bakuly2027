@@ -1,36 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePortfolio } from "./break-ui-provider";
 import { ShimmerImage } from "./shimmer-image";
 import { mediaCard, TileCount, useOverlaySwipe } from "./tile-chrome";
 
-export const historicalPosters = [
-  {
-    src: "/posters/kabaka-mutesa-ii.webp",
-    title: "Kabaka Mutesa II",
-    alt: "Kabaka Mutesa II editorial poster. A bronze statue of the young Kabaka seated on a carved throne, between the words Kabaka and Mutesa II on a dark espresso background.",
-  },
-  {
-    src: "/posters/kabaka-mutesa-ii-split.webp",
-    title: "Kabaka Mutesa II · II",
-    alt: "Kabaka Mutesa II editorial split poster. The bronze statue sits to the right, with KAB at the top right and AKA at the bottom left on a dark espresso background.",
-  },
-  {
-    src: "/posters/menelik-ii.webp",
-    title: "Menelik II",
-    alt: "Menelik II editorial poster. A bronze statue of Emperor Menelik II seated on a throne, holding a staff, on a cobalt blue background of concentric ripples.",
-  },
-] as const;
-
 const W = 1600;
 const H = 2000;
-const count = historicalPosters.length;
 
 /**
  * Creative Desk poster slot. The poster fills the tall card; only the slide count sits on the
  * image. Click opens a dialog with prev/next, swipe, keyboard arrows, Escape and close.
  */
 export function HistoricalPostersSlot() {
+  const { historicalPosters } = usePortfolio();
+  const count = historicalPosters.length;
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);

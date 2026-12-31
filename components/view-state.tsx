@@ -32,7 +32,8 @@ export function isPlaygroundSpace(view: SiteView) {
 }
 
 function hashFor(view: SiteView) {
-  return view === "dashboard" ? "/" : `/#${view}`;
+  const search = typeof window === "undefined" ? "" : window.location.search;
+  return view === "dashboard" ? `/${search}` : `/${search}#${view}`;
 }
 
 function defaultOrigin(): Origin {
@@ -63,7 +64,9 @@ export function ViewProvider({ children }: { children: React.ReactNode }) {
     const next = viewFromHash(window.location.hash);
     viewRef.current = next;
     setView(next);
-    if (!window.location.hash && next === "dashboard") history.replaceState({ view: next }, "", "/");
+    if (!window.location.hash && next === "dashboard") {
+      history.replaceState({ view: next }, "", `/${window.location.search}`);
+    }
   }, [pathname]);
 
   useEffect(() => {

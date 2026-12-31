@@ -1,11 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { contact, profile } from "@/lib/content";
-
-const primary: { href: string; text: string; label?: string }[] = [
-  { href: contact.email, text: profile.email },
-  { href: contact.cv, text: "CV", label: "View CV" },
-];
+import { usePortfolio } from "./break-ui-provider";
 
 const iconProps = {
   width: 16,
@@ -18,32 +15,6 @@ const iconProps = {
   strokeLinejoin: "round",
   "aria-hidden": true,
 } as const;
-
-/* Glyphs adapted from Feather (MIT). */
-const social: { href: string; name: string; tone: string; icon: ReactNode }[] = [
-  {
-    href: contact.twitter,
-    name: "X",
-    tone: "social-x",
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    ),
-  },
-  {
-    href: contact.linkedin,
-    name: "LinkedIn",
-    tone: "social-linkedin",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-        <path d="M2 9h4v12H2z" />
-        <circle cx="4" cy="4" r="2" />
-      </svg>
-    ),
-  },
-];
 
 /* No boxes: the inline-flex height is the tap area (40px below lg). Colour changes are instant. */
 const sizes = {
@@ -85,6 +56,36 @@ function PrimaryLink({ href, text, label, className }: { href: string; text: str
 
 /** Email, CV and social icons: one source for the intro card and the footer. */
 export function ContactLinks({ variant, end }: { variant: "card" | "footer"; end?: ReactNode }) {
+  const { contact, profile } = usePortfolio();
+  const primary: { href: string; text: string; label?: string }[] = [
+    { href: contact.email, text: profile.email },
+    { href: contact.cv, text: "CV", label: "View CV" },
+  ];
+  /* Glyphs adapted from Feather (MIT). */
+  const social: { href: string; name: string; tone: string; icon: ReactNode }[] = [
+    {
+      href: contact.twitter,
+      name: "X",
+      tone: "social-x",
+      icon: (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      ),
+    },
+    {
+      href: contact.linkedin,
+      name: "LinkedIn",
+      tone: "social-linkedin",
+      icon: (
+        <svg {...iconProps}>
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+          <path d="M2 9h4v12H2z" />
+          <circle cx="4" cy="4" r="2" />
+        </svg>
+      ),
+    },
+  ];
   const s = sizes[variant];
   const icons = (
     <ul className="-ml-3 flex lg:-ml-2">

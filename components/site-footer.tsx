@@ -1,12 +1,13 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { profile } from "@/lib/content";
 import { ContactLinks } from "./contact-links";
+import { usePortfolio } from "./break-ui-provider";
 import { useSiteView } from "./view-state";
 
 export function SiteFooter() {
   const pathname = usePathname();
+  const { profile } = usePortfolio();
   const { view } = useSiteView();
   const show = pathname === "/" ? view === "work" : true;
   if (!show) return null;

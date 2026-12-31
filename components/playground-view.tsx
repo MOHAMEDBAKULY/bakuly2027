@@ -1,7 +1,10 @@
-import { experiments } from "@/lib/content";
+"use client";
+
+import { usePortfolio } from "./break-ui-provider";
 import { cardBase, cardHover } from "./ui";
 
 export function PlaygroundView() {
+  const { experiments } = usePortfolio();
   return (
     <section aria-labelledby="playground-title" className="pb-8 pt-4 md:pt-6">
       <div className="mb-3 flex items-center gap-3 lg:mb-4">

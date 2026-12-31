@@ -1,22 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePortfolio } from "./break-ui-provider";
 import { ShimmerImage } from "./shimmer-image";
-
-const SRC = "/creative-desk/loose-cut-shufa-aliku.webp";
-const WIDTH = 1600;
-const HEIGHT = 1067;
-const TITLE = "Loose Cut · Shufa Aliku";
-const ALT =
-  "Loose Cut · Shufa Aliku flat-lay. A phone showing the Shufa Aliku lockup rests on a light desk beside the purple Loose Cut notebook, keys, and AirPods.";
-/** Desk gray sampled from the photograph so the card backdrop matches the shot. */
-const DESK = "#d4d4d4";
 
 /**
  * Sticker sheet (Artifact) tile. The 3:2 flat-lay covers the square card, centered on the
  * phone and Loose Cut notebook. Click opens a full-screen dialog.
  */
 export function LooseCutFlatlay({ className = "" }: { className?: string }) {
+  const { looseCutFlatlay } = usePortfolio();
+  const SRC = looseCutFlatlay.src;
+  const WIDTH = looseCutFlatlay.width;
+  const HEIGHT = looseCutFlatlay.height;
+  const TITLE = looseCutFlatlay.title;
+  const ALT = looseCutFlatlay.alt;
+  const DESK = looseCutFlatlay.bg;
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);

@@ -1,4 +1,7 @@
-import { POSTER_FRAME, posters, pyconAfricaPosters, type Poster } from "@/lib/posters";
+"use client";
+
+import { POSTER_FRAME, type Poster } from "@/lib/posters";
+import { usePortfolio } from "./break-ui-provider";
 import { ShimmerImage } from "./shimmer-image";
 
 const pill =
@@ -37,6 +40,7 @@ function PosterCard({
 
 /** Posters tab: uniform AWS Pwani frames, then PyCon Africa at its own size. */
 export function PostersView() {
+  const { posters, pyconAfricaPosters } = usePortfolio();
   return (
     <section aria-labelledby="posters-title" className="pb-8 pt-4 md:pt-6">
       <div className="mb-3 flex items-center gap-3 lg:mb-4">

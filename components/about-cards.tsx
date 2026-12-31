@@ -1,10 +1,13 @@
-import { talks } from "@/lib/content";
+"use client";
+
+import { usePortfolio } from "./break-ui-provider";
 import { NairobiClock } from "./clock";
 import { TimeOrb } from "./time-orb";
 import { Label, cardBase } from "./ui";
 
 /** Link rows: title left, place · year right. The negative inset lets the hover fill bleed past the text. */
 export function TalksCard() {
+  const { talks } = usePortfolio();
   return (
     <section aria-labelledby="talks-title" className={`${cardBase} flex flex-col gap-1 p-4`}>
       <h2 id="talks-title" className="flex min-h-8 items-center text-base font-medium text-fg lg:min-h-6">

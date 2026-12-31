@@ -1,10 +1,12 @@
+"use client";
+
 import { Bento } from "@/components/bento";
 import { StudyFilter } from "@/components/study-filter";
 import { Band, Label, bento, cardBase, cardHover } from "@/components/ui";
 import { StopwatchWidget, SubmitWidget } from "@/components/widgets";
 import { ShimmerImage } from "@/components/shimmer-image";
 import { FlagshipCard, WorkRow } from "@/components/work-card";
-import { flagshipCovers, flagships, liveProducts, studies, studyCovers } from "@/lib/content";
+import { usePortfolio } from "@/components/break-ui-provider";
 
 const flagshipSpans = [
   "col-span-2 row-span-2 md:col-span-3 lg:col-span-2",
@@ -16,6 +18,7 @@ const flagshipSpans = [
 ];
 
 export function WorkView() {
+  const { flagshipCovers, flagships, liveProducts, studies, studyCovers } = usePortfolio();
   const rows = Object.fromEntries(studies.map((w) => [w.slug, <WorkRow key={w.slug} work={w} cover={studyCovers[w.slug]} />]));
 
   return (

@@ -4,39 +4,21 @@ import { ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon } from "@hugeicons/core
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePortfolio } from "./break-ui-provider";
 import { ShimmerImage } from "./shimmer-image";
 import { TileCount, useOverlaySwipe } from "./tile-chrome";
-
-type Piece = { src: string; brand: string; title: string; width: number; height: number; bg: string };
-
-const DIR = "/creative-desk/merchandise";
-
-/** Merchandise mockups: Loose Cut, PyCon Africa 26, Flare, Veridian Axis. bg matches each mockup's own backdrop. */
-export const merchandisePieces: Piece[] = [
-  { src: `${DIR}/01-loose-cut-white-puffer.webp`, brand: "Loose Cut", title: "White puffer jacket", width: 1600, height: 1067, bg: "#282828" },
-  { src: `${DIR}/02-loose-cut-red-puffer.webp`, brand: "Loose Cut", title: "Red puffer jacket", width: 1600, height: 1067, bg: "#282828" },
-  { src: `${DIR}/03-loose-cut-red-hoodie-graphic.webp`, brand: "Loose Cut", title: "Red graphic hoodie", width: 1600, height: 1067, bg: "#D2D2D2" },
-  { src: `${DIR}/04-loose-cut-red-hoodie-minimal.webp`, brand: "Loose Cut", title: "Red minimal hoodie", width: 1600, height: 1067, bg: "#D2D2D2" },
-  { src: `${DIR}/05-loose-cut-cap.webp`, brand: "Loose Cut", title: "White embroidered cap", width: 1600, height: 1067, bg: "#E2E2E2" },
-  { src: `${DIR}/06-loose-cut-bottle.webp`, brand: "Loose Cut", title: "Insulated bottle", width: 1600, height: 1067, bg: "#B9CCE4" },
-  { src: `${DIR}/07-pycon-africa-hoodie.webp`, brand: "PyCon Africa 26", title: "Black zip hoodie", width: 1600, height: 1067, bg: "#E2E2E2" },
-  { src: `${DIR}/08-flare-cards.webp`, brand: "Flare", title: "Brand ID cards", width: 1600, height: 900, bg: "#F0F0F0" },
-  { src: `${DIR}/09-veridian-axis-packaging.webp`, brand: "Veridian Axis", title: "Cup and packaging tube", width: 1600, height: 900, bg: "#B4B4B4" },
-  { src: `${DIR}/10-veridian-axis-totes.webp`, brand: "Veridian Axis", title: "Tote bags", width: 1600, height: 900, bg: "#8FA9CC" },
-  { src: `${DIR}/11-veridian-axis-apparel.webp`, brand: "Veridian Axis", title: "Apparel collection", width: 1600, height: 900, bg: "#0147AD" },
-];
-
-const COUNT = merchandisePieces.length;
-const wrap = (i: number) => (i + COUNT) % COUNT;
-const alt = (i: number) => {
-  const p = merchandisePieces[i];
-  return `${p.brand}: ${p.title} (${i + 1} of ${COUNT})`;
-};
 
 const lbCtl =
   "pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.15)] bg-[rgba(10,10,13,0.76)] text-[#E6E6E6] backdrop-blur-md hover:bg-[rgba(255,255,255,0.12)] hover:text-white";
 
 export function MerchandiseShot() {
+  const { merchandise: merchandisePieces } = usePortfolio();
+  const COUNT = merchandisePieces.length;
+  const wrap = (i: number) => (i + COUNT) % COUNT;
+  const alt = (i: number) => {
+    const p = merchandisePieces[i];
+    return `${p.brand}: ${p.title} (${i + 1} of ${COUNT})`;
+  };
   const [index, setIndex] = useState(0);
   const [seen, setSeen] = useState(() => new Set([0]));
   const [open, setOpen] = useState(false);

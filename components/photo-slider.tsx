@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { photos } from "@/lib/content";
+import { usePortfolio } from "./break-ui-provider";
 import { PagerArrows, PagerStatus, usePager } from "./pager";
 import { ShimmerImage } from "./shimmer-image";
 import { cardBase } from "./ui";
 
-const COUNT = photos.length;
 const AUTO_MS = 2500;
 
 export function PhotoSlider({ className = "" }: { className?: string }) {
+  const { photos } = usePortfolio();
+  const COUNT = photos.length;
   const pager = usePager(COUNT);
   const cardRef = useRef<HTMLElement>(null);
   const stepRef = useRef(pager.step);

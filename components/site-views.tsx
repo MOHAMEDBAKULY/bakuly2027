@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useReducer, useRef, type ComponentType } from "react";
 import { Intro } from "./intro";
-import { studies } from "@/lib/content";
+import { usePortfolio } from "./break-ui-provider";
 import { useSiteView } from "./view-state";
 // Code-split views, but cached once loaded so they render synchronously on first mount.
 // next/dynamic always shows its (empty) fallback for a frame or more on first mount, which
@@ -48,6 +48,7 @@ function atDocumentBottom() {
 
 export function SiteViews() {
   const router = useRouter();
+  const { studies } = usePortfolio();
   const { view, transitioning, go } = useSiteView();
   const viewRef = useRef(view);
   const transitioningRef = useRef(transitioning);

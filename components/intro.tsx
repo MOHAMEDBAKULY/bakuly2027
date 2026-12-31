@@ -1,5 +1,7 @@
-import { currentWork, experiments, heroProduct, heroVisuals, profile } from "@/lib/content";
+"use client";
+
 import { ClockCard, TalksCard } from "./about-cards";
+import { usePortfolio } from "./break-ui-provider";
 import { BooksShelf } from "./books-shelf";
 import { BrandLogos } from "./brand-logos";
 import { ContactLinks } from "./contact-links";
@@ -11,6 +13,18 @@ import { Label, cardBase } from "./ui";
 import { PreviewCard } from "./work-card";
 
 export function Intro() {
+  const { profile, currentWork, experiments, works, showcases } = usePortfolio();
+  const heroProduct = works.find((work) => work.slug === "product-ui-01") ?? works[0];
+  const heroVisuals = {
+    poster: works.find((work) => work.slug === "builderspace-branding") ?? works[0],
+    fotoally: works.find((work) => work.slug === "fotoally-visuals") ?? works[0],
+    audread: works.find((work) => work.slug === "audread-visuals") ?? works[0],
+  };
+  const hospital = showcases["product-ui-01"];
+  const magazine = showcases["builderspace-branding"];
+  const tijarah = showcases["fotoally-visuals"];
+  const audread = showcases["audread-visuals"];
+
   return (
     <section aria-labelledby="identity" className="grid gap-3 pt-3 md:pt-4 lg:grid-cols-12 lg:gap-4">
       <HeroCursorTip />
@@ -77,12 +91,12 @@ export function Intro() {
         <PreviewCard
           work={heroProduct}
           image={{
-            src: "/hero/product-ui-showcase.webp",
-            alt: "Three mobile health records screens for records home, lab result, and sharing and access",
-            width: 1440,
-            height: 1005,
+            src: hospital?.image.src ?? "/hero/product-ui-showcase.webp",
+            alt: hospital?.image.alt ?? "Three mobile health records screens for records home, lab result, and sharing and access",
+            width: hospital?.image.width ?? 1440,
+            height: hospital?.image.height ?? 1005,
             fit: "object-contain object-center",
-            background: "#e9eaee",
+            background: hospital?.image.background ?? "#e9eaee",
           }}
           tipAction="View Project"
           tipName="Hospital System"
@@ -93,12 +107,12 @@ export function Intro() {
         <PreviewCard
           work={heroVisuals.poster}
           image={{
-            src: "/hero/builderspace-year-one.webp",
-            alt: "Builders Space Year One magazine cover",
-            width: 1000,
-            height: 1415,
+            src: magazine?.image.src ?? "/hero/builderspace-year-one.webp",
+            alt: magazine?.image.alt ?? "Builders Space Year One magazine cover",
+            width: magazine?.image.width ?? 1000,
+            height: magazine?.image.height ?? 1415,
             fit: "object-cover object-center lg:object-contain",
-            background: "#f5c208",
+            background: magazine?.image.background ?? "#f5c208",
           }}
           tipAction="Read"
           tipName="Magazine"
@@ -108,12 +122,12 @@ export function Intro() {
         <PreviewCard
           work={heroVisuals.fotoally}
           image={{
-            src: "/hero/tijarahub-wallet.webp",
-            alt: "TijaraHub Wallet trading dashboard UI",
-            width: 1600,
-            height: 1301,
+            src: tijarah?.image.src ?? "/hero/tijarahub-wallet.webp",
+            alt: tijarah?.image.alt ?? "TijaraHub Wallet trading dashboard UI",
+            width: tijarah?.image.width ?? 1600,
+            height: tijarah?.image.height ?? 1301,
             fit: "object-cover object-top",
-            background: "#0a0a0a",
+            background: tijarah?.image.background ?? "#0a0a0a",
           }}
           tipAction="View Project"
           tipName="Tijarah Hub"
@@ -123,12 +137,12 @@ export function Intro() {
         <PreviewCard
           work={heroVisuals.audread}
           image={{
-            src: "/hero/audread-icons.webp",
-            alt: "Six Audread mascot app icon variants",
-            width: 960,
-            height: 960,
+            src: audread?.image.src ?? "/hero/audread-icons.webp",
+            alt: audread?.image.alt ?? "Six Audread mascot app icon variants",
+            width: audread?.image.width ?? 960,
+            height: audread?.image.height ?? 960,
             fit: "object-cover object-center",
-            background: "#f4f5f7",
+            background: audread?.image.background ?? "#f4f5f7",
           }}
           tipAction="View Project"
           tipName="Audread"

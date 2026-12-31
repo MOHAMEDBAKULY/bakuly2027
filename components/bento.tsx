@@ -1,3 +1,6 @@
+"use client";
+
+import { usePortfolio } from "./break-ui-provider";
 import { DeskStill } from "./desk-still";
 import { FlareShot } from "./flare-shot";
 import { KitabuShot } from "./kitabu-shot";
@@ -41,16 +44,16 @@ const mediaCards: MediaCard[] = [
 const widget = `${cardBase} flex min-h-0 flex-col gap-2 overflow-hidden p-3.5`;
 const widgetTight = `${cardBase} flex min-h-0 flex-col overflow-hidden`;
 
-const goals = [
-  { label: "Hike every month in 2027", done: false },
-  { label: "Have a custom font", done: false },
-  { label: "A trip to Lake Turkana", done: false },
-  { label: "A trip to Madagascar", done: false },
-  { label: "Run a 5K under 20 minutes", done: false },
-  { label: "Say hi to Lubnah", done: false },
-];
-
 export function Bento() {
+  const {
+    goals,
+    wishes,
+    currentlyBuilding,
+    palplussCampaign,
+    looseCutPosters,
+    avocado,
+    pineapple,
+  } = usePortfolio();
   const doneCount = goals.filter((g) => g.done).length;
   const [feature, , sketch, shirt, squareUi, flare, poster, sticker, exp1, , icons, exp2] = mediaCards;
 
@@ -95,21 +98,23 @@ export function Bento() {
       </article>
       <article className={`${mediaCard} ${spanClass[poster.span]}`}>
         <DeskStill
-          src="/creative-desk/palpluss/palpluss-campaign.webp"
-          alt="Palpluss campaign poster. Skip Daraja, Start shipping, with STK Push, B2C payouts, and webhooks, beside a phone showing the product."
-          title="Palpluss"
-          width={768}
-          height={1024}
-          bg="#000000"
-          position="left-top"
+          src={palplussCampaign.src}
+          alt={palplussCampaign.alt}
+          title={palplussCampaign.title}
+          width={palplussCampaign.width}
+          height={palplussCampaign.height}
+          bg={palplussCampaign.bg}
+          position={palplussCampaign.position}
         />
       </article>
 
       <article className={`${widgetTight} col-span-2 row-span-1 h-[124px] gap-1 p-2.5 md:h-[140px] md:p-3 lg:h-[156px]`}>
         <h3 className="text-base font-normal text-fg">What excites me / Wish I&apos;d designed</h3>
-        <p className="whitespace-nowrap text-sm text-body">Redesign the Standard Chartered bank app</p>
-        <p className="whitespace-nowrap text-sm text-label">Create my own font by July 2027</p>
-        <p className="whitespace-nowrap text-sm text-label">Grow FotoAlly into a fully fledged startup</p>
+        {wishes.map((wish, index) => (
+          <p key={wish} className={`whitespace-nowrap text-sm ${index === 0 ? "text-body" : "text-label"}`}>
+            {wish}
+          </p>
+        ))}
       </article>
 
       <LooseCutFlatlay className={`${mediaCard} ${spanClass[sticker.span]}`} />
@@ -118,39 +123,39 @@ export function Bento() {
       </article>
       <article className={`${mediaCard} ${spanClass.feature}`}>
         <DeskStill
-          src="/creative-desk/loose-cut-posters.webp"
-          alt="Loose Cut outdoor posters. Three framed boards on a paved plaza: Say less? Nah, say everything; Unfiltered Uncut Unmuted; and The real conversation starts when the cameras stop."
-          title="Loose Cut posters"
-          width={1024}
-          height={682}
-          bg="#14351a"
+          src={looseCutPosters.src}
+          alt={looseCutPosters.alt}
+          title={looseCutPosters.title}
+          width={looseCutPosters.width}
+          height={looseCutPosters.height}
+          bg={looseCutPosters.bg}
         />
       </article>
 
       <article className={`${widget} ${spanClass.square} justify-between`}>
         <Label>Currently building</Label>
-        <p className="text-base font-normal text-fg">Audread</p>
+        <p className="text-base font-normal text-fg">{currentlyBuilding}</p>
         <InProgressChip />
       </article>
 
       <article className={`${mediaCard} ${spanClass[icons.span]}`}>
         <DeskStill
-          src="/creative-desk/avocado.webp"
-          alt="Paper-cut avocado halves on a warm yellow background, with faceted green flesh and a brown pit."
-          title="Avocado"
-          width={1024}
-          height={1024}
-          bg="#f7c04a"
+          src={avocado.src}
+          alt={avocado.alt}
+          title={avocado.title}
+          width={avocado.width}
+          height={avocado.height}
+          bg={avocado.bg}
         />
       </article>
       <article className={`${mediaCard} ${spanClass[exp2.span]}`}>
         <DeskStill
-          src="/creative-desk/pineapple.webp"
-          alt="Paper-cut pineapple cluster on a warm yellow background, with faceted yellow bodies and green crowns."
-          title="Pineapple"
-          width={1024}
-          height={1024}
-          bg="#f4bc4b"
+          src={pineapple.src}
+          alt={pineapple.alt}
+          title={pineapple.title}
+          width={pineapple.width}
+          height={pineapple.height}
+          bg={pineapple.bg}
         />
       </article>
     </div>

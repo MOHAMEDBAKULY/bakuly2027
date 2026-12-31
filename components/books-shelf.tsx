@@ -1,21 +1,22 @@
 "use client";
 
-import { books } from "@/lib/content";
+import { usePortfolio } from "./break-ui-provider";
 import { PagerDots, PagerStatus, usePager } from "./pager";
 import { ShimmerImage } from "./shimmer-image";
 import { cardBase } from "./ui";
 
 const PER_PAGE = 3;
-const PAGES = Math.ceil(books.length / PER_PAGE);
-const pages = Array.from({ length: PAGES }, (_, i) => books.slice(i * PER_PAGE, (i + 1) * PER_PAGE));
 
-const statusColor: Record<(typeof books)[number]["status"], string> = {
+const statusColor: Record<"Reading" | "Next" | "Finished", string> = {
   Reading: "text-[#4ade80]",
   Next: "text-[#facc15]",
   Finished: "text-[#9ca3af]",
 };
 
 export function BooksShelf() {
+  const { books } = usePortfolio();
+  const PAGES = Math.ceil(books.length / PER_PAGE);
+  const pages = Array.from({ length: PAGES }, (_, i) => books.slice(i * PER_PAGE, (i + 1) * PER_PAGE));
   const pager = usePager(PAGES);
   const first = pager.page * PER_PAGE + 1;
   const last = first + pages[pager.page].length - 1;

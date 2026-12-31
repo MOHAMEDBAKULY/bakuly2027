@@ -1,0 +1,15 @@
+{
+  "rules": [
+    { "id": "rule/image-dimensions", "lint": true, "check": "img, ShimmerImage, and video have width and height" },
+    { "id": "rule/no-slop", "lint": true, "check": "shipped copy has no banned filler phrases" },
+    { "id": "rule/cv-forbidden-names", "lint": true, "check": "app/cv has no Kitabu or Space Ya Tech" },
+    { "id": "rule/zero-cls", "lint": false, "check": "Creative Desk tile swap measures 0px size change" },
+    { "id": "rule/keyboard", "lint": false, "check": "lightbox arrows, Escape, tab trap, focus return" },
+    { "id": "rule/responsive-3g", "lint": false, "check": "1440, 1024, 768, 390, 320 with touch and throttled 3G" },
+    { "id": "rule/no-invented-metrics", "lint": false, "check": "case studies and CV use confirmed numbers only" },
+    { "id": "rule/figma-source", "lint": false, "check": "supplied Figma file wins over agent taste" },
+    { "id": "rule/ask-mohamed", "lint": false, "check": "open design questions stop before implementation" },
+    { "id": "rule/real-skeletons", "lint": false, "check": "skeletons match loaded UI; error, coming-soon, offline exist" },
+    { "id": "rule/guidance-approval", "lint": false, "check": "skill edits need Mohamed and a decision-log row" }
+  ]
+}

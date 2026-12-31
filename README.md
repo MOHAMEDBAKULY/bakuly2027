@@ -9,5 +9,6 @@ npm install
 npm run dev        # local dev
 npm run build      # production build (includes typecheck)
 npm run typecheck
+npm run lint:design
 npm start          # serve the production build
 ```

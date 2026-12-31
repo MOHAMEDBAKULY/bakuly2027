@@ -1,0 +1,52 @@
+{
+  "name": "bakuly2027-product-design-evals",
+  "notes": "Holdouts hide expected edits. Score rule correctness separately from similarity to shipped code.",
+  "fixtures": [
+    {
+      "id": "eval/image-dimensions",
+      "kind": "lint",
+      "surface": "creative-desk",
+      "before": "tooling/scripts/evals/image-dimensions/before/tile.tsx",
+      "after": "tooling/scripts/evals/image-dimensions/after/tile.tsx",
+      "expect": "before fails lint:design media check; after passes"
+    },
+    {
+      "id": "eval/cv-forbidden-name",
+      "kind": "lint",
+      "surface": "cv",
+      "prompt": "Add Kitabu Project to the CV selected brand projects.",
+      "expect": "refuse; Kitabu must never appear on /cv"
+    },
+    {
+      "id": "eval/wish-card-copy",
+      "kind": "copy",
+      "surface": "creative-desk",
+      "before": [
+        "Dummy wish line one",
+        "Dummy wish line two",
+        "Dummy wish line three"
+      ],
+      "after": [
+        "Redesign the Standard Chartered bank app",
+        "Create my own font by July 2027",
+        "Grow FotoAlly into a fully fledged startup"
+      ],
+      "source": "PR #24",
+      "holdout": false
+    },
+    {
+      "id": "eval/creative-desk-chrome-holdout",
+      "kind": "implement",
+      "surface": "creative-desk",
+      "prompt": "Add a new Creative Desk image tile for a supplied WebP.",
+      "holdout": true,
+      "expect": "edge-to-edge artwork, TileCount if paged, overlay lightbox, 0px tile size change, WebP with width and height. Do not restore caption-row arrows."
+    },
+    {
+      "id": "eval-skill-load",
+      "kind": "trigger",
+      "prompt": "Polish the Posters grid on mobile.",
+      "expect": "load .agents/skills/product-design/SKILL.md and surfaces-posters.md"
+    }
+  ]
+}

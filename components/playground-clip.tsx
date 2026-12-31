@@ -68,30 +68,31 @@ export function PlaygroundClip({ item }: { item: PlaygroundVideo }) {
   const showControls = motion === "reduce";
 
   return (
-    <div
-      ref={rootRef}
-      className="relative w-full overflow-hidden rounded-2xl border border-line bg-inner"
-      style={{ aspectRatio: `${item.width} / ${item.height}` }}
-    >
-      <video
-        ref={videoRef}
-        className="absolute inset-0 h-full w-full object-contain"
-        width={item.width}
-        height={item.height}
-        poster={item.poster}
-        muted
-        playsInline
-        loop
-        preload="none"
-        aria-labelledby={labelId}
+    <div ref={rootRef} className="relative w-full">
+      <div
+        className="relative w-full overflow-hidden rounded-2xl border border-line bg-inner"
+        style={{ aspectRatio: `${item.width} / ${item.height}` }}
       >
-        {item.webm ? <source src={item.webm} type="video/webm" /> : null}
-        <source src={item.src} type="video/mp4" />
-      </video>
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-contain"
+          width={item.width}
+          height={item.height}
+          poster={item.poster}
+          muted
+          playsInline
+          loop
+          preload="none"
+          aria-labelledby={labelId}
+        >
+          {item.webm ? <source src={item.webm} type="video/webm" /> : null}
+          <source src={item.src} type="video/mp4" />
+        </video>
+      </div>
       {showControls ? (
         <button
           type="button"
-          className="pressable absolute inset-0 z-[2] grid place-items-center focus-visible:[outline-offset:-3px]"
+          className="pressable absolute inset-0 z-[2] grid place-items-center rounded-2xl"
           aria-label={manualPlaying ? `Pause ${item.title}` : `Play ${item.title}`}
           onClick={() => setManualPlaying((playing) => !playing)}
         >

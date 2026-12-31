@@ -184,6 +184,29 @@ button,
   color: #fb923c;
 }
 
+/* Tilt stays under reduced motion. Hover and press only change the tilt when motion is allowed. */
+.visitor-pill {
+  transform: rotate(-5deg);
+  transform-origin: center;
+  transition: transform 160ms var(--ease-out);
+}
+.visitor-pill.pressable:active {
+  transform: rotate(-5deg) scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .visitor-pill:hover {
+    transform: rotate(-6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visitor-pill,
+  .visitor-pill:hover,
+  .visitor-pill.pressable:active {
+    transform: rotate(-5deg);
+    transition: none;
+  }
+}
+
 /* Release pipeline state machine. */
 @keyframes release-spin {
   to {

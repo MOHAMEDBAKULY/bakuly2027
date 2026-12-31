@@ -5,6 +5,9 @@ import type { SketchMark } from "@/lib/visitor-validate";
 import { demoPortfolio } from "./demo";
 import type { DataMode } from "./mode";
 import type { Book, Photo, PortfolioData } from "./types";
+import { visitorCountSamples } from "./visitor-counts";
+
+export { visitorCountSamples };
 
 const MISSING = "/break-ui/missing.webp";
 const PANORAMA = "/case-studies/aws-pwani-2026/01-karibu-pwani-stage.webp";
@@ -409,7 +412,7 @@ function buildWorst(): PortfolioData {
       },
     ],
   };
-  data.visitorCount = 80000;
+  data.visitorCount = visitorCountSamples[5];
   data.visitorMarks = [
     sketch({
       id: "worst-1",
@@ -602,7 +605,7 @@ function buildHuge(): PortfolioData {
   data.currentWork = hugeList(data.currentWork, 24, (item, index) => ({ ...item, name: `${item.name} ${index + 1}` }));
   data.liveProducts = hugeList(data.liveProducts, 24, (item, index) => ({ ...item, name: `${item.name} ${index + 1}` }));
   data.brands = hugeList(data.brands, 48, (item, index) => ({ ...item, name: `${item.name} ${index + 1}` }));
-  data.visitorCount = 1284;
+  data.visitorCount = visitorCountSamples[4];
   data.visitorMarks = hugeList(
     [
       sketch({ id: "huge-0", name: "Visitor", message: "A saved mark from the wall." }),
